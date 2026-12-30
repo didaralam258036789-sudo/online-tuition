@@ -186,6 +186,17 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 .gig-ava{border-radius:50%;object-fit:cover;flex:0 0 auto}
 .gig-ini{background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
 .gig-ver{color:var(--pr);font-size:13px}
+.level-badge{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12.5px;font-weight:700;line-height:1.7;white-space:nowrap;vertical-align:middle}
+.level-badge.lv0{background:var(--pr2);color:var(--pr)}
+.level-badge.lv1{background:#f7e3c3;color:#8a5410}
+.level-badge.lv2{background:#dbe7f5;color:#24507e}
+.level-badge.lv3{background:linear-gradient(120deg,#f6c453,#f59e0b);color:#5b3a00}
+.level-box{border:1px solid var(--bd);border-radius:14px;padding:14px;margin:12px 0;background:var(--card)}
+.level-bar{height:10px;border-radius:99px;background:var(--pr2);overflow:hidden;margin:4px 0 10px}
+.level-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--pr),#14b8a6)}
+.level-req{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.level-req span{border:1px solid var(--bd);border-radius:10px;padding:5px 10px;font-size:13.5px;color:var(--mu)}
+.level-req span.cur{border-color:var(--pr);color:var(--pr);font-weight:700}
 .gig-title{font-size:16px;line-height:1.45;margin:4px 0}
 .gig-meta{color:var(--mu);font-size:13px;margin:2px 0}
 .gig-rate{color:#e8a100;font-weight:700;font-size:14px;margin:4px 0}
@@ -5147,12 +5158,87 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     if (g.rating && !rs.length) return { avg:Number(g.rating), count:Number(g.review_count)||0 };
     return { avg: rs.length ? rs.reduce(function(a,b){return a+b;},0)/rs.length : 0, count: rs.length };
   }
-  function gigLevel(g) {
-    var r = gigRating(g), done = Number(g.completed_orders)||0;
-    if (done >= 20 && r.avg >= 4.8) return "⭐ টপ রেটেড";
-    if (done >= 10) return "লেভেল ২";
-    if (done >= 3) return "লেভেল ১";
-    return "নতুন শিক্ষক";
+  var SELLER_LEVELS = [
+    { label:"🌱 নতুন শিক্ষক", orders:0,  rating:0,   gigs:5 },
+    { label:"🥉 লেভেল ১",    orders:5,  rating:4.5, gigs:7 },
+    { label:"🥈 লেভেল ২",    orders:20, rating:4.7, gigs:10 },
+    { label:"⭐ টপ রেটেড",    orders:50, rating:4.8, gigs:15 }
+  ];
+  function sellerLevelInfo(done, avg) {
+    done = Number(done)||0; avg = Number(avg)||0;
+    var idx = 0;
+    SELLER_LEVELS.forEach(function(l, i){ if (done >= l.orders && avg >= l.rating) idx = i; });
+    return { level:SELLER_LEVELS[idx], index:idx, next:SELLER_LEVELS[idx+1]||null,
+      done:done, avg:avg, gigLimit:SELLER_LEVELS[idx].gigs };
+  }
+  function teacherDoneOrders(g) {
+    var done = Number(g.completed_orders)||0;
+    gigCache.forEach(function(x){
+      if ((g.teacher_id && x.teacher_id===g.teacher_id) || (!g.teacher_id && x.teacher_name===g.teacher_name))
+        done = Math.max(done, Number(x.completed_orders)||0);
+    });
+    return done;
+  }
+  function gigLevelInfo(g) {
+    var r = gigRating(g), info = sellerLevelInfo(teacherDoneOrders(g), r.avg);
+    info.rating = r;
+    return info;
+  }
+  function gigLevel(g) { return gigLevelInfo(g).level.label; }
+  function levelBadgeHtml(g) {
+    var info = gigLevelInfo(g);
+    return '<span class="level-badge lv'+info.index+'" title="সেলার লেভেল — সর্বোচ্চ '+bn(info.gigLimit)+'টি সক্রিয় গিগ">'+escHtml(info.level.label)+'</span>';
+  }
+  function mySellerInfo(extraDone) {
+    var mine = (typeof myGigsMerged === "function" && user) ? myGigsMerged() : [];
+    var done = Number(extraDone)||0;
+    mine.forEach(function(g){ done = Math.max(done, Number(g.completed_orders)||0); });
+    var rs = gigReviews.filter(function(r){
+      return user && ((r.teacher_id && r.teacher_id===user.id) || r.teacher===displayName);
+    }).map(function(r){ return Number(r.rating)||0; }).filter(Boolean);
+    var avg = rs.length ? rs.reduce(function(a,b){return a+b;},0)/rs.length : 0, count = rs.length;
+    var cached = lsGet("ot-seller-level", null);
+    if (cached && user && cached.user_id===user.id) {
+      done = Math.max(done, Number(cached.done)||0);
+      if (!count && cached.count) { avg = Number(cached.avg)||0; count = Number(cached.count)||0; }
+    }
+    var info = sellerLevelInfo(done, avg);
+    info.rating = { avg:avg, count:count };
+    return info;
+  }
+  function myGigLimit() { return mySellerInfo().gigLimit; }
+  function levelProgressHtml(info) {
+    var r = info.rating || { avg:info.avg, count:0 };
+    var h = '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">' +
+      '<strong style="font-size:18px">🏅 আমার সেলার লেভেল</strong>' +
+      '<span class="level-badge lv'+info.index+'">'+escHtml(info.level.label)+'</span>' +
+      '<span class="note">সর্বোচ্চ <strong>'+bn(info.gigLimit)+'টি</strong> সক্রিয় গিগ</span></div>' +
+      '<p class="note" style="margin:8px 0 2px">সম্পন্ন অর্ডার: <strong>'+bn(info.done)+'টি</strong> • রেটিং: <strong>' +
+      (r.count ? "★ "+bn(r.avg.toFixed(1))+" ("+bn(r.count)+"টি রিভিউ)" : "এখনো রিভিউ নেই") + '</strong></p>';
+    if (info.next) {
+      var needOrders = Math.max(0, info.next.orders - info.done);
+      var orderPct = Math.min(100, info.next.orders ? info.done/info.next.orders*100 : 100);
+      var ratePct = Math.min(100, info.next.rating ? info.avg/info.next.rating*100 : 100);
+      h += '<p class="note" style="margin:8px 0 0">পরের লেভেল <strong>'+escHtml(info.next.label)+'</strong> পেতে লাগবে: ' +
+        bn(info.next.orders)+'টি সম্পন্ন অর্ডার + ★'+bn(info.next.rating.toFixed(1))+' রেটিং (তখন '+bn(info.next.gigs)+'টি গিগ)</p>' +
+        '<small>অর্ডার: '+bn(info.done)+'/'+bn(info.next.orders)+(needOrders ? " — আরও "+bn(needOrders)+"টি বাকি" : " — পূরণ হয়েছে ✔")+'</small>' +
+        '<div class="level-bar"><i style="width:'+orderPct.toFixed(0)+'%"></i></div>' +
+        '<small>রেটিং: '+(r.count ? "★"+bn(info.avg.toFixed(1)) : "রিভিউ নেই")+' / ★'+bn(info.next.rating.toFixed(1))+
+        (info.avg >= info.next.rating ? " — পূরণ হয়েছে ✔" : " — রেটিং আরও বাড়াতে হবে")+'</small>' +
+        '<div class="level-bar"><i style="width:'+ratePct.toFixed(0)+'%"></i></div>';
+    } else {
+      h += '<p class="note" style="margin:8px 0 0">🎉 সর্বোচ্চ লেভেলে আছেন — সার্চে সবার আগে দেখাবেন।</p>';
+    }
+    h += '<div class="level-req">' + SELLER_LEVELS.map(function(l, i){
+      return '<span'+(i===info.index?' class="cur"':"")+'>'+escHtml(l.label)+": "+
+        (i===0 ? "শুরুতে" : bn(l.orders)+" অর্ডার + ★"+bn(l.rating.toFixed(1))) +
+        " • "+bn(l.gigs)+" গিগ</span>";
+    }).join("") + '</div>';
+    return h;
+  }
+  function paintSellerLevel(c, info) {
+    var box = c.querySelector("#sellerLevel"); if (!box) return;
+    box.innerHTML = levelProgressHtml(info || mySellerInfo());
   }
   function gigStars(g) {
     var r = gigRating(g);
@@ -5236,10 +5322,12 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   function gigSorted(list) {
     var s = gigState.sort;
     return list.slice().sort(function(a,b){
-      if (s==="priceAsc") return gigPrice(a)-gigPrice(b);
-      if (s==="priceDesc") return gigPrice(b)-gigPrice(a);
-      if (s==="rating") return gigRating(b).avg-gigRating(a).avg || gigRating(b).count-gigRating(a).count;
-      return gigRating(b).count-gigRating(a).count || String(b.created_at||"").localeCompare(String(a.created_at||""));
+      var lv = gigLevelInfo(b).index - gigLevelInfo(a).index;
+      if (s==="priceAsc") return gigPrice(a)-gigPrice(b) || lv;
+      if (s==="priceDesc") return gigPrice(b)-gigPrice(a) || lv;
+      if (s==="rating") return gigRating(b).avg-gigRating(a).avg || lv || gigRating(b).count-gigRating(a).count;
+      return lv || gigRating(b).count-gigRating(a).count || gigRating(b).avg-gigRating(a).avg ||
+        String(b.created_at||"").localeCompare(String(a.created_at||""));
     });
   }
   function gigCard(g) {
@@ -5252,7 +5340,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       (g.video_url?'<span class="vid-badge">▶ ভিডিও পরিচিতি</span>':"") + thumb +
       '<div class="gig-body"><div class="gig-teacher">'+gigAvatar(g,34)+
       '<div><strong>'+escHtml(g.teacher_name||"শিক্ষক")+(g.verified?' <span class="gig-ver">✔ যাচাইকৃত</span>':"")+'</strong>'+
-      '<small>'+escHtml(gigLevel(g))+(g.district?" • "+escHtml(g.district):"")+(g.gender==="female"?" • মহিলা শিক্ষিকা":"")+'</small></div></div>'+
+      '<small>'+levelBadgeHtml(g)+(g.district?" • "+escHtml(g.district):"")+(g.gender==="female"?" • মহিলা শিক্ষিকা":"")+'</small></div></div>'+
       '<h3 class="gig-title">'+escHtml(g.title||"")+'</h3>'+
       '<p class="gig-meta">'+escHtml(g.category||"")+(g.class_level?" • "+escHtml(g.class_level):"")+" • "+(g.mode==="offline"?"অফলাইন":g.mode==="both"?"অনলাইন+অফলাইন":"অনলাইন")+'</p>'+
       '<p class="gig-rate">'+escHtml(gigStars(g))+'</p>'+
@@ -5294,7 +5382,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     var m = gigModal(
       gal + "<h2>"+escHtml(g.title||"")+"</h2>"+videoEmbed(g)+
       '<div class="gig-teacher">'+gigAvatar(g,48)+'<div><strong>'+escHtml(g.teacher_name||"শিক্ষক")+'</strong><small>'+
-      escHtml(gigLevel(g))+" • "+escHtml(gigStars(g))+(g.district?" • "+escHtml(g.district):"")+'<br>'+escHtml(presenceText(g))+(g.response_time?" • সাড়া দেওয়ার সময়: "+escHtml(g.response_time):"")+'</small></div>'+
+      levelBadgeHtml(g)+" "+escHtml(gigStars(g))+(g.district?" • "+escHtml(g.district):"")+'<br>'+escHtml(presenceText(g))+(g.response_time?" • সাড়া দেওয়ার সময়: "+escHtml(g.response_time):"")+'</small></div>'+
       '<button class="btn ghost" id="gigFavBtn" style="margin-left:auto">'+(isFav(g)?"♥ প্রিয়":"♡ প্রিয় করুন")+'</button>'+
       '<button class="btn ghost" id="gigProfBtn">প্রোফাইল দেখুন</button></div>'+shareRow(g)+
       "<h3>গিগ সম্পর্কে</h3><p>"+escHtml(g.description||"বিবরণ দেওয়া হয়নি।")+"</p>"+
@@ -5309,7 +5397,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       "<h3>একই ক্যাটাগরির অন্য শিক্ষক</h3><div class='gig-grid' id='gigSameCat'></div>",
       true);
     var same = gigCache.filter(function(x){ return x.id!==g.id && x.status==="active" && x.category===g.category; })
-      .sort(function(a,b){ return gigRating(b).avg-gigRating(a).avg || gigRating(b).count-gigRating(a).count; }).slice(0,6);
+      .sort(function(a,b){ return gigLevelInfo(b).index-gigLevelInfo(a).index || gigRating(b).avg-gigRating(a).avg || gigRating(b).count-gigRating(a).count; }).slice(0,6);
     var sameBox = m.querySelector("#gigSameCat");
     if (!same.length) sameBox.innerHTML = '<p class="note">এই ক্যাটাগরিতে এখনো অন্য শিক্ষকের গিগ নেই।</p>';
     same.forEach(function(x){ sameBox.appendChild(gigCard(x)); });
@@ -5328,9 +5416,11 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     var m = gigModal(
       '<div class="gig-cover"></div><div class="gig-profhead">'+gigAvatar(g,84)+
       "<div><h2>"+escHtml(g.teacher_name||"শিক্ষক")+(g.verified?' <span class="gig-ver">✔ যাচাইকৃত</span>':"")+"</h2>"+
-      '<p class="note">'+escHtml(gigLevel(g))+" • "+escHtml(gigStars(g))+"<br>"+escHtml(presenceText(g))+'</p></div>'+
+      '<p class="note">'+levelBadgeHtml(g)+" "+escHtml(gigStars(g))+"<br>"+escHtml(presenceText(g))+'</p></div>'+
       '<button class="btn ghost" id="profFavBtn" style="margin-left:auto">'+(isFav(g)?"♥ প্রিয়":"♡ প্রিয় করুন")+'</button></div>'+shareRow(g)+
-      '<div class="kv"><span>সম্পন্ন অর্ডার</span><strong>'+bn(g.completed_orders||0)+'</strong></div>'+
+      '<div class="kv"><span>সম্পন্ন অর্ডার</span><strong>'+bn(teacherDoneOrders(g))+'</strong></div>'+
+      '<div class="kv"><span>সেলার লেভেল</span><strong>'+levelBadgeHtml(g)+'</strong></div>'+
+      '<div class="kv"><span>গিগ সীমা</span><strong>সর্বোচ্চ '+bn(gigLevelInfo(g).gigLimit)+'টি সক্রিয় গিগ</strong></div>'+
       '<div class="kv"><span>সাড়া দেওয়ার সময়</span><strong>'+escHtml(g.response_time||"তথ্য নেই")+'</strong></div>'+
       '<div class="kv"><span>শেষ সক্রিয়</span><strong>'+escHtml(lastActiveText(g))+'</strong></div>'+
       '<div class="kv"><span>জেলা</span><strong>'+escHtml(g.district||"তথ্য নেই")+'</strong></div>'+
@@ -5594,8 +5684,9 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     var pkgs = gigPkgs(g);
     while (pkgs.length < 3) pkgs.push({ name:["বেসিক","স্ট্যান্ডার্ড","প্রিমিয়াম"][pkgs.length] });
     var activeCount = myGigsMerged().filter(function(x){return x.status==="active";}).length;
+    var myInfo = mySellerInfo(), myLimit = myInfo.gigLimit;
     c.innerHTML = "<h3>"+(edit?"গিগ সম্পাদনা":"নতুন গিগ তৈরি করুন")+"</h3>"+
-      '<p class="note">🛍️ সক্রিয় গিগ: <strong>'+bn(activeCount)+'/৫টি</strong> — Fiverr-এর মতো সর্বোচ্চ ৫টি সক্রিয় গিগ রাখা যায়। বিরত (paused) গিগ এই সীমায় ধরা হয় না।</p>'+
+      '<p class="note" id="gigLimitNote">🛍️ সক্রিয় গিগ: <strong>'+bn(activeCount)+'/'+bn(myLimit)+'টি</strong> — আপনার লেভেল '+escHtml(myInfo.level.label)+', সর্বোচ্চ '+bn(myLimit)+'টি সক্রিয় গিগ রাখা যায়। লেভেল বাড়লে গিগের সীমাও বাড়বে। বিরত (paused) গিগ এই সীমায় ধরা হয় না।</p>'+
       '<label>গিগের শিরোনাম</label><input id="ggTitle" placeholder="আমি ক্লাস ৮-১০ গণিত সহজে শেখাবো" value="'+escHtml(g.title||"")+'">'+
       '<label>ক্যাটাগরি</label><select id="ggCat">'+GIG_CATS.slice(1).map(function(x){return "<option"+(g.category===x?" selected":"")+">"+escHtml(x)+"</option>";}).join("")+"</select>"+
       '<label>সাব-ক্যাটাগরি / বিষয়</label><input id="ggSub" value="'+escHtml(g.subcategory||"")+'" placeholder="যেমন: উচ্চতর গণিত">'+
@@ -5651,7 +5742,8 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
         status:(edit&&edit.status)||"active", created_at:(edit&&edit.created_at)||new Date().toISOString() };
       if (gig.status === "active") {
         var activeMine = myGigsMerged().filter(function(x){ return x.status==="active" && x.id !== gig.id; });
-        if (activeMine.length >= 5) return toast("সর্বোচ্চ ৫টি সক্রিয় গিগ রাখা যায় (Fiverr-এর মতো)। নতুন গিগ প্রকাশের আগে একটি গিগ বিরত রাখুন বা মুছে ফেলুন। এখন "+bn(activeMine.length)+"/৫টি সক্রিয়।");
+        var limInfo = mySellerInfo();
+        if (activeMine.length >= limInfo.gigLimit) return toast("আপনার লেভেল "+limInfo.level.label+" — সর্বোচ্চ "+bn(limInfo.gigLimit)+"টি সক্রিয় গিগ রাখা যায়। নতুন গিগ প্রকাশের আগে একটি গিগ বিরত রাখুন বা মুছে ফেলুন, অথবা লেভেল বাড়ান। এখন "+bn(activeMine.length)+"/"+bn(limInfo.gigLimit)+"টি সক্রিয়।");
       }
       var list = gigLocal().filter(function(x){ return x.id !== gig.id; });
       list.unshift(gig); gigSaveLocal(list);
@@ -5685,15 +5777,17 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   }
   function gigManagePanel(c) {
     c.innerHTML = "<h3>🛍️ বিক্রেতা ড্যাশবোর্ড (Seller Dashboard)</h3>"+
+      '<div id="sellerLevel" class="level-box"></div>'+
       '<div id="sellerStats" class="gig-filters" style="margin:12px 0"></div>';
+    paintSellerLevel(c);
     var formBox = el("div"); c.appendChild(formBox);
     gigForm(formBox, null);
     var listBox = el("div"); listBox.style.marginTop = "24px"; c.appendChild(listBox);
     function draw() {
       var mine = myGigsMerged();
       var active = mine.filter(function(g){return g.status==="active";}).length;
-      listBox.innerHTML = "<h3>আমার গিগ ("+bn(active)+"/৫টি সক্রিয়, মোট "+bn(mine.length)+"টি)</h3>";
-      if (!mine.length) { listBox.appendChild(el("div","empty","এখনো কোনো গিগ তৈরি করেননি। উপরের ফর্মে প্রথম গিগ প্রকাশ করুন (সর্বোচ্চ ৫টি সক্রিয়)।")); }
+      listBox.innerHTML = '<h3 id="myGigHead">আমার গিগ ('+bn(active)+"/"+bn(myGigLimit())+"টি সক্রিয়, মোট "+bn(mine.length)+"টি)</h3>";
+      if (!mine.length) { listBox.appendChild(el("div","empty","এখনো কোনো গিগ তৈরি করেননি। উপরের ফর্মে প্রথম গিগ প্রকাশ করুন (আপনার লেভেলে সর্বোচ্চ "+bn(myGigLimit())+"টি সক্রিয়)।")); }
       else {
         var wrap = el("div","gig-tblwrap");
         var tbl = el("table","gig-tbl");
@@ -5713,8 +5807,9 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
           bEdit.onclick = function(){ gigForm(formBox, gigNorm(JSON.parse(JSON.stringify(g)))); formBox.scrollIntoView({behavior:"smooth"}); };
           var bPause = el("button","btn ghost", g.status==="active"?"বিরত রাখুন":"আবার প্রকাশ করুন");
           bPause.onclick = async function(){
-            if (g.status!=="active" && myGigsMerged().filter(function(x){return x.status==="active";}).length >= 5)
-              return toast("সর্বোচ্চ ৫টি সক্রিয় গিগ রাখা যায়। আগে একটি গিগ বিরত রাখুন। এখন ৫/৫টি সক্রিয়।");
+            var pInfo = mySellerInfo();
+            if (g.status!=="active" && myGigsMerged().filter(function(x){return x.status==="active";}).length >= pInfo.gigLimit)
+              return toast("আপনার লেভেল "+pInfo.level.label+" — সর্বোচ্চ "+bn(pInfo.gigLimit)+"টি সক্রিয় গিগ রাখা যায়। আগে একটি গিগ বিরত রাখুন বা লেভেল বাড়ান। এখন "+bn(pInfo.gigLimit)+"/"+bn(pInfo.gigLimit)+"টি সক্রিয়।");
             g.status = g.status==="active" ? "paused" : "active";
             var list = gigLocal(); var i = list.findIndex(function(x){return x.id===g.id;});
             if (i>=0) list[i].status = g.status; else list.unshift(g);
@@ -5735,6 +5830,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
         wrap.appendChild(tbl); listBox.appendChild(wrap);
         listBox.appendChild(el("p","note","Impression = গিগ কার্ড স্ক্রিনে দেখা, Click = কার্ড খুলে বিস্তারিত দেখা, Conversion = অর্ডার ÷ Click। সংখ্যা এই ডিভাইস + সার্ভার (gig_views) মিলিয়ে; সার্ভারে type কলাম চালু করতে new_features13.sql চালান।"));
       }
+      paintSellerLevel(c);
       sellerStatsPaint(c, mine);
     }
     gigLoad(true).then(function(){ gigForm(formBox, null); draw(); });
@@ -5765,6 +5861,16 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       set('[data-ord="'+g.id+'"]', bn(ord));
       set('[data-conv="'+g.id+'"]', c2? bn((ord/c2*100).toFixed(1))+"%" : "—");
     });
+    var completedCount = orders.filter(function(o){ return o.status==="completed"; }).length;
+    var lvlInfo = mySellerInfo(completedCount);
+    if (user) lsSet("ot-seller-level", { user_id:user.id, done:lvlInfo.done,
+      avg:lvlInfo.rating.avg, count:lvlInfo.rating.count, at:Date.now() });
+    paintSellerLevel(c, lvlInfo);
+    var activeNow = mine.filter(function(g){ return g.status==="active"; }).length;
+    var noteEl = c.querySelector("#gigLimitNote");
+    if (noteEl) noteEl.innerHTML = "🛍️ সক্রিয় গিগ: <strong>"+bn(activeNow)+"/"+bn(lvlInfo.gigLimit)+"টি</strong> — আপনার লেভেল "+escHtml(lvlInfo.level.label)+", সর্বোচ্চ "+bn(lvlInfo.gigLimit)+"টি সক্রিয় গিগ রাখা যায়। লেভেল বাড়লে গিগের সীমাও বাড়বে। বিরত (paused) গিগ এই সীমায় ধরা হয় না।";
+    var headEl = c.querySelector("#myGigHead");
+    if (headEl) headEl.textContent = "আমার গিগ ("+bn(activeNow)+"/"+bn(lvlInfo.gigLimit)+"টি সক্রিয়, মোট "+bn(mine.length)+"টি)";
     var earn = orders.filter(function(o){ return ["accepted","active","completed"].indexOf(o.status)>=0; })
       .reduce(function(a,o){ return a+(Number(o.amount)||0)*0.85; },0);
     var conv = clk ? (orders.filter(function(o){return o.status!=="cancelled";}).length/clk*100).toFixed(1)+"%" : "—";
@@ -6002,7 +6108,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     var top = list[0], g = top.g;
     box.innerHTML = '<div class="month-teacher"><div style="font-size:34px">🏆</div>'+
       '<h3 style="margin:4px 0">মাসের সেরা শিক্ষক</h3>'+
-      '<p><strong>'+escHtml(g.teacher_name||"শিক্ষক")+'</strong> • '+escHtml(presenceText(g))+'</p>'+
+      '<p><strong>'+escHtml(g.teacher_name||"শিক্ষক")+'</strong> '+levelBadgeHtml(g)+' • '+escHtml(presenceText(g))+'</p>'+
       '<p class="note">আসল তথ্য থেকে বাছাই: ★ '+bn(top.rating.toFixed(1))+' ('+bn(top.reviews)+'টি রিভিউ) • সম্পন্ন অর্ডার '+bn(top.done)+'টি</p>'+
       '<button class="btn" id="monthTeacherBtn" type="button">তার গিগ দেখুন</button></div>';
     box.querySelector("#monthTeacherBtn").onclick = function(){ gigDetail(g); };
