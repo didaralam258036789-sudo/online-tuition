@@ -231,6 +231,21 @@ div.gig-gallery{min-height:180px}
 .howuse-num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--pr);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
 .howuse-step strong{display:block}
 .howuse-step p{color:var(--mu);font-size:14px;margin:2px 0}
+
+/* ---- ভাষা/মুদ্রা, ওয়ালেট, উত্তোলন, বিরোধ, গিগ ভিউ ---- */
+.langcur{display:inline-flex;gap:6px;align-items:center}
+.langcur select{width:auto;max-width:132px;padding:8px 6px;font-size:14px;border-radius:99px}
+#google_translate_element{display:none}
+.goog-te-banner-frame{display:none!important}
+body{top:0!important}
+#langNote{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:119;background:var(--card);color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:6px 12px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:min(92vw,430px)}
+[dir="rtl"] .side button{text-align:right}
+[dir="rtl"] .gig-foot,[dir="rtl"] .kv{flex-direction:row-reverse}
+.wallet-bal{font-size:30px;font-weight:700;color:var(--pr)}
+.chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chiprow button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:99px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chiprow button:hover{border-color:var(--pr);color:var(--pr)}
+@media(max-width:760px){.langcur select{max-width:104px;padding:7px 4px;font-size:13px}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b7a4b"></head>
 <body>
@@ -247,7 +262,7 @@ div.gig-gallery{min-height:180px}
     <a class="hl" href="#unique">বিশেষ সুবিধা</a><a class="hl" href="#feed">ফিড</a><a class="hl" href="#ranking">র‍্যাংকিং</a><a class="hl" href="#library">ই-বুক লাইব্রেরি</a><a class="hl" href="#quran">কুরআন</a><a class="hl" href="#hadith">হাদিস</a><a class="hl" href="#tools">শিক্ষা টুলস</a><a class="hl" href="#payment">পেমেন্ট</a>
     <a class="hl" href="#how">কিভাবে কাজ করে</a>
     <a class="hl" href="#faq">জিজ্ঞাসা</a>
-    <button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button>
+    <span class="langcur notranslate"><select class="langSel" aria-label="Language / ভাষা"></select><select class="curSel" aria-label="Currency / মুদ্রা"></select></span><button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button>
     <button class="btn ghost" data-open="login">লগইন</button>
     <button class="btn" data-open="register">নিবন্ধন করুন</button>
   </nav>
@@ -454,6 +469,7 @@ div.gig-gallery{min-height:180px}
     <div class="pay-card"><div class="brand ng">Nagad</div><p>নগদে Send Money</p></div>
     <div class="pay-card"><div class="brand bnk">Bank Transfer</div><p>ব্যাংক অ্যাকাউন্টে ট্রান্সফার</p></div>
     <div class="pay-card"><div class="brand crd">Card</div><p>SSLCommerz কার্ড পেমেন্ট — শীঘ্রই আসছে</p></div>
+    <div class="pay-card"><div class="brand" style="color:#26a17b">USDT ₮</div><p>Crypto USDT (TRC20 / BEP20) — অ্যাডমিন ওয়ালেট ঠিকানা শীঘ্রই। ⚠️ ভুল নেটওয়ার্কে পাঠালে টাকা হারিয়ে যাবে; নিজের দেশের আইন যাচাই করুন।</p></div>
   </div>
   <p class="note" style="text-align:center">কার্ড গেটওয়ে চালু না হওয়া পর্যন্ত মোবাইল ব্যাংকিং ও ব্যাংক ট্রান্সফারেই পেমেন্ট নেওয়া হচ্ছে। যাচাই ছাড়া কোনো পেমেন্ট সফল বলে ধরা হয় না।</p>
 </div></section>
@@ -536,7 +552,7 @@ div.gig-gallery{min-height:180px}
   <div class="foot">
     <div><div class="logo"><span class="logo-mark">অ</span> অনলাইন টিউশন</div><p class="note">অভিভাবক ও শিক্ষকদের জন্য বাংলাদেশের টিউশন প্ল্যাটফর্ম — মোবাইলে লাইভ ক্লাস ও হোয়াইটবোর্ডসহ।</p></div>
     <div><h4>দ্রুত লিংক</h4><a href="#categories">টিউশন বিভাগ</a><a href="#classroom">অনলাইন ক্লাস</a><a href="#how">কিভাবে কাজ করে</a><a href="#faq">সাধারণ জিজ্ঞাসা</a></div>
-    <div><h4>পেমেন্ট</h4><a href="#payment">বিকাশ</a><a href="#payment">নগদ</a><a href="#payment">ব্যাংক ট্রান্সফার</a><a href="#payment">কার্ড (শীঘ্রই)</a></div>
+    <div><h4>পেমেন্ট</h4><a href="#payment">বিকাশ</a><a href="#payment">নগদ</a><a href="#payment">ব্যাংক ট্রান্সফার</a><a href="#payment">কার্ড (শীঘ্রই)</a><a href="#payment">Crypto USDT (TRC20/BEP20)</a></div>
     <div><h4>যোগাযোগ</h4><a href="#contact">সাহায্য ও যোগাযোগ</a><a href="#terms">শর্তাবলি</a><a href="#terms">গোপনীয়তা</a><p class="note">ইমেইল: didaralam258036789@gmail.com<br>ফোন: 01890841967</p></div>
   </div>
   <div class="copy">© ২০২৬ অনলাইন টিউশন বাংলাদেশ। সর্বস্বত্ব সংরক্ষিত।</div>
@@ -587,7 +603,7 @@ div.gig-gallery{min-height:180px}
 <div id="dashboard" class="hidden">
 <header><div class="wrap nav">
   <div class="logo"><span class="logo-mark">অ</span> অনলাইন টিউশন</div>
-  <div class="nav-links"><button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button><span id="who" style="font-size:14px;color:var(--mu)"></span></div>
+  <div class="nav-links"><span class="langcur notranslate"><select class="langSel" aria-label="Language / ভাষা"></select><select class="curSel" aria-label="Currency / মুদ্রা"></select></span><button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button><span id="who" style="font-size:14px;color:var(--mu)"></span></div>
 </div></header>
 <div class="wrap"><div class="dash">
   <aside class="side" id="side"></aside>
@@ -610,9 +626,9 @@ div.gig-gallery{min-height:180px}
   var CLASSES = ["ক্লাস ১–৫","ক্লাস ৬–৮","ক্লাস ৯–১০","একাদশ–দ্বাদশ","ভর্তি প্রস্তুতি","ইংরেজি মাধ্যম"];
 
   var MENUS = {
-    parent: [["overview","ড্যাশবোর্ড"],["market","🛍️ শিক্ষক গিগ খুঁজুন"],["orders","📦 আমার অর্ডার"],["favorites","❤️ প্রিয় শিক্ষক"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
-    admin: [["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
-    teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
+    parent: [["overview","ড্যাশবোর্ড"],["market","🛍️ শিক্ষক গিগ খুঁজুন"],["orders","📦 আমার অর্ডার"],["favorites","❤️ প্রিয় শিক্ষক"],["wallet","👛 আমার ওয়ালেট"],["questions","❓ শিক্ষককে প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
+    admin: [["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
+    teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["withdrawals","💸 টাকা উত্তোলন"],["gigviews","👁️ গিগ ভিউ"],["questions","❓ অভিভাবকের প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
   };
   var EMPTY = {
     newpost: "টিউশন পোস্ট করার ফর্ম ডাটাবেস সংযোগের পর চালু হবে।",
@@ -729,7 +745,15 @@ div.gig-gallery{min-height:180px}
   var VER = { pending: "যাচাই অপেক্ষমাণ", verified: "যাচাইকৃত", rejected: "প্রত্যাখ্যাত" };
   var ST = { pending_review: "পর্যালোচনাধীন", published: "প্রকাশিত", assigned: "শিক্ষক নির্ধারিত", in_progress: "চলমান", completed: "সম্পন্ন", cancelled: "বাতিল", rejected: "প্রত্যাখ্যাত", pending: "অপেক্ষমাণ", shortlisted: "বাছাইকৃত", interview_scheduled: "ইন্টারভিউ নির্ধারিত", interview_completed: "ইন্টারভিউ সম্পন্ন", selected: "নির্বাচিত", active: "সক্রিয়", paused: "স্থগিত", unpaid: "অপরিশোধিত", payment_pending: "পেমেন্ট অপেক্ষমাণ", paid: "অ্যাপে জমা (Escrow)", processing: "প্রক্রিয়াধীন", partially_refunded: "আংশিক ফেরত", refunded: "ফেরত দেওয়া হয়েছে" };
   function st(s) { return ST[s] || s || ""; }
-  function tk(n) { return "৳ " + Number(n || 0).toLocaleString("bn-BD"); }
+  function tk(n) {
+    var amt = Number(n || 0), cur = "BDT";
+    try { cur = localStorage.getItem("ot-currency") || "BDT"; } catch (e) {}
+    if (cur === "BDT" || !window.OT_RATES || !window.OT_RATES[cur])
+      return "৳ " + amt.toLocaleString("bn-BD");
+    var v = amt * window.OT_RATES[cur];
+    var txt = (v >= 100 ? Math.round(v).toLocaleString("en-US") : v.toFixed(2));
+    return window.OT_SYM[cur] + " " + txt + " (≈৳" + amt.toLocaleString("bn-BD") + ")";
+  }
   function dt(s) { return s ? new Date(s).toLocaleDateString("bn-BD") : ""; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function roleBn() { return role === "teacher" ? "শিক্ষক" : role === "admin" ? "অ্যাডমিন" : "অভিভাবক"; }
@@ -1291,7 +1315,9 @@ div.gig-gallery{min-height:180px}
     ["bkash", "বিকাশ (bKash)", "Send Money করুন এই নম্বরে: "],
     ["nagad", "নগদ (Nagad)", "Send Money করুন এই নম্বরে: "],
     ["bank", "ব্যাংক ট্রান্সফার", "ট্রান্সফার করুন এই অ্যাকাউন্টে: "],
-    ["card", "কার্ড (SSLCommerz)", ""]
+    ["card", "কার্ড (SSLCommerz)", ""],
+    ["usdt-trc20", "Crypto USDT — TRC20 (Tron)", ""],
+    ["usdt-bep20", "Crypto USDT — BEP20 (BSC)", ""]
   ];
   function payForm(box, inv, c) {
     box.innerHTML = "";
@@ -1310,7 +1336,23 @@ div.gig-gallery{min-height:180px}
         info.textContent = "কার্ড গেটওয়ে (SSLCommerz) শীঘ্রই আসছে। আপাতত বিকাশ/নগদ/ব্যাংকে পরিশোধ করুন।";
         btn.disabled = true; return;
       }
+      if (sel.value.indexOf("usdt") === 0) {
+        var net = sel.value === "usdt-bep20" ? "bep20" : "trc20";
+        var addr = usdtAddr(net);
+        var snd = w.querySelector(".pSender");
+        if (snd) snd.placeholder = "আপনার নিজের ওয়ালেট ঠিকানা";
+        if (!addr) {
+          info.textContent = "অ্যাডমিন ওয়ালেট ঠিকানা শীঘ্রই — USDT (" + net.toUpperCase() + ") পেমেন্ট এখনো চালু হয়নি। আপাতত বিকাশ/নগদে পরিশোধ করুন। " + USDT_WARN;
+          btn.disabled = true; return;
+        }
+        btn.disabled = false;
+        info.textContent = "USDT (" + net.toUpperCase() + ") পাঠান এই ওয়ালেটে: " + addr +
+          " — পরিমাণ: " + tk(inv.total_amount) + " সমমূল্যের USDT। পাঠানোর পর নিচে আপনার ওয়ালেট ঠিকানা ও TxID/TxHash দিন। " + USDT_WARN;
+        return;
+      }
       btn.disabled = false;
+      var snd2 = w.querySelector(".pSender");
+      if (snd2) snd2.placeholder = "01XXXXXXXXX";
       info.textContent = target ? (m[2] + target + " — পরিমাণ: " + tk(inv.total_amount) + "। পেমেন্টের পর নিচে প্রেরকের নম্বর ও TrxID দিন।")
         : "এই মাধ্যমের নম্বর এখনো যোগ করা হয়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করে নম্বর নিন, তারপর পেমেন্ট করে TrxID জমা দিন।";
     }
@@ -1318,7 +1360,7 @@ div.gig-gallery{min-height:180px}
     btn.onclick = async function () {
       var out = w.querySelector(".pOut"); out.innerHTML = "";
       var sender = w.querySelector(".pSender").value.trim(), trx = w.querySelector(".pTrx").value.trim();
-      if (!sender || !trx) return out.appendChild(el("div", "msg er", "প্রেরকের নম্বর ও TrxID দুটোই দিন।"));
+      if (!sender || !trx) return out.appendChild(el("div", "msg er", sel.value.indexOf("usdt")===0 ? "আপনার ওয়ালেট ঠিকানা ও TxID/TxHash দুটোই দিন।" : "প্রেরকের নম্বর ও TrxID দুটোই দিন।"));
       btn.disabled = true;
       var r = await db.from("payment_submissions").insert({
         invoice_id: inv.id, parent_id: user.id, method: sel.value,
@@ -5194,7 +5236,8 @@ div.gig-gallery{min-height:180px}
       var hay = [g.title,g.teacher_name,g.category,g.subcategory,g.class_level,g.description,(g.tags||[]).join(" ")].join(" ").toLowerCase();
       var words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
       /* ক্লাস ৮ / class 8 জাতীয় খোঁজ: সংখ্যাটা class_level-এ থাকলেই মিলবে */
-      var ok = words.every(function(w){ return hay.indexOf(w) >= 0 || (w==="ক্লাস"||w==="class"); });
+      var hayWords = hay.split(/[^\w\u0980-\u09FF]+/).filter(Boolean);
+      var ok = words.every(function(w){ return hay.indexOf(w) >= 0 || w==="ক্লাস" || w==="class" || fuzzyWord(w, hayWords); });
       if (!ok) return false;
     }
     return true;
@@ -5252,7 +5295,7 @@ div.gig-gallery{min-height:180px}
     return h + "</table></div>";
   }
   function gigDetail(g) {
-    recordRecent(g);
+    recordRecent(g); recordGigView(g);
     var revs = gigReviews.filter(function(r){ return (r.teacher_id&&r.teacher_id===g.teacher_id)||r.teacher===g.teacher_name; });
     var gal = g.thumbnail ? '<img class="gig-gallery" src="'+escHtml(g.thumbnail)+'" alt="">'
       : '<div class="gig-gallery gig-thumb-ph"><span style="font-size:64px">'+(GIG_ICON[g.category]||"📚")+'</span></div>';
@@ -5266,7 +5309,9 @@ div.gig-gallery{min-height:180px}
       ((g.tags||[]).length ? '<p>'+g.tags.map(function(t){return '<span class="badge">#'+escHtml(t)+"</span>";}).join(" ")+"</p>" : "")+
       "<h3>প্যাকেজ বেছে নিন</h3>"+gigPkgTable(g,true)+
       '<p class="note">অগ্রিম পেমেন্ট বিকাশ/নগদে অ্যাপে জমা (escrow) থাকবে; ক্লাস ঠিকমতো হলে মাস শেষে শিক্ষক ৮৫% পাবেন। লগইন ছাড়াই দেখতে পারবেন, অর্ডার/যোগাযোগে লগইন লাগবে।</p>'+
+      '<button class="btn full" id="gigAskBtn" style="margin-bottom:8px">❓ অর্ডারের আগে শিক্ষককে প্রশ্ন করুন</button>'+
       '<button class="btn ghost full" id="gigContactBtn">শিক্ষককে বার্তা পাঠান</button>'+
+      '<p class="note">👁️ এই গিগ দেখা হয়েছে '+bn(gigViewCount(g))+' বার</p>'+
       "<h3>রিভিউ</h3>"+(revs.length ? revs.map(function(r){return '<div class="item"><strong>★ '+bn(r.rating||"")+"</strong><p class='note'>"+escHtml(r.comment||"")+"</p></div>";}).join("") : '<p class="note">এখনো কোনো রিভিউ নেই।</p>')+
       ((g.faq||[]).length ? "<h3>সাধারণ জিজ্ঞাসা</h3>"+g.faq.map(function(f){return "<details><summary>"+escHtml(f.q)+"</summary><p class='note'>"+escHtml(f.a)+"</p></details>";}).join("") : "")+
       "<h3>একই ক্যাটাগরির অন্য শিক্ষক</h3><div class='gig-grid' id='gigSameCat'></div>",
@@ -5280,6 +5325,7 @@ div.gig-gallery{min-height:180px}
     m.querySelector("#gigFavBtn").onclick = function(){ toggleFav(g); this.textContent = isFav(g)?"♥ প্রিয়":"♡ প্রিয় করুন"; renderStrips(); };
     m.querySelector("#gigProfBtn").onclick = function(){ gigProfile(g); };
     m.querySelector("#gigContactBtn").onclick = function(){ gigContact(g); };
+    m.querySelector("#gigAskBtn").onclick = function(){ gigAsk(g); };
     m.querySelectorAll(".gig-order").forEach(function(b){
       b.onclick = function(){ gigOrder(g, gigPkgs(g)[Number(b.getAttribute("data-i"))]); };
     });
@@ -5346,11 +5392,35 @@ div.gig-gallery{min-height:180px}
       '<label>কুপন/ছাড় কোড (থাকলে)</label><div style="display:flex;gap:8px"><input id="goCoupon" placeholder="যেমন: EID10" style="text-transform:uppercase"><button class="btn ghost" id="goCouponBtn" type="button">কোড প্রয়োগ</button></div>'+
       '<p class="note" id="goCouponMsg"></p>'+
       '<div class="kv"><span>ছাড়ের পর পরিশোধযোগ্য</span><strong id="goTotal">'+(pkg.price?tk(pkg.price):"আলোচনা")+'</strong></div>'+
-      '<label>পেমেন্ট মাধ্যম</label><select id="goMethod"><option value="bkash">বিকাশ — '+escHtml(PAYMENT_CONFIG.bkash)+'</option><option value="nagad">নগদ — '+escHtml(PAYMENT_CONFIG.nagad)+'</option></select>'+
-      '<p class="note">উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
-      '<label>যে নম্বর থেকে পাঠিয়েছেন</label><input id="goSender" type="tel" placeholder="01XXXXXXXXX">'+
-      '<label>Transaction ID (TrxID)</label><input id="goTrx" placeholder="যেমন: 9HX7K2LMNP">'+
+      '<label>পেমেন্ট মাধ্যম</label><select id="goMethod"><option value="bkash">বিকাশ — '+escHtml(PAYMENT_CONFIG.bkash)+'</option><option value="nagad">নগদ — '+escHtml(PAYMENT_CONFIG.nagad)+'</option><option value="usdt-trc20">Crypto USDT — TRC20 (Tron)</option><option value="usdt-bep20">Crypto USDT — BEP20 (BSC)</option></select>'+
+      '<p class="note" id="goPayNote">উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
+      '<label id="goSenderLab">যে নম্বর থেকে পাঠিয়েছেন</label><input id="goSender" type="tel" placeholder="01XXXXXXXXX">'+
+      '<label id="goTrxLab">Transaction ID (TrxID)</label><input id="goTrx" placeholder="যেমন: 9HX7K2LMNP">'+
       '<button class="btn full" id="goSubmit" style="margin-top:14px">অর্ডার জমা দিন</button>', true);
+    m.querySelector("#goMethod").onchange = function(){
+      var v = this.value, note = m.querySelector("#goPayNote");
+      var sLab = m.querySelector("#goSenderLab"), tLab = m.querySelector("#goTrxLab");
+      var sIn = m.querySelector("#goSender"), submit = m.querySelector("#goSubmit");
+      if (v.indexOf("usdt") === 0) {
+        var net = v === "usdt-bep20" ? "bep20" : "trc20";
+        var addr = usdtAddr(net);
+        sLab.textContent = "আপনার নিজের ওয়ালেট ঠিকানা"; sIn.placeholder = "যে ওয়ালেট থেকে পাঠিয়েছেন";
+        tLab.textContent = "TxID / TxHash";
+        if (!addr) {
+          note.textContent = "অ্যাডমিন ওয়ালেট ঠিকানা শীঘ্রই — USDT (" + net.toUpperCase() + ") এখনো চালু হয়নি, এই মাধ্যমে অর্ডার জমা দেওয়া যাবে না। " + USDT_WARN;
+          submit.disabled = true;
+        } else {
+          note.textContent = "USDT (" + net.toUpperCase() + ") পাঠান এই ওয়ালেটে: " + addr +
+            " — ফি-র সমমূল্যের USDT। টাকা escrow-তে জমা থাকবে; TxHash যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন। " + USDT_WARN;
+          submit.disabled = false;
+        }
+      } else {
+        sLab.textContent = "যে নম্বর থেকে পাঠিয়েছেন"; sIn.placeholder = "01XXXXXXXXX";
+        tLab.textContent = "Transaction ID (TrxID)";
+        note.textContent = "উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।";
+        submit.disabled = false;
+      }
+    };
     var appliedCoupon = null;
     m.querySelector("#goCouponBtn").onclick = async function(){
       var code = m.querySelector("#goCoupon").value.trim().toUpperCase();
@@ -5368,7 +5438,7 @@ div.gig-gallery{min-height:180px}
       var student = m.querySelector("#goStudent").value.trim();
       var trx = m.querySelector("#goTrx").value.trim();
       if (!student) return toast("শিক্ষার্থীর নাম দিন।");
-      if (!trx) return toast("পেমেন্টের TrxID দিন।");
+      if (!trx) return toast(m.querySelector("#goMethod").value.indexOf("usdt")===0 ? "পেমেন্টের TxID/TxHash দিন।" : "পেমেন্টের TrxID দিন।");
       var order = { id:uid(), gig_id:String(g.id), gig_title:g.title, teacher_id:g.teacher_id||"", teacher_name:g.teacher_name,
         buyer_id:user.id, buyer_name:displayName, package_name:pkg.name||"বেসিক",
         original_amount:Number(pkg.price)||0,
@@ -5611,7 +5681,7 @@ div.gig-gallery{min-height:180px}
       if (!mine.length) { listBox.appendChild(el("div","empty","এখনো কোনো গিগ তৈরি করেননি। উপরের ফর্মে প্রথম গিগ প্রকাশ করুন।")); return; }
       mine.forEach(function(g){
         var d = item(listBox, g.title, g.status==="active"?"প্রকাশিত":"বিরত (Paused)",
-          [g.category+" • "+(g.class_level||"")+" • শুরু "+tk(gigPrice(g))+"/মাস • "+gigStars(g)]);
+          [g.category+" • "+(g.class_level||"")+" • শুরু "+tk(gigPrice(g))+"/মাস • "+gigStars(g), "👁️ ভিউ: "+bn(gigViewCount(g))+" বার"]);
         var rowB = el("div","gig-btnrow");
         var bEdit = el("button","btn ghost","সম্পাদনা");
         bEdit.onclick = function(){ gigForm(formBox, gigNorm(JSON.parse(JSON.stringify(g)))); formBox.scrollIntoView({behavior:"smooth"}); };
@@ -6107,6 +6177,531 @@ div.gig-gallery{min-height:180px}
     setInterval(bellRefresh, 60000);
   }
 
+    /* ---- প্রশ্ন, ওয়ালেট, উত্তোলন, বিরোধ, গিগ ভিউ, fuzzy সার্চ, সব ভাষা+মুদ্রা, USDT ---- */
+
+  /* 9) সার্চ auto-correct / fuzzy */
+  var SYN = { math:"গণিত", gonit:"গণিত", mathematics:"গণিত", english:"ইংরেজি", ingreji:"ইংরেজি",
+    science:"বিজ্ঞান", biggan:"বিজ্ঞান", bangla:"বাংলা", arabic:"আরবি", quran:"কুরআন", koran:"কুরআন",
+    drawing:"ড্রয়িং", spoken:"স্পোকেন", computer:"কম্পিউটার", freelancing:"ফ্রিল্যান্সিং", physics:"পদার্থ",
+    chemistry:"রসায়ন", biology:"জীববিজ্ঞান", teacher:"শিক্ষক", class:"ক্লাস" };
+  function normWord(w) {
+    return String(w||"").toLowerCase()
+      .replace(/[০-৯]/g, function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); })
+      .replace(/[\u064B-\u0652\u0670]/g, "");
+  }
+  function lev(a, b) {
+    if (Math.abs(a.length-b.length) > 2) return 99;
+    var dp = [], i, j;
+    for (i=0;i<=b.length;i++) dp[i]=[i];
+    for (j=0;j<=a.length;j++) dp[0][j]=j;
+    for (i=1;i<=b.length;i++) for (j=1;j<=a.length;j++)
+      dp[i][j] = Math.min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1] + (a[j-1]===b[i-1]?0:1));
+    return dp[b.length][a.length];
+  }
+  function fuzzyWord(w, hayWords) {
+    w = normWord(w);
+    if (SYN[w]) w = SYN[w];
+    if (!w) return true;
+    return hayWords.some(function(h){
+      h = normWord(h);
+      if (!h) return false;
+      if (h.indexOf(w) >= 0 || w.indexOf(h) >= 0) return true;
+      var tol = w.length <= 4 ? 1 : 2;
+      return lev(w, h) <= tol;
+    });
+  }
+
+  /* 8) গিগ ভিউ */
+  function gigViewCount(g) {
+    var m = lsGet("ot-gig-views", {});
+    return (Number(g.view_count)||0) + (Number(m[g.id])||0);
+  }
+  function recordGigView(g) {
+    var m = lsGet("ot-gig-views", {});
+    m[g.id] = (Number(m[g.id])||0) + 1; lsSet("ot-gig-views", m);
+    if (db) tryInsert("gig_views", { id:uid(), gig_id:String(g.id), teacher_id:g.teacher_id||null,
+      viewer_id:(user&&user.id)||null });
+  }
+  function gigViewsPanel(c) {
+    c.innerHTML = "<h3>👁️ আমার গিগের ভিউ</h3>";
+    gigLoad(true).then(async function(){
+      var mine = gigCache.filter(function(g){ return g.teacher_id === user.id; });
+      var serverCounts = {};
+      if (db) {
+        try {
+          var r = await db.from("gig_views").select("gig_id").eq("teacher_id", user.id).limit(5000);
+          (r.data||[]).forEach(function(x){ serverCounts[x.gig_id] = (serverCounts[x.gig_id]||0)+1; });
+        } catch (e) {}
+      }
+      if (!mine.length) return emptyIn(c, "এখনো কোনো গিগ প্রকাশ করেননি। গিগ প্রকাশ করলে অভিভাবকরা কতবার দেখলেন তা এখানে জানতে পারবেন।");
+      var total = 0;
+      mine.forEach(function(g){
+        var n = Math.max(gigViewCount(g), serverCounts[g.id]||0); total += n;
+        item(c, g.title, "👁️ "+bn(n)+" ভিউ",
+          [g.category+" • "+(g.class_level||"")+" • "+(g.status==="active"?"প্রকাশিত":"বিরত")]);
+      });
+      c.appendChild(el("p","note","মোট ভিউ: "+bn(total)+" বার। ভিউ বেশি কিন্তু অর্ডার কম হলে গিগের শিরোনাম, ছবি ও প্যাকেজের দাম আকর্ষণীয় করুন।"));
+    });
+  }
+
+  /* 2) অর্ডারের আগে শিক্ষককে প্রশ্ন */
+  function gigAsk(g) {
+    if (gigNeedLogin("শিক্ষককে প্রশ্ন করতে")) return;
+    var chips = ["ক্লাস কখন হবে?","কোন বই/সিলেবাস পড়াবেন?","ফ্রি ট্রায়াল ক্লাস আছে কি?",
+      "হোমওয়ার্ক ও পরীক্ষা নেবেন কি?","মাসে কয়টি ক্লাস হবে?","আমার সন্তানের দুর্বল বিষয়ে বিশেষ যত্ন নেবেন কি?"];
+    var m = gigModal("<h2>❓ "+escHtml(g.teacher_name||"শিক্ষক")+"-কে প্রশ্ন করুন</h2>"+
+      '<p class="note">অর্ডারের আগেই জেনে নিন — উত্তর পেলে নিশ্চিন্তে অর্ডার করতে পারবেন। মোবাইল নম্বর দেবেন না, যোগাযোগ প্ল্যাটফর্মের ভেতরেই রাখুন।</p>'+
+      '<div class="chiprow" id="askChips">'+chips.map(function(q){return '<button type="button">'+escHtml(q)+"</button>";}).join("")+"</div>"+
+      '<label>আপনার প্রশ্ন</label><textarea id="askMsg" rows="4" placeholder="যেমন: ক্লাস ৮-এর গণিতে সপ্তাহে ৩ দিন সন্ধ্যায় ক্লাস করা যাবে কি?"></textarea>'+
+      '<button class="btn full" id="askSend" style="margin-top:12px">প্রশ্ন পাঠান</button>', true);
+    m.querySelectorAll("#askChips button").forEach(function(b){
+      b.onclick = function(){ var t = m.querySelector("#askMsg"); t.value = (t.value?t.value+" ":"") + b.textContent; t.focus(); };
+    });
+    m.querySelector("#askSend").onclick = async function(){
+      var txt = m.querySelector("#askMsg").value.trim();
+      if (!txt) return toast("প্রশ্ন লিখুন।");
+      if (/01[3-9]\d{8}/.test(txt.replace(/[\s-]/g,""))) return toast("মোবাইল নম্বর দেওয়া যাবে না।");
+      var rec = { id:uid(), gig_id:String(g.id), gig_title:g.title||"", teacher_id:g.teacher_id||"",
+        teacher_name:g.teacher_name||"", buyer_id:user.id, from:displayName, question:txt,
+        answer:"", status:"pending", at:new Date().toISOString() };
+      var list = lsGet("ot-gig-questions", []); list.unshift(rec); lsSet("ot-gig-questions", list);
+      var ok = db ? await tryInsert("gig_contacts", { id:rec.id, gig_id:rec.gig_id,
+        teacher_id:g.teacher_id||null, buyer_id:user.id, message:"❓ প্রশ্ন: "+txt }) : false;
+      m.remove();
+      toast(ok ? "প্রশ্ন পাঠানো হয়েছে — শিক্ষক উত্তর দিলে ড্যাশবোর্ডে দেখতে পাবেন।"
+               : "প্রশ্ন এই ডিভাইসে সংরক্ষিত হয়েছে; সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন।");
+    };
+  }
+  async function questionsLoad() {
+    var byId = {};
+    lsGet("ot-gig-questions", []).forEach(function(q){ byId[q.id]=q; });
+    if (db && user) {
+      try {
+        var q = role==="teacher" ? db.from("gig_contacts").select("*").eq("teacher_id", user.id)
+          : role==="admin" ? db.from("gig_contacts").select("*").limit(100)
+          : db.from("gig_contacts").select("*").eq("buyer_id", user.id);
+        var r = await q.order("created_at",{ascending:false}).limit(100);
+        (r.data||[]).forEach(function(x){
+          if (String(x.message||"").indexOf("❓") !== 0) return;
+          if (!byId[x.id]) byId[x.id] = { id:x.id, gig_id:x.gig_id, teacher_id:x.teacher_id,
+            buyer_id:x.buyer_id, question:String(x.message).replace(/^❓ প্রশ্ন:\s*/,""),
+            answer:"", status:"pending", at:x.created_at };
+        });
+      } catch (e) {}
+    }
+    return Object.keys(byId).map(function(k){return byId[k];})
+      .filter(function(q){ return role==="admin" || q.buyer_id===user.id || q.teacher_id===user.id; })
+      .sort(function(a,b){ return String(b.at||"").localeCompare(String(a.at||"")); });
+  }
+  function questionsPanel(c) {
+    c.innerHTML = '<div class="empty">লোড হচ্ছে...</div>';
+    questionsLoad().then(function(list){
+      c.innerHTML = "";
+      if (!list.length) return emptyIn(c, role==="teacher"
+        ? "এখনো কোনো অভিভাবক প্রশ্ন করেননি। গিগের পেজ থেকে প্রশ্ন এলে এখানে দেখাবে।"
+        : "এখনো কোনো প্রশ্ন করেননি। শিক্ষকের গিগ খুলে “অর্ডারের আগে প্রশ্ন করুন” বাটনে প্রশ্ন পাঠান।");
+      list.forEach(function(q){
+        var d = item(c, "❓ "+(q.question||""), q.answer ? "উত্তর দেওয়া হয়েছে" : "উত্তর অপেক্ষমাণ",
+          [(q.gig_title?"গিগ: "+q.gig_title+" • ":"")+(q.teacher_name?"শিক্ষক: "+q.teacher_name+" • ":"")+(q.from?"প্রশ্নকর্তা: "+q.from+" • ":"")+dt(q.at),
+           q.answer ? "💬 উত্তর: "+q.answer : ""]);
+        if ((role==="teacher"||role==="admin") && !q.answer) {
+          var ta = el("textarea"); ta.rows = 2; ta.placeholder = "উত্তর লিখুন (মোবাইল নম্বর দেবেন না)";
+          var b = el("button","btn","উত্তর পাঠান"); b.style.marginTop = "8px";
+          b.onclick = async function(){
+            var txt = ta.value.trim(); if (!txt) return toast("উত্তর লিখুন।");
+            if (/01[3-9]\d{8}/.test(txt.replace(/[\s-]/g,""))) return toast("মোবাইল নম্বর দেওয়া যাবে না।");
+            q.answer = txt; q.status = "answered";
+            var local = lsGet("ot-gig-questions", []);
+            var i = local.findIndex(function(x){return x.id===q.id;});
+            if (i>=0) local[i] = q; else local.unshift(q);
+            lsSet("ot-gig-questions", local);
+            if (db) await tryInsert("gig_contacts", { id:uid(), gig_id:String(q.gig_id||""),
+              teacher_id:q.teacher_id||user.id, buyer_id:q.buyer_id||null, message:"💬 উত্তর: "+txt });
+            questionsPanel(c);
+          };
+          d.appendChild(ta); d.appendChild(b);
+        }
+      });
+    });
+  }
+
+  /* 5) অভিভাবকের ওয়ালেট (ব্যালেন্স/রিফান্ড লেজার) */
+  async function walletLoad() {
+    var byId = {};
+    lsGet("ot-wallet", []).forEach(function(x){ byId[x.id]=x; });
+    if (db && user) {
+      try {
+        var q = role==="admin" ? db.from("wallet_transactions").select("*").limit(200)
+          : db.from("wallet_transactions").select("*").eq("user_id", user.id);
+        var r = await q.order("created_at",{ascending:false});
+        (r.data||[]).forEach(function(x){ byId[x.id] = Object.assign({}, byId[x.id]||{}, x); });
+      } catch (e) {}
+    }
+    return Object.keys(byId).map(function(k){return byId[k];})
+      .filter(function(x){ return role==="admin" || x.user_id===user.id; })
+      .sort(function(a,b){ return String(b.created_at||b.at||"").localeCompare(String(a.created_at||a.at||"")); });
+  }
+  function walletPanel(c) {
+    c.innerHTML = '<div class="empty">লোড হচ্ছে...</div>';
+    Promise.all([walletLoad(), ordersLoad()]).then(function(res){
+      var list = res[0], orders = res[1];
+      c.innerHTML = "";
+      var bal = list.reduce(function(a,x){ return a + (x.type==="debit" ? -1 : 1) * (Number(x.amount)||0); }, 0);
+      var card = el("div","card");
+      card.innerHTML = "<h3>👛 ওয়ালেট ব্যালেন্স</h3><div class='wallet-bal'>"+tk(Math.max(bal,0))+"</div>"+
+        '<p class="note">রিফান্ড/ক্রেডিট এখানে জমা হয়; পরের অর্ডারে অ্যাডমিন যাচাই করে ব্যালেন্স থেকে কাটা যাবে। ব্যালেন্স শুধু অ্যাডমিনের যাচাই করা লেজার এন্ট্রি থেকেই বাড়ে — নিজে থেকে টাকা যোগ করা যায় না।</p>';
+      c.appendChild(card);
+      var cancelled = orders.filter(function(o){ return o.status==="cancelled" && o.buyer_id===user.id; });
+      if (role!=="admin" && cancelled.length)
+        c.appendChild(el("p","note","↩️ বাতিল অর্ডার "+bn(cancelled.length)+"টি — মোট "+tk(cancelled.reduce(function(a,o){return a+(Number(o.amount)||0);},0))+
+          " ফেরত যাচাই সাপেক্ষে ওয়ালেটে ক্রেডিট হবে। ক্রেডিট হলে নিচের লেজারে দেখাবে।"));
+      if (role==="admin") {
+        var f = el("div","card"); f.style.marginTop = "14px";
+        f.innerHTML = "<h3>লেজার এন্ট্রি যোগ করুন (অ্যাডমিন)</h3>";
+        var uidIn = field(f, "ব্যবহারকারীর User ID", "text", "profiles টেবিলের id");
+        var amtIn = field(f, "পরিমাণ (৳)", "number", "যেমন: 500");
+        var typeLab = el("label","","ধরন"); f.appendChild(typeLab);
+        var typeSel = el("select");
+        [["credit","ক্রেডিট (রিফান্ড/বোনাস যোগ)"],["debit","ডেবিট (অর্ডারে কাটা)"]].forEach(function(p){
+          typeSel.appendChild(new Option(p[1], p[0])); });
+        f.appendChild(typeSel);
+        var noteIn = field(f, "নোট", "text", "যেমন: বাতিল অর্ডারের রিফান্ড");
+        var b = el("button","btn","এন্ট্রি সংরক্ষণ করুন"); b.style.marginTop = "12px";
+        b.onclick = async function(){
+          var amt = Number(amtIn.value)||0;
+          if (!uidIn.value.trim() || amt<=0) return toast("User ID ও সঠিক পরিমাণ দিন।");
+          var rec = { id:uid(), user_id:uidIn.value.trim(), type:typeSel.value, amount:amt,
+            note:noteIn.value.trim(), status:"verified", created_at:new Date().toISOString() };
+          var local = lsGet("ot-wallet", []); local.unshift(rec); lsSet("ot-wallet", local);
+          var ok = db ? await tryInsert("wallet_transactions", rec) : false;
+          toast(ok ? "লেজার এন্ট্রি সংরক্ষিত হয়েছে।" : "এন্ট্রি এই ডিভাইসে সংরক্ষিত; সার্ভারে পাঠাতে new_features11.sql চালান।");
+          walletPanel(c);
+        };
+        f.appendChild(b); c.appendChild(f);
+      }
+      c.appendChild(el("h3","","লেজার (সব লেনদেন)"));
+      if (!list.length) c.appendChild(el("div","empty","এখনো কোনো ওয়ালেট লেনদেন নেই। রিফান্ড হলে এখানে দেখাবে।"));
+      list.forEach(function(x){
+        item(c, (x.type==="debit"?"➖ ডেবিট ":"➕ ক্রেডিট ")+tk(x.amount),
+          x.status==="verified" ? "যাচাইকৃত" : (x.status||""),
+          [(x.note||"")+(role==="admin"&&x.user_id?" • User: "+x.user_id:""), dt(x.created_at||x.at)]);
+      });
+    });
+  }
+
+  /* 6) শিক্ষকের টাকা উত্তোলন (বিকাশ/নগদ) */
+  async function withdrawalsLoad() {
+    var byId = {};
+    lsGet("ot-withdrawals", []).forEach(function(x){ byId[x.id]=x; });
+    if (db && user) {
+      try {
+        var q = role==="admin" ? db.from("withdrawals").select("*").limit(200)
+          : db.from("withdrawals").select("*").eq("teacher_id", user.id);
+        var r = await q.order("created_at",{ascending:false});
+        (r.data||[]).forEach(function(x){ byId[x.id] = Object.assign({}, byId[x.id]||{}, x); });
+      } catch (e) {}
+    }
+    return Object.keys(byId).map(function(k){return byId[k];})
+      .filter(function(x){ return role==="admin" || x.teacher_id===user.id; })
+      .sort(function(a,b){ return String(b.created_at||"").localeCompare(String(a.created_at||"")); });
+  }
+  function withdrawalsPanel(c) {
+    c.innerHTML = '<div class="empty">লোড হচ্ছে...</div>';
+    Promise.all([withdrawalsLoad(), ordersLoad()]).then(function(res){
+      var list = res[0], orders = res[1];
+      c.innerHTML = "";
+      if (role==="teacher") {
+        var earned = orders.filter(function(o){ return o.teacher_id===user.id && ["accepted","active","completed"].indexOf(o.status)>=0; })
+          .reduce(function(a,o){ return a + Math.round((Number(o.amount)||0)*0.85); }, 0);
+        var taken = list.filter(function(x){ return ["pending","approved","paid"].indexOf(x.status)>=0; })
+          .reduce(function(a,x){ return a + (Number(x.amount)||0); }, 0);
+        var avail = Math.max(earned - taken, 0);
+        var card = el("div","card");
+        card.innerHTML = "<h3>💸 উত্তোলনযোগ্য ব্যালেন্স</h3><div class='wallet-bal'>"+tk(avail)+"</div>"+
+          '<p class="note">হিসাব: গৃহীত/চলমান/সম্পন্ন অর্ডারের ৮৫% ('+tk(earned)+') − আগের উত্তোলন ('+tk(taken)+
+          ')। মাস শেষে ক্লাস যাচাইয়ের পর অ্যাডমিন বিকাশ/নগদে পাঠাবেন।</p>';
+        c.appendChild(card);
+        var f = el("div","card"); f.style.marginTop = "14px";
+        f.innerHTML = "<h3>উত্তোলনের অনুরোধ</h3>";
+        var amtIn = field(f, "পরিমাণ (৳)", "number", "যেমন: 2000");
+        var mLab = el("label","","মাধ্যম"); f.appendChild(mLab);
+        var mSel = el("select");
+        [["bkash","বিকাশ (bKash)"],["nagad","নগদ (Nagad)"]].forEach(function(p){ mSel.appendChild(new Option(p[1],p[0])); });
+        f.appendChild(mSel);
+        var numIn = field(f, "আপনার বিকাশ/নগদ নম্বর", "tel", "01XXXXXXXXX");
+        var b = el("button","btn","অনুরোধ পাঠান"); b.style.marginTop = "12px";
+        b.onclick = async function(){
+          var amt = Number(amtIn.value)||0, num = numIn.value.trim();
+          if (amt<=0) return toast("সঠিক পরিমাণ দিন।");
+          if (amt>avail) return toast("উত্তোলনযোগ্য ব্যালেন্সের বেশি চাওয়া যাবে না ("+tk(avail)+")।");
+          if (!/^01[3-9]\d{8}$/.test(num.replace(/[\s-]/g,""))) return toast("সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।");
+          var rec = { id:uid(), teacher_id:user.id, teacher_name:displayName, amount:amt,
+            method:mSel.value, number:num, status:"pending", created_at:new Date().toISOString() };
+          var local = lsGet("ot-withdrawals", []); local.unshift(rec); lsSet("ot-withdrawals", local);
+          var ok = db ? await tryInsert("withdrawals", rec) : false;
+          toast(ok ? "উত্তোলনের অনুরোধ পাঠানো হয়েছে।" : "অনুরোধ এই ডিভাইসে সংরক্ষিত; সার্ভারে পাঠাতে new_features11.sql চালান।");
+          withdrawalsPanel(c);
+        };
+        f.appendChild(b); c.appendChild(f);
+      }
+      c.appendChild(el("h3","", role==="admin" ? "সব উত্তোলনের অনুরোধ" : "আমার উত্তোলনের অনুরোধ"));
+      if (!list.length) c.appendChild(el("div","empty","এখনো কোনো উত্তোলনের অনুরোধ নেই।"));
+      var STW = { pending:"অপেক্ষমাণ", approved:"অনুমোদিত", paid:"পরিশোধিত", rejected:"প্রত্যাখ্যাত" };
+      list.forEach(function(x){
+        var d = item(c, tk(x.amount)+" — "+(x.method==="nagad"?"নগদ":"বিকাশ"), STW[x.status]||x.status,
+          [(x.teacher_name?"শিক্ষক: "+x.teacher_name+" • ":"")+"নম্বর: "+(x.number||"")+" • "+dt(x.created_at),
+           x.admin_note ? "অ্যাডমিন নোট: "+x.admin_note : ""]);
+        if (role==="admin" && x.status!=="paid" && x.status!=="rejected") {
+          var rowB = el("div","gig-btnrow");
+          [["অনুমোদন","approved"],["পরিশোধিত চিহ্নিত করুন","paid"],["প্রত্যাখ্যান","rejected"]].forEach(function(pair){
+            var bb = el("button","btn ghost",pair[0]);
+            bb.onclick = async function(){
+              x.status = pair[1];
+              var local = lsGet("ot-withdrawals", []);
+              var i = local.findIndex(function(y){return y.id===x.id;});
+              if (i>=0) local[i] = x; else local.unshift(x);
+              lsSet("ot-withdrawals", local);
+              if (db) await db.from("withdrawals").update({status:pair[1]}).eq("id", x.id);
+              withdrawalsPanel(c);
+            };
+            rowB.appendChild(bb);
+          });
+          d.appendChild(rowB);
+        }
+      });
+    });
+  }
+
+  /* 7) বিরোধ মীমাংসা */
+  async function disputesLoad() {
+    var byId = {};
+    lsGet("ot-disputes", []).forEach(function(x){ byId[x.id]=x; });
+    if (db && user) {
+      try {
+        var r = await db.from("disputes").select("*").order("created_at",{ascending:false}).limit(200);
+        (r.data||[]).forEach(function(x){ byId[x.id] = Object.assign({}, byId[x.id]||{}, x); });
+      } catch (e) {}
+    }
+    return Object.keys(byId).map(function(k){return byId[k];})
+      .filter(function(x){ return role==="admin" || x.raised_by===user.id || x.teacher_id===user.id || x.buyer_id===user.id; })
+      .sort(function(a,b){ return String(b.created_at||"").localeCompare(String(a.created_at||"")); });
+  }
+  function disputesPanel(c) {
+    c.innerHTML = '<div class="empty">লোড হচ্ছে...</div>';
+    disputesLoad().then(function(list){
+      c.innerHTML = "";
+      if (role!=="admin") {
+        var f = el("div","card");
+        f.innerHTML = "<h3>⚖️ বিরোধ/অভিযোগ জানান</h3>"+
+          '<p class="note">ক্লাস হয়নি, পেমেন্ট বা আচরণ নিয়ে সমস্যা হলে এখানে জানান। অ্যাডমিন দুই পক্ষের কথা শুনে সিদ্ধান্ত দেবেন — প্রয়োজনে escrow থেকে রিফান্ড ওয়ালেটে ক্রেডিট হবে।</p>';
+        var catLab = el("label","","অভিযোগের ধরন"); f.appendChild(catLab);
+        var catSel = el("select");
+        ["ক্লাস হয়নি","পেমেন্ট/রিফান্ড","শিক্ষকের আচরণ","অভিভাবকের আচরণ","অন্যান্য"].forEach(function(t){
+          catSel.appendChild(new Option(t,t)); });
+        f.appendChild(catSel);
+        var ordIn = field(f, "অর্ডার ID (থাকলে)", "text", "অর্ডারের তালিকা থেকে ID");
+        var detLab = el("label","","বিস্তারিত লিখুন"); f.appendChild(detLab);
+        var det = el("textarea"); det.rows = 4; det.placeholder = "কী হয়েছে, কবে হয়েছে — স্পষ্ট করে লিখুন";
+        f.appendChild(det);
+        var b = el("button","btn","অভিযোগ জমা দিন"); b.style.marginTop = "12px";
+        b.onclick = async function(){
+          if (!det.value.trim()) return toast("বিস্তারিত লিখুন।");
+          var rec = { id:uid(), raised_by:user.id, raised_name:displayName, raised_role:role,
+            category:catSel.value, order_id:ordIn.value.trim(), details:det.value.trim(),
+            status:"open", decision:"", created_at:new Date().toISOString() };
+          var local = lsGet("ot-disputes", []); local.unshift(rec); lsSet("ot-disputes", local);
+          var ok = db ? await tryInsert("disputes", rec) : false;
+          toast(ok ? "অভিযোগ জমা হয়েছে — অ্যাডমিন সিদ্ধান্ত জানাবেন।" : "অভিযোগ এই ডিভাইসে সংরক্ষিত; সার্ভারে পাঠাতে new_features11.sql চালান।");
+          disputesPanel(c);
+        };
+        f.appendChild(b); c.appendChild(f);
+      }
+      c.appendChild(el("h3","", role==="admin" ? "সব বিরোধ (সিদ্ধান্ত দিন)" : "আমার অভিযোগ"));
+      if (!list.length) c.appendChild(el("div","empty","কোনো বিরোধ/অভিযোগ নেই।"));
+      var STD = { open:"পর্যালোচনাধীন", resolved:"মীমাংসিত", refunded:"রিফান্ডের সিদ্ধান্ত", rejected:"প্রত্যাখ্যাত" };
+      list.forEach(function(x){
+        var d = item(c, "⚖️ "+(x.category||"অভিযোগ"), STD[x.status]||x.status,
+          [(x.raised_name?"অভিযোগকারী: "+x.raised_name+" • ":"")+(x.order_id?"অর্ডার: "+x.order_id+" • ":"")+dt(x.created_at),
+           x.details||"", x.decision ? "✅ অ্যাডমিনের সিদ্ধান্ত: "+x.decision : ""]);
+        if (role==="admin" && x.status==="open") {
+          var ta = el("textarea"); ta.rows = 2; ta.placeholder = "সিদ্ধান্ত লিখুন (যেমন: যাচাইয়ে ক্লাস হয়নি — ওয়ালেটে রিফান্ড ক্রেডিট করা হলো)";
+          d.appendChild(ta);
+          var rowB = el("div","gig-btnrow");
+          [["মীমাংসিত","resolved"],["রিফান্ডের সিদ্ধান্ত","refunded"],["প্রত্যাখ্যান","rejected"]].forEach(function(pair){
+            var bb = el("button","btn ghost",pair[0]);
+            bb.onclick = async function(){
+              if (!ta.value.trim()) return toast("আগে সিদ্ধান্ত লিখুন।");
+              x.status = pair[1]; x.decision = ta.value.trim();
+              var local = lsGet("ot-disputes", []);
+              var i = local.findIndex(function(y){return y.id===x.id;});
+              if (i>=0) local[i] = x; else local.unshift(x);
+              lsSet("ot-disputes", local);
+              if (db) await db.from("disputes").update({status:pair[1], decision:x.decision}).eq("id", x.id);
+              disputesPanel(c);
+            };
+            rowB.appendChild(bb);
+          });
+          d.appendChild(rowB);
+        }
+      });
+    });
+  }
+
+  /* 6-Crypto) USDT সেটিংস (অ্যাডমিন, এই ডিভাইসে) */
+  function usdtAddr(net) {
+    try { return (localStorage.getItem(net==="bep20" ? "ot-usdt-bep20" : "ot-usdt-trc20") || "").trim(); }
+    catch (e) { return ""; }
+  }
+  var USDT_WARN = "⚠️ সতর্কতা: ক্রিপ্টোর দাম ওঠানামা করে — পাঠানোর মুহূর্তের USDT মূল্যেই হিসাব হবে। ভুল নেটওয়ার্কে (TRC20-এর বদলে BEP20 বা উল্টো) পাঠালে টাকা চিরতরে হারিয়ে যেতে পারে, ফেরত পাওয়া যাবে না। নিজের দেশের আইনে ক্রিপ্টো লেনদেন বৈধ কিনা আগে যাচাই করুন। টাকা escrow-তে জমা থাকবে; TxID/TxHash যাচাইয়ের পরই অর্ডার চালু হবে।";
+  function paySettingsPanel(c) {
+    c.innerHTML = "";
+    var card = el("div","card");
+    card.innerHTML = "<h3>⚙️ পেমেন্ট সেটিংস — Crypto USDT</h3>"+
+      '<p class="note">নিজের USDT ওয়ালেট ঠিকানা বসালে অর্ডার/বিল পেমেন্টে USDT (TRC20/BEP20) অপশন চালু হবে। ঠিকানা না বসালে ব্যবহারকারী দেখবেন: “অ্যাডমিন ওয়ালেট ঠিকানা শীঘ্রই” — কোনো ভুয়া ঠিকানা দেখানো হয় না। ঠিকানা আপাতত এই ডিভাইসেই সংরক্ষিত থাকে; সব ডিভাইসে দেখাতে সার্ভার সেটিংস লাগবে।</p>'+
+      '<p class="note">'+USDT_WARN+"</p>";
+    var trc = field(card, "USDT TRC20 (Tron) ওয়ালেট ঠিকানা", "text", "T দিয়ে শুরু, ৩৪ অক্ষর");
+    trc.value = usdtAddr("trc20");
+    var bep = field(card, "USDT BEP20 (BSC) ওয়ালেট ঠিকানা", "text", "0x দিয়ে শুরু, ৪২ অক্ষর");
+    bep.value = usdtAddr("bep20");
+    var b = el("button","btn","সংরক্ষণ করুন"); b.style.marginTop = "12px";
+    b.onclick = function(){
+      var t = trc.value.trim(), e2 = bep.value.trim();
+      if (t && !/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(t)) return toast("TRC20 ঠিকানা ঠিক মনে হচ্ছে না (T দিয়ে শুরু, ৩৪ অক্ষর হতে হবে)।");
+      if (e2 && !/^0x[0-9a-fA-F]{40}$/.test(e2)) return toast("BEP20 ঠিকানা ঠিক মনে হচ্ছে না (0x দিয়ে শুরু, ৪২ অক্ষর হতে হবে)।");
+      try {
+        localStorage.setItem("ot-usdt-trc20", t);
+        localStorage.setItem("ot-usdt-bep20", e2);
+      } catch (err) {}
+      toast(t||e2 ? "USDT ওয়ালেট ঠিকানা সংরক্ষিত হয়েছে।" : "ঠিকানা খালি রাখা হয়েছে — ব্যবহারকারী “শীঘ্রই” দেখবেন।");
+    };
+    card.appendChild(b); c.appendChild(card);
+  }
+
+  /* 10) সব ভাষা (Google Translate + নিজস্ব BN/EN) ও মুদ্রা */
+  window.OT_RATES = { BDT:1, USD:0.0082, EUR:0.0076, GBP:0.0065, INR:0.69, PKR:2.28, AED:0.030, SAR:0.031 };
+  window.OT_SYM = { BDT:"৳", USD:"$", EUR:"€", GBP:"£", INR:"₹", PKR:"Rs", AED:"د.إ", SAR:"ر.س" };
+  var LANGS = [["bn","বাংলা"],["en","English"],["hi","हिन्दी"],["ur","اردو"],["ar","العربية"],
+    ["es","Español"],["fr","Français"],["de","Deutsch"],["pt","Português"],["ru","Русский"],
+    ["zh-CN","中文"],["ja","日本語"],["ko","한국어"],["tr","Türkçe"],["id","Bahasa Indonesia"],
+    ["it","Italiano"],["nl","Nederlands"],["pl","Polski"],["fa","فارسی"],["ps","پښتو"],
+    ["ta","தமிழ்"],["te","తెలుగు"],["ml","മലയാളം"],["vi","Tiếng Việt"],["th","ไทย"]];
+  var RTL_LANGS = ["ar","ur","fa","ps"];
+  var I18N_EN = [
+    [".logo", "Online Tuition"],
+    ["#home .hero h1", "Find the best tutor across Bangladesh — and beyond"],
+    ["#home .hero p", "Parents post tuition needs, teachers register free and apply. Live classes and whiteboard from your mobile."],
+    ["#gigSearchHero", "What do you want to learn? e.g. Class 8 Math", "placeholder"],
+    ["#gigSearchBtn", "🔍 Find a teacher"]
+  ];
+  var i18nOrig = {};
+  function applyOwnI18n(lang) {
+    I18N_EN.forEach(function(row, i){
+      var node = document.querySelector(row[0]); if (!node) return;
+      var isPh = row[2] === "placeholder";
+      if (!(i in i18nOrig)) i18nOrig[i] = isPh ? node.placeholder : node.innerHTML;
+      if (lang === "en") { if (isPh) node.placeholder = row[1]; else node.innerHTML = row[1]; }
+      else { if (isPh) node.placeholder = i18nOrig[i]; else node.innerHTML = i18nOrig[i]; }
+    });
+    document.querySelectorAll('[data-open="login"]').forEach(function(b){
+      if (!b.dataset.bn) b.dataset.bn = b.textContent;
+      b.textContent = lang==="en" ? "Log in" : b.dataset.bn;
+    });
+    document.querySelectorAll('[data-open="register"]').forEach(function(b){
+      if (!b.dataset.bn) b.dataset.bn = b.textContent;
+      b.textContent = lang==="en" ? (b.dataset.role==="teacher" ? "Register as teacher"
+        : b.dataset.role==="parent" ? "Register as parent" : "Register") : b.dataset.bn;
+    });
+  }
+  var gtLoaded = false;
+  window.googleTranslateElementInit = function(){
+    try {
+      new google.translate.TranslateElement({ pageLanguage:"bn",
+        includedLanguages: LANGS.map(function(l){return l[0];}).join(","),
+        autoDisplay:false }, "google_translate_element");
+    } catch (e) {}
+  };
+  function gtApply(lang) {
+    var tries = 0;
+    (function poll(){
+      var combo = document.querySelector(".goog-te-combo");
+      if (combo) {
+        combo.value = lang;
+        combo.dispatchEvent(new Event("change"));
+        return;
+      }
+      if (++tries < 40) setTimeout(poll, 250);
+    })();
+  }
+  function setLang(lang, reloadIfBn) {
+    try { localStorage.setItem("ot-lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
+    document.documentElement.dir = RTL_LANGS.indexOf(lang) >= 0 ? "rtl" : "ltr";
+    document.querySelectorAll(".langSel").forEach(function(s){ s.value = lang; });
+    var note = $("langNote");
+    if (note) {
+      if (lang === "bn") { note.classList.add("hidden"); note.textContent = ""; }
+      else {
+        note.classList.remove("hidden");
+        note.textContent = "🌐 স্বয়ংক্রিয় অনুবাদ (Google Translate) — কিছু শব্দে ভুল থাকতে পারে। মূল ভাষা: বাংলা।";
+      }
+    }
+    applyOwnI18n(lang === "en" ? "en" : "bn");
+    if (lang === "bn") {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/";
+      if (reloadIfBn && document.querySelector(".goog-te-combo")) location.reload();
+      return;
+    }
+    document.cookie = "googtrans=/bn/" + lang + "; path=/";
+    if (!gtLoaded) {
+      gtLoaded = true;
+      var sc = document.createElement("script");
+      sc.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      sc.onerror = function(){ toast("অনুবাদ সার্ভিস লোড হয়নি — ইন্টারনেট যাচাই করে আবার চেষ্টা করুন।"); };
+      document.body.appendChild(sc);
+    }
+    gtApply(lang);
+  }
+  function setCurrency(cur) {
+    try { localStorage.setItem("ot-currency", cur); } catch (e) {}
+    document.querySelectorAll(".curSel").forEach(function(s){ s.value = cur; });
+    if (cur !== "BDT")
+      toast("দাম "+cur+"-তে আনুমানিক হারে দেখানো হচ্ছে (1 "+cur+" ≈ ৳"+
+        Math.round(1/window.OT_RATES[cur])+")। আসল পেমেন্ট টাকায় (৳) হিসাব হবে।");
+    var hm = $("homeMarketplace");
+    if (hm && !$("home").classList.contains("hidden")) marketplacePanel(hm);
+    if (user && !$("dashboard").classList.contains("hidden") && typeof render === "function") render(current);
+  }
+  function langCurInit() {
+    var savedLang = "bn", savedCur = "BDT";
+    try {
+      savedLang = localStorage.getItem("ot-lang") || "bn";
+      savedCur = localStorage.getItem("ot-currency") || "BDT";
+    } catch (e) {}
+    document.querySelectorAll(".langSel").forEach(function(sel){
+      sel.innerHTML = "";
+      LANGS.forEach(function(l){ sel.appendChild(new Option("🌐 "+l[1], l[0])); });
+      sel.value = savedLang;
+      sel.onchange = function(){ setLang(sel.value, true); };
+    });
+    document.querySelectorAll(".curSel").forEach(function(sel){
+      sel.innerHTML = "";
+      Object.keys(window.OT_RATES).forEach(function(cur){
+        sel.appendChild(new Option(window.OT_SYM[cur]+" "+cur, cur)); });
+      sel.value = savedCur;
+      sel.onchange = function(){ setCurrency(sel.value); };
+    });
+    if (savedLang !== "bn") setLang(savedLang, false);
+    else { document.documentElement.lang = "bn"; document.documentElement.dir = "ltr"; }
+  }
+  langCurInit();
+
+  LOAD.wallet = function(c){ walletPanel(c); };
+  LOAD.withdrawals = function(c){ withdrawalsPanel(c); };
+  LOAD.disputes = function(c){ disputesPanel(c); };
+  LOAD.questions = function(c){ questionsPanel(c); };
+  LOAD.gigviews = function(c){ gigViewsPanel(c); };
+  LOAD.paysettings = function(c){ paySettingsPanel(c); };
+
   LOAD.market = function(c){ marketplacePanel(c, true); };
   LOAD.gigs = function(c){ gigManagePanel(c); };
   LOAD.orders = function(c){ ordersPanel(c); };
@@ -6477,5 +7072,7 @@ div.gig-gallery{min-height:180px}
   form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
 })();
 </script>
+<div id="google_translate_element" class="notranslate"></div>
+<div id="langNote" class="hidden notranslate"></div>
 </body>
 </html>
