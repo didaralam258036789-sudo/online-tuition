@@ -305,8 +305,12 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 </div></section>
 <section class="blk" id="unique"><div class="wrap">
   <h2>✨ আমাদের বিশেষ সুবিধা</h2>
-  <p class="sub">ফ্রি ট্রায়াল ক্লাস, ক্লাস রেকর্ডিং, রেজাল্ট ট্র্যাকার, SSC/HSC ব্যাচ, হিফজ ট্র্যাকার, শিক্ষকের ভিডিও, রেফারেল বোনাস, সার্টিফিকেট, অভিভাবক-শিক্ষক মিটিং ও মেধা প্রতিযোগিতা — সব এক জায়গায়।</p>
+  <p class="sub">ফ্রি ট্রায়াল, রেকর্ডিং, রেজাল্ট ট্র্যাকার, SSC/HSC ব্যাচ, হিফজ ট্র্যাকার, সন্দেহ সমাধান, ভয়েস হোমওয়ার্ক, নোটিফিকেশন, গ্রুপ ব্যাচ, লাইভ রিভিশন, স্পোকেন ও ফ্রিল্যান্সিং কোর্স, স্টাডি প্ল্যানার, পরীক্ষা হল, ডেমো ক্লাস, অডিও পাঠ, রিপোর্ট কার্ড, ব্যাজ-পয়েন্ট, BCS/ব্যাংক প্রস্তুতিসহ ৩০টি বিশেষ সুবিধা — সব এক জায়গায়।</p>
   <div id="homeUnique"></div>
+  <h3 style="margin-top:26px">🚀 আরও সুবিধা</h3>
+  <div id="homeMore"></div>
+  <h3 style="margin-top:26px">🌟 আরও নতুন সুবিধা</h3>
+  <div id="homeExtra"></div>
 </div></section>
 <footer><div class="wrap">
   <div class="foot">
@@ -386,9 +390,9 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
   var CLASSES = ["ক্লাস ১–৫","ক্লাস ৬–৮","ক্লাস ৯–১০","একাদশ–দ্বাদশ","ভর্তি প্রস্তুতি","ইংরেজি মাধ্যম"];
 
   var MENUS = {
-    parent: [["overview","ড্যাশবোর্ড"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
+    parent: [["overview","ড্যাশবোর্ড"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
     admin: [["overview","ড্যাশবোর্ড"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
-    teacher: [["overview","ড্যাশবোর্ড"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
+    teacher: [["overview","ড্যাশবোর্ড"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
   };
   var EMPTY = {
     newpost: "টিউশন পোস্ট করার ফর্ম ডাটাবেস সংযোগের পর চালু হবে।",
@@ -2573,6 +2577,912 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
   }
   LOAD.unique = function (c) { uniquePanel(c); };
 
+  /* ---- আরও ১০টি ফিচার ---- */
+  var DISTRICTS64 = ["বাগেরহাট","বান্দরবান","বরগুনা","বরিশাল","ভোলা","বগুড়া","ব্রাহ্মণবাড়িয়া","চাঁদপুর","চাঁপাইনবাবগঞ্জ","চট্টগ্রাম","চুয়াডাঙ্গা","কক্সবাজার","কুমিল্লা","ঢাকা","দিনাজপুর","ফরিদপুর","ফেনী","গাইবান্ধা","গাজীপুর","গোপালগঞ্জ","হবিগঞ্জ","জামালপুর","যশোর","ঝালকাঠি","ঝিনাইদহ","জয়পুরহাট","খাগড়াছড়ি","খুলনা","কিশোরগঞ্জ","কুড়িগ্রাম","কুষ্টিয়া","লক্ষ্মীপুর","লালমনিরহাট","মাদারীপুর","মাগুরা","মানিকগঞ্জ","মেহেরপুর","মৌলভীবাজার","মুন্সীগঞ্জ","ময়মনসিংহ","নওগাঁ","নড়াইল","নারায়ণগঞ্জ","নরসিংদী","নাটোর","নেত্রকোণা","নীলফামারী","নোয়াখালী","পাবনা","পঞ্চগড়","পটুয়াখালী","পিরোজপুর","রাজবাড়ী","রাজশাহী","রাঙামাটি","রংপুর","সাতক্ষীরা","শরীয়তপুর","শেরপুর","সিরাজগঞ্জ","সুনামগঞ্জ","সিলেট","টাঙ্গাইল","ঠাকুরগাঁও"];
+  function localNote2(c) { noteBox(c, "তথ্য এই ডিভাইসে সংরক্ষিত হচ্ছে। সবার ডিভাইসে দেখাতে Supabase-এ new_features2.sql চালাতে হবে।"); }
+  function selectField(parent, label, options) {
+    var w = el("div"); w.appendChild(el("label", "", label));
+    var s = el("select"); options.forEach(function (o) { var op = el("option", "", o); op.value = o; s.appendChild(op); });
+    w.appendChild(s); parent.appendChild(w); return s;
+  }
+  function notifyNow(title, body) {
+    if (!("Notification" in window)) return toast("এই ব্রাউজারে নোটিফিকেশন নেই।");
+    if (Notification.permission === "granted") new Notification(title, { body: body });
+    else Notification.requestPermission().then(function (p) { if (p === "granted") new Notification(title, { body: body }); else toast("নোটিফিকেশনের অনুমতি দেওয়া হয়নি।"); });
+  }
+
+  /* ১. সন্দেহ সমাধান */
+  function solveLocal(q) {
+    var s = q.replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); }).replace(/×/g, "*").replace(/÷/g, "/").replace(/,/g, "").trim();
+    var m = s.match(/^(-?\d+(?:\.\d+)?)\s*%\s*(?:of|এর)?\s*(-?\d+(?:\.\d+)?)$/i);
+    if (m) { var r = Number(m[1]) * Number(m[2]) / 100; return ["ধাপ ১: " + m[2] + "-এর " + m[1] + "% = " + m[2] + " × " + m[1] + " ÷ ১০০", "ধাপ ২: হিসাব করলে পাই " + r, "✅ উত্তর: " + r]; }
+    m = s.match(/^([+-]?\d*(?:\.\d+)?)\s*x\s*([+-]\s*\d+(?:\.\d+)?)?\s*=\s*(-?\d+(?:\.\d+)?)$/i);
+    if (m) {
+      var a = (m[1] === "" || m[1] === "+") ? 1 : m[1] === "-" ? -1 : Number(m[1]);
+      var b = m[2] ? Number(m[2].replace(/\s/g, "")) : 0, cc = Number(m[3]);
+      if (a === 0) return null;
+      var x = (cc - b) / a;
+      return ["ধাপ ১: " + a + "x " + (b >= 0 ? "+ " + b : "- " + Math.abs(b)) + " = " + cc, "ধাপ ২: " + a + "x = " + cc + " - (" + b + ") = " + (cc - b), "ধাপ ৩: x = " + (cc - b) + " ÷ " + a + " = " + x, "✅ উত্তর: x = " + x];
+    }
+    if (/^[0-9+\-*/().\s^]+$/.test(s) && /\d/.test(s) && /[+\-*/^]/.test(s)) {
+      try {
+        var expr = s.replace(/\^/g, "**");
+        var val = Function('"use strict";return(' + expr + ")")();
+        if (typeof val === "number" && isFinite(val)) return ["ধাপ ১: বন্ধনী ও গুণ-ভাগ আগে, তারপর যোগ-বিয়োগ (BODMAS নিয়ম)।", "ধাপ ২: " + s + " হিসাব করলে পাই " + val, "✅ উত্তর: " + val];
+      } catch (e) {}
+    }
+    return null;
+  }
+  function doubtPanel(c) {
+    noteBox(c, "অঙ্কের ছবি তুলে বা প্রশ্ন লিখে পাঠান। সহজ অঙ্ক/সমীকরণের ধাপে ধাপে সমাধান এখানেই সঙ্গে সঙ্গে পাবেন; বাকি প্রশ্নের উত্তর শিক্ষক দেবেন। সৎ কথা: এই ওয়েবসাইটে AI API নেই, তাই ছবি পড়ে AI উত্তর দেওয়া হয় না — ছবির প্রশ্ন শিক্ষকের কাছে যায়।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var subj = field(form, "বিষয় ও ক্লাস", "text", "যেমন: গণিত, ক্লাস ৮");
+    var qIn = field(form, "প্রশ্ন লিখুন (অঙ্ক হলে যেমন: 2x+5=15 বা 25% of 200)", "text", "প্রশ্নটি লিখুন");
+    var photoWrap = el("div"); photoWrap.appendChild(el("label", "", "অথবা অঙ্কের ছবি দিন"));
+    var photo = el("input"); photo.type = "file"; photo.accept = "image/*"; photoWrap.appendChild(photo); form.appendChild(photoWrap);
+    var preview = el("div"); c.appendChild(preview);
+    var photoData = "";
+    photo.onchange = function () {
+      var f = photo.files[0]; if (!f) return;
+      if (f.size > 700000) return toast("ছবি ৭০০KB-এর মধ্যে দিন।");
+      var rd = new FileReader();
+      rd.onload = function () { photoData = rd.result; preview.innerHTML = ""; var img = el("img"); img.src = photoData; img.style.maxWidth = "100%"; img.style.borderRadius = "12px"; preview.appendChild(img); };
+      rd.readAsDataURL(f);
+    };
+    var row = el("div", "chip-row"); c.appendChild(row);
+    var solveBtn = el("button", "btn", "⚡ সঙ্গে সঙ্গে সমাধান দেখুন");
+    var sendBtn = el("button", "btn ghost", "👩‍🏫 শিক্ষককে পাঠান");
+    row.appendChild(solveBtn); row.appendChild(sendBtn);
+    var out = el("div"); c.appendChild(out);
+    var list = el("div"); c.appendChild(list);
+    var items = lsGet("ot-doubts", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "আমার প্রশ্ন ও শিক্ষকের উত্তর"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো প্রশ্ন পাঠানো হয়নি।"));
+      items.forEach(function (it) {
+        var d = el("div", "ayah");
+        d.appendChild(el("p", "", (it.subject || "") + " — " + (it.question || "ছবির প্রশ্ন")));
+        if (it.image) { var img = el("img"); img.src = it.image; img.style.maxWidth = "220px"; img.style.borderRadius = "10px"; d.appendChild(img); }
+        d.appendChild(el("p", "note", it.answer ? "✅ শিক্ষকের উত্তর: " + it.answer : "⏳ শিক্ষকের উত্তরের অপেক্ষায়"));
+        if (role === "teacher" && !it.answer) {
+          var ans = field(d, "উত্তর লিখুন", "text", "ধাপে ধাপে সমাধান লিখুন");
+          var b = el("button", "btn", "উত্তর পাঠান");
+          b.onclick = function () {
+            if (!ans.value.trim()) return toast("উত্তর লিখুন।");
+            it.answer = ans.value.trim(); lsSet("ot-doubts", items); draw();
+            if (db && it.id && it.id.length > 20) db.from("doubt_questions").update({ answer: it.answer, status: "answered" }).eq("id", it.id).then(function () {});
+            toast("উত্তর পাঠানো হয়েছে।");
+          };
+          d.appendChild(b);
+        }
+        list.appendChild(d);
+      });
+    }
+    solveBtn.onclick = function () {
+      out.innerHTML = "";
+      var steps = solveLocal(qIn.value.trim());
+      var d = el("div", "card");
+      if (steps) { d.appendChild(el("h3", "", "⚡ ধাপে ধাপে সমাধান")); steps.forEach(function (t) { d.appendChild(el("p", "", t)); }); }
+      else d.appendChild(el("p", "", "এই প্রশ্নের তাৎক্ষণিক সমাধান এখানে দেওয়া যাচ্ছে না। ‘শিক্ষককে পাঠান’ চাপুন — শিক্ষক ধাপে ধাপে উত্তর দেবেন।"));
+      out.appendChild(d);
+    };
+    sendBtn.onclick = function () {
+      if (!qIn.value.trim() && !photoData) return toast("প্রশ্ন লিখুন বা ছবি দিন।");
+      if (!user) { openModal("login"); return toast("শিক্ষককে পাঠাতে লগইন করুন।"); }
+      var it = { id: uid(), owner_id: user.id, name: displayName, subject: subj.value.trim(), question: qIn.value.trim(), image: photoData, answer: "", status: "pending", created_at: new Date().toISOString() };
+      items.unshift(it); lsSet("ot-doubts", items); draw();
+      sbInsert("doubt_questions", { owner_id: user.id, name: displayName, subject: it.subject, question: it.question, status: "pending" })
+        .then(function (ok) { toast(ok ? "প্রশ্ন শিক্ষকের কাছে পাঠানো হয়েছে।" : "প্রশ্ন এই ডিভাইসে সংরক্ষিত হয়েছে (সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন)।"); });
+    };
+    draw();
+    sbSelect("doubt_questions", "created_at").then(function (rows) { if (rows && rows.length) { items = rows.map(function (r) { r.image = ""; return r; }); draw(); } });
+    localNote2(c);
+  }
+
+  /* ২. ভয়েস নোট হোমওয়ার্ক */
+  function voiceHwPanel(c) {
+    noteBox(c, "লেখার বদলে বলে হোমওয়ার্ক জমা দিন — ভয়েস রেকর্ড করে শুনুন, ডাউনলোড করুন, হোমওয়ার্কের তালিকায় যোগ করুন। অডিও ফাইল এই ডিভাইসেই থাকে; সার্ভারে পাঠাতে স্টোরেজ সেটআপ লাগবে।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var title = field(form, "হোমওয়ার্কের নাম", "text", "যেমন: ইংরেজি রিডিং, পৃষ্ঠা ১২");
+    var row = el("div", "chip-row"); c.appendChild(row);
+    var start = el("button", "btn", "🎙 রেকর্ড শুরু"); var stop = el("button", "btn ghost", "⏹ বন্ধ"); stop.disabled = true;
+    row.appendChild(start); row.appendChild(stop);
+    var out = el("div"); c.appendChild(out);
+    var list = el("div"); c.appendChild(list);
+    var items = lsGet("ot-voice-hw", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "জমা দেওয়া ভয়েস হোমওয়ার্ক"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো ভয়েস হোমওয়ার্ক নেই।"));
+      items.forEach(function (it) {
+        list.appendChild(el("div", "ayah", "🎙 " + it.title + " • " + bn(it.seconds || 0) + " সেকেন্ড • " + new Date(it.created_at).toLocaleString("bn-BD")));
+      });
+    }
+    var rec = null, chunks = [], t0 = 0;
+    start.onclick = function () {
+      if (!navigator.mediaDevices || !window.MediaRecorder) return toast("এই ব্রাউজারে ভয়েস রেকর্ড হয় না।");
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+        chunks = []; rec = new MediaRecorder(stream); t0 = Date.now();
+        rec.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = function () {
+          stream.getTracks().forEach(function (t) { t.stop(); });
+          var blob = new Blob(chunks, { type: rec.mimeType || "audio/webm" });
+          var url = URL.createObjectURL(blob);
+          var secs = Math.round((Date.now() - t0) / 1000);
+          out.innerHTML = "";
+          var audio = el("audio"); audio.controls = true; audio.src = url; audio.style.width = "100%"; out.appendChild(audio);
+          var r2 = el("div", "chip-row"); out.appendChild(r2);
+          var dl = el("a", "btn ghost", "⬇ ডাউনলোড"); dl.href = url; dl.download = "voice-homework.webm"; r2.appendChild(dl);
+          var save = el("button", "btn", "✅ হোমওয়ার্ক জমা দিন");
+          save.onclick = function () {
+            var it = { id: uid(), owner_id: user ? user.id : null, title: title.value.trim() || "ভয়েস হোমওয়ার্ক", seconds: secs, created_at: new Date().toISOString() };
+            items.unshift(it); lsSet("ot-voice-hw", items); draw();
+            if (user) sbInsert("voice_homeworks", { owner_id: user.id, title: it.title, seconds: secs });
+            toast("ভয়েস হোমওয়ার্ক জমা হয়েছে (এই ডিভাইসে)।");
+          };
+          r2.appendChild(save);
+        };
+        rec.start(); start.disabled = true; stop.disabled = false; toast("রেকর্ড হচ্ছে… বলুন।");
+      }).catch(function () { toast("মাইক্রোফোনের অনুমতি পাওয়া যায়নি।"); });
+    };
+    stop.onclick = function () { if (rec && rec.state !== "inactive") rec.stop(); start.disabled = false; stop.disabled = true; };
+    draw(); localNote2(c);
+  }
+
+  /* ৩. অভিভাবক নোটিফিকেশন */
+  function notifCenterPanel(c) {
+    noteBox(c, "ক্লাস, হোমওয়ার্ক ও মিটিংয়ের খবর এখানে দেখুন এবং ফোনে নোটিফিকেশন পান। সৎ কথা: অ্যাপ বন্ধ থাকলেও পুশ নোটিফিকেশন পাঠাতে সার্ভার সেটআপ লাগবে — এখন ব্রাউজার খোলা থাকলে নোটিফিকেশন আসবে।");
+    var row = el("div", "chip-row"); c.appendChild(row);
+    var perm = el("button", "btn", "🔔 নোটিফিকেশনের অনুমতি দিন");
+    perm.onclick = function () {
+      if (!("Notification" in window)) return toast("এই ব্রাউজারে নোটিফিকেশন নেই।");
+      Notification.requestPermission().then(function (p) { toast(p === "granted" ? "অনুমতি হয়েছে ✅" : "অনুমতি দেওয়া হয়নি।"); draw(); });
+    };
+    var test = el("button", "btn ghost", "পরীক্ষামূলক নোটিফিকেশন পাঠান");
+    test.onclick = function () { notifyNow("অনলাইন টিউশন", "নোটিফিকেশন কাজ করছে ✅ ক্লাসের খবর এভাবেই পাবেন।"); };
+    row.appendChild(perm); row.appendChild(test);
+    var list = el("div"); c.appendChild(list);
+    function draw() {
+      list.innerHTML = "";
+      list.appendChild(el("p", "note", "অবস্থা: " + (("Notification" in window) ? ({ granted: "✅ অনুমতি আছে", denied: "❌ অনুমতি বন্ধ", default: "অনুমতি দেওয়া হয়নি" }[Notification.permission]) : "ব্রাউজারে নেই")));
+      var notes = [];
+      lsGet("ot-trials", []).forEach(function (t) { notes.push("🎁 ট্রায়াল ক্লাস: " + (t.subject || "") + " — " + (t.scheduled_at ? new Date(t.scheduled_at).toLocaleString("bn-BD") : "") + " (" + t.status + ")"); });
+      lsGet("ot-meetings", []).forEach(function (t) { notes.push("🤝 মিটিং: " + (t.topic || t.with_who || "") + " — " + (t.scheduled_at ? new Date(t.scheduled_at).toLocaleString("bn-BD") : "")); });
+      lsGet("ot-voice-hw", []).forEach(function (t) { notes.push("🎙 ভয়েস হোমওয়ার্ক জমা: " + t.title); });
+      lsGet("ot-study-plan", []).filter(function (t) { return !t.done; }).forEach(function (t) { notes.push("📚 আজকের পড়া বাকি: " + t.subject + " " + (t.time || "")); });
+      list.appendChild(el("h3", "", "সব খবর"));
+      if (!notes.length) list.appendChild(el("div", "empty", "এখনো কোনো খবর নেই। ট্রায়াল/মিটিং/হোমওয়ার্ক যোগ হলে এখানে দেখাবে।"));
+      notes.slice(0, 30).forEach(function (n) { list.appendChild(el("div", "ayah", n)); });
+    }
+    draw();
+  }
+
+  /* ৪. শিক্ষক বেতন ক্যালকুলেটর */
+  function salaryCalcPanel(c) {
+    noteBox(c, "কত ছাত্র পড়ালে কত আয় হবে আগেই হিসাব করুন। প্ল্যাটফর্ম কমিশন ১৫%, শিক্ষক পান ৮৫%।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var students = field(form, "ছাত্র সংখ্যা", "number", ""); students.value = 10; students.min = 1;
+    var fee = field(form, "প্রতি ছাত্রের মাসিক ফি (টাকা)", "number", ""); fee.value = 2000; fee.min = 0;
+    var slider = el("input"); slider.type = "range"; slider.min = 1; slider.max = 50; slider.value = 10; slider.style.width = "100%";
+    c.appendChild(el("label", "", "ছাত্র সংখ্যা স্লাইডার")); c.appendChild(slider);
+    var out = el("div", "card"); c.appendChild(out);
+    function calc() {
+      var n = Math.max(0, Number(students.value) || 0), f = Math.max(0, Number(fee.value) || 0);
+      var gross = n * f, net = gross * 0.85;
+      out.innerHTML = "";
+      out.appendChild(row("মোট মাসিক ফি", tk(gross)));
+      out.appendChild(row("প্ল্যাটফর্ম কমিশন (১৫%)", tk(gross * 0.15)));
+      out.appendChild(row("✅ আপনার মাসিক আয় (৮৫%)", tk(net)));
+      out.appendChild(row("✅ আপনার বার্ষিক আয়", tk(net * 12)));
+      out.appendChild(el("p", "note", "টাকা মাসের শুরুতেই অ্যাপে জমা থাকে, মাস শেষে নিশ্চিত পেমেন্ট।"));
+    }
+    students.oninput = function () { slider.value = students.value; calc(); };
+    slider.oninput = function () { students.value = slider.value; calc(); };
+    fee.oninput = calc; calc();
+  }
+
+  /* ৫. জেলা অনুযায়ী শিক্ষক খোঁজা */
+  function districtPanel(c) {
+    noteBox(c, "নিজের জেলার শিক্ষক ও টিউশন পোস্ট খুঁজুন — ৬৪ জেলার তালিকা থেকে বেছে নিন।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var dist = selectField(form, "জেলা নির্বাচন করুন", ["সব জেলা"].concat(DISTRICTS64));
+    var btn = el("button", "btn", "🔍 খুঁজুন"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var out = el("div"); out.style.marginTop = "14px"; c.appendChild(out);
+    btn.onclick = function () {
+      out.innerHTML = ""; out.appendChild(el("div", "empty", "খোঁজা হচ্ছে…"));
+      if (!db) { out.innerHTML = ""; out.appendChild(el("div", "empty", "সার্ভারের সাথে সংযোগ নেই।")); return; }
+      var d = dist.value;
+      var q1 = db.from("profiles").select("*").eq("role", "teacher").limit(50);
+      var q2 = db.from("tuition_posts").select("*").limit(50);
+      if (d !== "সব জেলা") { q1 = q1.eq("district", d); q2 = q2.eq("district", d); }
+      Promise.all([q1, q2]).then(function (res) {
+        out.innerHTML = "";
+        var teachers = (res[0].error ? [] : res[0].data) || [];
+        var posts = (res[1].error ? [] : res[1].data) || [];
+        out.appendChild(el("h3", "", "শিক্ষক (" + bn(teachers.length) + " জন)"));
+        if (!teachers.length) out.appendChild(el("div", "empty", d + " জেলায় এখনো কোনো শিক্ষক নিবন্ধন করেননি।"));
+        teachers.forEach(function (t) {
+          out.appendChild(el("div", "ayah", "👩‍🏫 " + (t.full_name || "শিক্ষক") + " • " + (t.district || "") + (t.upazila ? ", " + t.upazila : "") + (t.verification_status === "verified" ? " ✅ যাচাইকৃত" : "")));
+        });
+        out.appendChild(el("h3", "", "টিউশন পোস্ট (" + bn(posts.length) + "টি)"));
+        if (!posts.length) out.appendChild(el("div", "empty", "এই জেলায় এখনো কোনো টিউশন পোস্ট নেই।"));
+        posts.forEach(function (p) {
+          out.appendChild(el("div", "ayah", "📌 " + (p.title || "টিউশন") + " • " + (p.district || "") + (p.monthly_fee ? " • " + tk(p.monthly_fee) + "/মাস" : "")));
+        });
+      }).catch(function () { out.innerHTML = ""; out.appendChild(el("div", "empty", "তথ্য লোড করা যায়নি।")); });
+    };
+  }
+
+  /* ৬. গ্রুপ ব্যাচ ক্লাস */
+  function groupBatchPanel(c) {
+    noteBox(c, "একসঙ্গে ৫–১০ ছাত্রের গ্রুপ ব্যাচ — ফি কম, ক্লাস লাইভ ভিডিওতে। শিক্ষক ব্যাচ তৈরি করুন, ছাত্র যোগ দিন।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var name = field(form, "ব্যাচের নাম", "text", "যেমন: ক্লাস ৮ গণিত ব্যাচ");
+    var subj = field(form, "বিষয় ও ক্লাস", "text", "");
+    var fee = field(form, "প্রতি ছাত্রের মাসিক ফি (টাকা)", "number", "একক টিউশনের চেয়ে কম রাখুন");
+    var seats = field(form, "আসন সংখ্যা (৫–১০)", "number", ""); seats.value = 8; seats.min = 5; seats.max = 10;
+    var btn = el("button", "btn", "👥 গ্রুপ ব্যাচ তৈরি করুন"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
+    var items = lsGet("ot-batches", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "চলমান গ্রুপ ব্যাচ"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো গ্রুপ ব্যাচ নেই। প্রথম ব্যাচটি তৈরি করুন।"));
+      items.forEach(function (it) {
+        var d = el("div", "ayah");
+        var joined = (it.members || []).length;
+        d.appendChild(el("p", "", "👥 " + it.name + " • " + (it.subject || "") + " • শিক্ষক: " + (it.teacher_name || "—")));
+        d.appendChild(el("p", "note", "ফি: " + tk(it.fee) + "/মাস (গ্রুপে কম) • আসন: " + bn(joined) + "/" + bn(it.seats) + " পূর্ণ"));
+        var row2 = el("div", "chip-row"); d.appendChild(row2);
+        var join = el("button", "btn", joined >= it.seats ? "আসন পূর্ণ" : "যোগ দিন");
+        join.disabled = joined >= it.seats;
+        join.onclick = function () {
+          if (!user) { openModal("login"); return toast("যোগ দিতে লগইন করুন।"); }
+          it.members = it.members || [];
+          if (it.members.indexOf(displayName) > -1) return toast("আপনি আগেই যোগ দিয়েছেন।");
+          it.members.push(displayName); lsSet("ot-batches", items); draw(); toast("ব্যাচে যোগ দেওয়া হয়েছে ✅");
+        };
+        var room = el("a", "btn ghost", "🎥 লাইভ ক্লাসে যান");
+        room.href = "https://meet.jit.si/" + encodeURIComponent(it.room || ("tuition24-batch-" + it.id));
+        room.target = "_blank"; room.rel = "noopener";
+        row2.appendChild(join); row2.appendChild(room);
+        list.appendChild(d);
+      });
+    }
+    btn.onclick = function () {
+      if (!name.value.trim()) return toast("ব্যাচের নাম দিন।");
+      if (!user) { openModal("login"); return toast("ব্যাচ তৈরি করতে লগইন করুন।"); }
+      var it = { id: uid(), owner_id: user.id, teacher_name: displayName, name: name.value.trim(), subject: subj.value.trim(), fee: Number(fee.value) || 0, seats: Math.min(10, Math.max(5, Number(seats.value) || 8)), room: "tuition24-batch-" + uid(), members: [], created_at: new Date().toISOString() };
+      items.unshift(it); lsSet("ot-batches", items); draw();
+      sbInsert("group_batches", { owner_id: user.id, teacher_name: displayName, name: it.name, subject: it.subject, fee: it.fee, seats: it.seats, room: it.room })
+        .then(function (ok) { toast(ok ? "গ্রুপ ব্যাচ তৈরি হয়েছে ✅" : "ব্যাচ এই ডিভাইসে সংরক্ষিত হয়েছে।"); });
+    };
+    draw();
+    sbSelect("group_batches", "created_at").then(function (rows) { if (rows && rows.length) { items = rows.map(function (r) { r.members = r.members || []; return r; }); draw(); } });
+    localNote2(c);
+  }
+
+  /* ৭. পরীক্ষার আগের রাতে লাইভ রিভিশন */
+  function revisionPanel(c) {
+    noteBox(c, "পরীক্ষার আগের রাতে স্পেশাল লাইভ রিভিশন ক্লাস — গুরুত্বপূর্ণ টপিক ঝালাই করে নিন। শিক্ষক সময় ঠিক করুন, ছাত্র লাইভে যোগ দিন।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var subj = field(form, "বিষয় ও পরীক্ষা", "text", "যেমন: SSC গণিত, বোর্ড পরীক্ষা");
+    var topics = field(form, "রিভিশনের টপিক (কমা দিয়ে)", "text", "যেমন: ত্রিকোণমিতি, জ্যামিতি, বীজগণিত");
+    var when = field(form, "তারিখ ও সময়", "datetime-local");
+    var btn = el("button", "btn", "🌙 রিভিশন ক্লাসের সময় ঠিক করুন"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
+    var items = lsGet("ot-revisions", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "আসন্ন রিভিশন ক্লাস"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো রিভিশন ক্লাস ঠিক হয়নি।"));
+      items.forEach(function (it) {
+        var d = el("div", "ayah");
+        d.appendChild(el("p", "", "🌙 " + it.subject + " • শিক্ষক: " + (it.teacher_name || "—")));
+        d.appendChild(el("p", "note", "টপিক: " + (it.topics || "—") + " • সময়: " + (it.scheduled_at ? new Date(it.scheduled_at).toLocaleString("bn-BD") : "—")));
+        var room = el("a", "btn", "🎥 লাইভ রিভিশনে যোগ দিন");
+        room.href = "https://meet.jit.si/" + encodeURIComponent(it.room || ("tuition24-revision-" + it.id));
+        room.target = "_blank"; room.rel = "noopener";
+        d.appendChild(room); list.appendChild(d);
+      });
+    }
+    btn.onclick = function () {
+      if (!subj.value.trim() || !when.value) return toast("বিষয় ও সময় দিন।");
+      if (!user) { openModal("login"); return toast("সময় ঠিক করতে লগইন করুন।"); }
+      var it = { id: uid(), owner_id: user.id, teacher_name: displayName, subject: subj.value.trim(), topics: topics.value.trim(), scheduled_at: new Date(when.value).toISOString(), room: "tuition24-revision-" + uid(), created_at: new Date().toISOString() };
+      items.unshift(it); lsSet("ot-revisions", items); draw();
+      sbInsert("revision_classes", { owner_id: user.id, teacher_name: displayName, subject: it.subject, topics: it.topics, scheduled_at: it.scheduled_at, room: it.room })
+        .then(function (ok) { toast(ok ? "রিভিশন ক্লাস ঠিক হয়েছে ✅" : "এই ডিভাইসে সংরক্ষিত হয়েছে।"); });
+      notifyNow("রিভিশন ক্লাস ঠিক হয়েছে", it.subject + " — " + new Date(it.scheduled_at).toLocaleString("bn-BD"));
+    };
+    draw();
+    sbSelect("revision_classes", "created_at").then(function (rows) { if (rows && rows.length) { items = rows; draw(); } });
+    localNote2(c);
+  }
+
+  /* ৮. ইংরেজি স্পোকেন কোর্স */
+  function spokenPanel(c) {
+    noteBox(c, "প্রতিদিন একটু করে ইংরেজিতে কথা বলার অভ্যাস — পাঠ, শব্দের ফ্ল্যাশকার্ড আর বলার অনুশীলন। অগ্রগতি এই ডিভাইসে সংরক্ষিত হয়।");
+    var lessons = ["নিজের পরিচয় দেওয়া (Self Introduction)", "দৈনন্দিন কথা (Daily Conversation)", "প্রশ্ন করা ও উত্তর দেওয়া", "বাজারে কেনাকাটা (Shopping)", "স্কুল/অফিসে কথা বলা", "ফোনে কথা বলা", "নিজের মতামত দেওয়া", "সাক্ষাৎকারের প্রস্তুতি (Interview)"];
+    var prompts = ["Tell me about yourself in 5 sentences.", "What did you do yesterday?", "Describe your favourite teacher.", "What is your dream job and why?", "Talk about your village or city for one minute.", "What are your hobbies?"];
+    var words = [["Confident", "আত্মবিশ্বাসী"], ["Practice", "অনুশীলন"], ["Improve", "উন্নতি করা"], ["Opportunity", "সুযোগ"], ["Knowledge", "জ্ঞান"], ["Success", "সাফল্য"], ["Journey", "যাত্রা"], ["Courage", "সাহস"]];
+    var done = lsGet("ot-spoken-done", []);
+    var box = el("div"); c.appendChild(box);
+    function draw() {
+      box.innerHTML = "";
+      box.appendChild(el("h3", "", "পাঠসমূহ (" + bn(done.length) + "/" + bn(lessons.length) + " সম্পন্ন)"));
+      lessons.forEach(function (l, i) {
+        var d = el("div", "ayah");
+        var cb = el("input"); cb.type = "checkbox"; cb.checked = done.indexOf(i) > -1; cb.style.width = "auto"; cb.style.marginRight = "8px";
+        cb.onchange = function () { if (cb.checked) done.push(i); else done = done.filter(function (x) { return x !== i; }); lsSet("ot-spoken-done", done); draw(); };
+        d.appendChild(cb); d.appendChild(el("span", "", bn(i + 1) + ". " + l + (cb.checked ? " ✅" : "")));
+        box.appendChild(d);
+      });
+      var day = Math.floor(Date.now() / 86400000);
+      box.appendChild(el("h3", "", "🎤 আজকের বলার অনুশীলন"));
+      box.appendChild(el("div", "ayah", prompts[day % prompts.length] + " — জোরে জোরে ১ মিনিট বলুন, ভয়েস নোট হোমওয়ার্কে রেকর্ড করে শিক্ষককে পাঠান।"));
+      box.appendChild(el("h3", "", "🃏 শব্দের ফ্ল্যাশকার্ড (চাপ দিলে অর্থ)"));
+      var grid = el("div", "grid"); box.appendChild(grid);
+      words.forEach(function (w) {
+        var card = el("div", "card", w[0]); card.style.cursor = "pointer"; card.style.textAlign = "center";
+        card.onclick = function () { card.textContent = card.textContent === w[0] ? w[0] + " = " + w[1] : w[0]; };
+        grid.appendChild(card);
+      });
+    }
+    draw();
+  }
+
+  /* ৯. কম্পিউটার/ফ্রিল্যান্সিং কোর্স */
+  function freelancePanel(c) {
+    noteBox(c, "বড়দের জন্য কম্পিউটার ও ফ্রিল্যান্সিং কোর্স — ধাপে ধাপে শিখুন, অগ্রগতি চিহ্ন দিন। লাইভ ক্লাসের জন্য শিক্ষকের ব্যাচে যোগ দিন।");
+    var modules = [
+      ["💻 কম্পিউটার বেসিক", ["কম্পিউটার চালু/বন্ধ ও ফাইল ব্যবস্থাপনা", "টাইপিং অনুশীলন (বাংলা ও ইংরেজি)", "MS Word: চিঠি ও জীবনবৃত্তান্ত", "MS Excel: হিসাব ও তালিকা", "ইন্টারনেট ও ইমেইল ব্যবহার"]],
+      ["🎨 ডিজাইন ও ভিডিও", ["Canva দিয়ে ডিজাইন", "ভিডিও এডিটিং বেসিক", "থাম্বনেইল তৈরি"]],
+      ["💼 ফ্রিল্যান্সিং শুরু", ["Fiverr/Upwork অ্যাকাউন্ট ও প্রোফাইল", "গিগ তৈরি ও দাম ঠিক করা", "ক্লায়েন্টের সঙ্গে ইংরেজিতে কথা", "পেমেন্ট তোলা (ব্যাংক/মোবাইল ব্যাংকিং)"]]
+    ];
+    var done = lsGet("ot-freelance-done", []);
+    var total = modules.reduce(function (a, m) { return a + m[1].length; }, 0);
+    var box = el("div"); c.appendChild(box);
+    function draw() {
+      box.innerHTML = "";
+      box.appendChild(el("p", "note", "অগ্রগতি: " + bn(done.length) + "/" + bn(total) + " পাঠ সম্পন্ন (" + bn(total ? Math.round(done.length * 100 / total) : 0) + "%)"));
+      modules.forEach(function (m) {
+        box.appendChild(el("h3", "", m[0]));
+        m[1].forEach(function (l) {
+          var key = m[0] + "|" + l;
+          var d = el("div", "ayah");
+          var cb = el("input"); cb.type = "checkbox"; cb.checked = done.indexOf(key) > -1; cb.style.width = "auto"; cb.style.marginRight = "8px";
+          cb.onchange = function () { if (cb.checked) done.push(key); else done = done.filter(function (x) { return x !== key; }); lsSet("ot-freelance-done", done); draw(); };
+          d.appendChild(cb); d.appendChild(el("span", "", l + (cb.checked ? " ✅" : "")));
+          box.appendChild(d);
+        });
+      });
+      box.appendChild(el("p", "note", "সৎ কথা: ফ্রিল্যান্সিংয়ে আয়ের নিশ্চয়তা কেউ দিতে পারে না — দক্ষতা ও ধৈর্যই মূল।"));
+    }
+    draw();
+  }
+
+  /* ১০. স্টাডি প্ল্যানার */
+  function plannerPanel(c) {
+    noteBox(c, "প্রতিদিন কী পড়বে তার পরিকল্পনা — কাজ যোগ করুন, শেষ হলে চিহ্ন দিন, টানা পড়ার স্ট্রিক গড়ুন।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var subj = field(form, "বিষয়", "text", "যেমন: গণিত অধ্যায় ৫");
+    var time = field(form, "সময়", "time");
+    var mins = field(form, "কত মিনিট", "number", ""); mins.value = 45;
+    var btn = el("button", "btn", "📚 পরিকল্পনায় যোগ করুন"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
+    var items = lsGet("ot-study-plan", []);
+    function streak() {
+      var days = lsGet("ot-study-days", []);
+      return days.length;
+    }
+    function draw() {
+      list.innerHTML = "";
+      list.appendChild(el("h3", "", "আজকের পড়ার পরিকল্পনা 🔥 স্ট্রিক: " + bn(streak()) + " দিন"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো পরিকল্পনা নেই। প্রথম কাজটি যোগ করুন।"));
+      items.forEach(function (it, i) {
+        var d = el("div", "ayah");
+        var cb = el("input"); cb.type = "checkbox"; cb.checked = !!it.done; cb.style.width = "auto"; cb.style.marginRight = "8px";
+        cb.onchange = function () {
+          it.done = cb.checked; lsSet("ot-study-plan", items);
+          if (cb.checked) {
+            var today = new Date().toISOString().slice(0, 10);
+            var days = lsGet("ot-study-days", []);
+            if (days.indexOf(today) === -1) { days.push(today); lsSet("ot-study-days", days); }
+            notifyNow("ভালো হয়েছে! 🎉", it.subject + " পড়া শেষ।");
+          }
+          draw();
+        };
+        d.appendChild(cb);
+        d.appendChild(el("span", "", (it.time || "") + " " + it.subject + " (" + bn(it.minutes || 0) + " মিনিট)" + (it.done ? " ✅" : "")));
+        var del = el("button", "btn ghost", "মুছুন"); del.style.marginLeft = "8px";
+        del.onclick = function () { items.splice(i, 1); lsSet("ot-study-plan", items); draw(); };
+        d.appendChild(del);
+        list.appendChild(d);
+      });
+      var remind = el("button", "btn ghost", "🔔 পড়ার রিমাইন্ডার চালু করুন");
+      remind.onclick = function () {
+        var pending = items.filter(function (x) { return !x.done; });
+        if (!pending.length) return toast("বাকি পড়া নেই।");
+        notifyNow("পড়ার সময় 📚", pending.map(function (x) { return x.subject; }).join(", "));
+      };
+      list.appendChild(remind);
+    }
+    btn.onclick = function () {
+      if (!subj.value.trim()) return toast("বিষয় লিখুন।");
+      var it = { id: uid(), owner_id: user ? user.id : null, subject: subj.value.trim(), time: time.value, minutes: Number(mins.value) || 0, done: false, created_at: new Date().toISOString() };
+      items.push(it); items.sort(function (a, b) { return (a.time || "").localeCompare(b.time || ""); });
+      lsSet("ot-study-plan", items); draw();
+      if (user) sbInsert("study_plans", { owner_id: user.id, subject: it.subject, time: it.time || null, minutes: it.minutes, done: false });
+      toast("পরিকল্পনায় যোগ হয়েছে ✅");
+    };
+    draw(); localNote2(c);
+  }
+
+  var MORE_FEATURES = [
+    ["doubt", "🤖 সন্দেহ সমাধান", "ছবি/প্রশ্ন পাঠান, ধাপে ধাপে সমাধান", doubtPanel],
+    ["voicehw", "🎙 ভয়েস নোট হোমওয়ার্ক", "বলে হোমওয়ার্ক জমা দিন", voiceHwPanel],
+    ["notifcenter", "🔔 অভিভাবক নোটিফিকেশন", "ক্লাস ও হোমওয়ার্কের খবর ফোনে", notifCenterPanel],
+    ["salary", "🧮 শিক্ষক বেতন ক্যালকুলেটর", "ছাত্র অনুযায়ী মাসিক আয় হিসাব", salaryCalcPanel],
+    ["district", "📍 জেলা অনুযায়ী শিক্ষক", "৬৪ জেলায় শিক্ষক খুঁজুন", districtPanel],
+    ["batch", "👥 গ্রুপ ব্যাচ ক্লাস", "৫–১০ ছাত্র, কম ফি", groupBatchPanel],
+    ["revision", "🌙 লাইভ রিভিশন ক্লাস", "পরীক্ষার আগের রাতে ঝালাই", revisionPanel],
+    ["spoken", "🗣 ইংরেজি স্পোকেন কোর্স", "প্রতিদিন বলার অনুশীলন", spokenPanel],
+    ["freelance", "💻 কম্পিউটার/ফ্রিল্যান্সিং", "বড়দের দক্ষতা কোর্স", freelancePanel],
+    ["planner", "📚 স্টাডি প্ল্যানার", "দৈনিক পড়ার পরিকল্পনা ও স্ট্রিক", plannerPanel]
+  ];
+  function morePanel(c) {
+    c.innerHTML = "";
+    c.appendChild(el("p", "note", "আরও সুবিধা — যেকোনোটিতে চাপ দিলেই খুলবে।"));
+    var grid = el("div", "grid"); c.appendChild(grid);
+    var body = el("div"); body.style.marginTop = "16px"; c.appendChild(body);
+    MORE_FEATURES.forEach(function (f) {
+      var d = el("div", "card"); d.style.cursor = "pointer";
+      d.appendChild(el("h3", "", f[1])); d.appendChild(el("p", "", f[2]));
+      d.onclick = function () { body.innerHTML = ""; var card = el("div", "card"); card.appendChild(el("h3", "", f[1])); var inner = el("div"); card.appendChild(inner); body.appendChild(card); f[3](inner); card.scrollIntoView({ behavior: "smooth" }); };
+      grid.appendChild(d);
+    });
+  }
+  LOAD.more = function (c) { morePanel(c); };
+
+
+  /* ---- তৃতীয় ব্যাচ: আরও ১০টি ফিচার ---- */
+  function localNote3(c) { noteBox(c, "তথ্য এই ডিভাইসে সংরক্ষিত হচ্ছে। সবার ডিভাইসে দেখাতে Supabase-এ new_features3.sql চালাতে হবে।"); }
+  function escHtml(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]; }); }
+  function jitsiRoom(prefix, seed) {
+    var slug = String(seed || "class").replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "class";
+    return "https://meet.jit.si/OnlineTuition-" + prefix + "-" + slug;
+  }
+  function mcqRunner(box, qs, minutes, onDone) {
+    box.innerHTML = "";
+    var answers = {}, done = false, t0 = Date.now();
+    var timer = el("p", "timer", ""); box.appendChild(timer);
+    var totalSec = Math.max(60, minutes * 60);
+    var int = setInterval(function () {
+      var left = totalSec - Math.floor((Date.now() - t0) / 1000);
+      timer.textContent = "⏳ বাকি: " + bn(Math.max(0, Math.floor(left / 60))) + " মিনিট " + bn(Math.max(0, left % 60)) + " সেকেন্ড";
+      if (left <= 0 && !done) submit();
+    }, 500);
+    qs.forEach(function (q, i) {
+      var d = el("div", "ayah"); d.appendChild(el("p", "", bn(i + 1) + ". " + q.q));
+      q.o.forEach(function (opt, j) {
+        var b = el("button", "btn ghost mcq-opt", bn(j + 1) + ") " + opt);
+        b.onclick = function () { answers[i] = j; d.querySelectorAll(".mcq-opt").forEach(function (x) { x.className = "btn ghost mcq-opt"; }); b.className = "btn mcq-opt"; };
+        d.appendChild(b);
+      });
+      box.appendChild(d);
+    });
+    var submitBtn = el("button", "btn", "জমা দিন");
+    function submit() {
+      if (done) return; done = true; clearInterval(int);
+      var score = 0; qs.forEach(function (q, i) { if (answers[i] === q.a) score++; });
+      var secs = Math.min(totalSec, Math.floor((Date.now() - t0) / 1000));
+      onDone(score, qs.length, secs, answers);
+    }
+    submitBtn.onclick = submit; box.appendChild(submitBtn);
+  }
+  function resultSheet(box, qs, answers, score, secs) {
+    var res = el("div", "card");
+    res.appendChild(el("h3", "", "📋 রেজাল্ট শিট — স্কোর: " + bn(score) + " / " + bn(qs.length) + " (" + bn(secs) + " সেকেন্ড)"));
+    qs.forEach(function (q, i) {
+      var ok = answers[i] === q.a;
+      res.appendChild(el("p", "note", (ok ? "✅ " : "❌ ") + bn(i + 1) + ". " + q.q + " — সঠিক উত্তর: " + q.o[q.a] + (q.e ? " (" + q.e + ")" : "")));
+    });
+    box.appendChild(res); res.scrollIntoView({ behavior: "smooth" });
+  }
+
+  /* ১. অনলাইন পরীক্ষা হল */
+  function examHallPanel(c) {
+    noteBox(c, "সময় বেঁধে পরীক্ষা দিন — জমা দিলেই অটো খাতা দেখা হয়ে রেজাল্ট শিট পাবেন। সময় শেষ হলে নিজে নিজে জমা হবে।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var nameIn = field(form, "শিক্ষার্থীর নাম", "text", displayName || "");
+    var setSel = selectField(form, "প্রশ্নের সেট", Object.keys(MCQ));
+    var minsIn = field(form, "সময় (মিনিট)", "number", "১০"); minsIn.value = 10;
+    var start = el("button", "btn", "📝 পরীক্ষা শুরু করুন"); start.style.marginTop = "10px"; c.appendChild(start);
+    var box = el("div"); box.style.marginTop = "14px"; c.appendChild(box);
+    var hist = el("div"); c.appendChild(hist);
+    function drawHist() {
+      var items = lsGet("ot-exam-hall", []);
+      hist.innerHTML = ""; hist.appendChild(el("h3", "", "আগের পরীক্ষার ফল"));
+      if (!items.length) hist.appendChild(el("div", "empty", "এখনো কোনো পরীক্ষা দেওয়া হয়নি।"));
+      items.slice(0, 10).forEach(function (it) {
+        hist.appendChild(el("p", "note", it.name + " — " + it.subject_set + ": " + bn(it.score) + "/" + bn(it.total) + " (" + new Date(it.created_at).toLocaleDateString("bn-BD") + ")"));
+      });
+    }
+    start.onclick = function () {
+      if (!nameIn.value.trim()) return toast("আগে শিক্ষার্থীর নাম দিন।");
+      var qs = MCQ[setSel.value].slice();
+      mcqRunner(box, qs, Number(minsIn.value) || 10, function (score, total, secs, answers) {
+        var entry = { id: uid(), owner_id: user ? user.id : null, name: nameIn.value.trim(), subject_set: setSel.value, score: score, total: total, seconds: secs, created_at: new Date().toISOString() };
+        var items = lsGet("ot-exam-hall", []); items.unshift(entry); lsSet("ot-exam-hall", items);
+        if (user) sbInsert("exam_hall_results", { owner_id: user.id, name: entry.name, subject_set: entry.subject_set, score: score, total: total, seconds: secs });
+        resultSheet(box, qs, answers, score, secs); drawHist();
+      });
+    };
+    drawHist(); localNote3(c);
+  }
+
+  /* ২. শিক্ষকের লাইভ ডেমো ক্লাস */
+  function demoClassPanel(c) {
+    noteBox(c, "সপ্তাহে একদিন শিক্ষকের খোলা ডেমো ক্লাস — সবাই ফ্রিতে যোগ দিয়ে দেখতে পারবেন। শিক্ষক নিজের ডেমো ক্লাসের সময় এখানে জানান।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var tName = field(form, "শিক্ষকের নাম", "text", displayName || "");
+    var subj = field(form, "বিষয় ও ক্লাস", "text", "যেমন: গণিত, ক্লাস ৮");
+    var when = field(form, "তারিখ ও সময়", "datetime-local");
+    var btn = el("button", "btn", "🎥 ডেমো ক্লাস ঘোষণা করুন"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
+    var items = lsGet("ot-demo-classes", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "আসন্ন ডেমো ক্লাস"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো ডেমো ক্লাস ঘোষণা হয়নি।"));
+      items.forEach(function (it) {
+        var d = el("div", "ayah");
+        d.appendChild(el("p", "", "শিক্ষক: " + it.teacher_name + " • " + it.subject));
+        d.appendChild(el("p", "note", "সময়: " + (it.scheduled_at ? new Date(it.scheduled_at).toLocaleString("bn-BD") : "—")));
+        var join = el("a", "btn", "▶ লাইভ ক্লাসে যোগ দিন"); join.href = it.room; join.target = "_blank"; join.rel = "noopener";
+        d.appendChild(join); list.appendChild(d);
+      });
+    }
+    btn.onclick = function () {
+      if (!tName.value.trim() || !subj.value.trim()) return toast("শিক্ষকের নাম ও বিষয় দিন।");
+      var it = { id: uid(), owner_id: user ? user.id : null, teacher_name: tName.value.trim(), subject: subj.value.trim(), scheduled_at: when.value ? new Date(when.value).toISOString() : null, room: jitsiRoom("Demo", tName.value + "-" + subj.value), created_at: new Date().toISOString() };
+      items.unshift(it); lsSet("ot-demo-classes", items); draw();
+      if (user) sbInsert("demo_classes", { owner_id: user.id, teacher_name: it.teacher_name, subject: it.subject, scheduled_at: it.scheduled_at, room: it.room });
+      toast("ডেমো ক্লাস ঘোষণা হয়েছে ✅");
+    };
+    draw();
+    sbSelect("demo_classes", "created_at").then(function (rows) { if (rows && rows.length) { items = rows; lsSet("ot-demo-classes", items); draw(); } });
+    localNote3(c);
+  }
+
+  /* ৩. বইয়ের অডিও পাঠ */
+  function audioBookPanel(c) {
+    noteBox(c, "বইয়ের লেখা এখানে বসান — শুনে শুনে পড়ুন। কণ্ঠ আপনার ফোন/ব্রাউজারের নিজস্ব; বাংলা কণ্ঠ থাকলে সেটাই বাজবে, না থাকলে কাছাকাছি কণ্ঠে পড়বে।");
+    var ta = el("textarea"); ta.rows = 6; ta.placeholder = "বইয়ের পাঠ এখানে লিখুন বা পেস্ট করুন…"; ta.style.width = "100%"; c.appendChild(ta);
+    var form = el("div", "grid"); c.appendChild(form);
+    var rateWrap = el("div"); rateWrap.appendChild(el("label", "", "গতি"));
+    var rate = el("input"); rate.type = "range"; rate.min = "0.5"; rate.max = "1.5"; rate.step = "0.1"; rate.value = "0.9";
+    rateWrap.appendChild(rate); form.appendChild(rateWrap);
+    var voiceSel = selectField(form, "কণ্ঠ", ["স্বয়ংক্রিয় (বাংলা আগে)"]);
+    function fillVoices() {
+      if (!("speechSynthesis" in window)) return;
+      var vs = speechSynthesis.getVoices();
+      voiceSel.innerHTML = "";
+      var auto = el("option", "", "স্বয়ংক্রিয় (বাংলা আগে)"); auto.value = ""; voiceSel.appendChild(auto);
+      vs.forEach(function (v, i) { var o = el("option", "", v.name + " (" + v.lang + ")"); o.value = String(i); voiceSel.appendChild(o); });
+    }
+    if ("speechSynthesis" in window) { fillVoices(); speechSynthesis.onvoiceschanged = fillVoices; }
+    var row = el("div", "chip-row"); row.style.marginTop = "10px"; c.appendChild(row);
+    var play = el("button", "btn", "▶ শুনুন");
+    var pause = el("button", "btn ghost", "⏸ থামান/চালান");
+    var stop = el("button", "btn ghost", "⏹ বন্ধ");
+    row.appendChild(play); row.appendChild(pause); row.appendChild(stop);
+    play.onclick = function () {
+      if (!("speechSynthesis" in window)) return toast("এই ব্রাউজারে অডিও পাঠ সমর্থিত নয়।");
+      var text = ta.value.trim(); if (!text) return toast("আগে লেখা বসান।");
+      speechSynthesis.cancel();
+      var vs = speechSynthesis.getVoices();
+      var chosen = voiceSel.value !== "" ? vs[Number(voiceSel.value)] : (vs.filter(function (v) { return /^bn/i.test(v.lang); })[0] || null);
+      text.split(/(?<=[।.!?])\s+/).forEach(function (part) {
+        if (!part.trim()) return;
+        var u = new SpeechSynthesisUtterance(part);
+        u.lang = chosen ? chosen.lang : "bn-BD"; if (chosen) u.voice = chosen;
+        u.rate = Number(rate.value) || 0.9;
+        speechSynthesis.speak(u);
+      });
+      toast("পড়া শুরু হয়েছে 🔊");
+    };
+    pause.onclick = function () {
+      if (!("speechSynthesis" in window)) return;
+      if (speechSynthesis.paused) speechSynthesis.resume(); else speechSynthesis.pause();
+    };
+    stop.onclick = function () { if ("speechSynthesis" in window) speechSynthesis.cancel(); };
+  }
+
+  /* ৪. অভিভাবকের মাসিক রিপোর্ট কার্ড */
+  function reportCardPanel(c) {
+    noteBox(c, "উপস্থিতি, রেজাল্ট ও হোমওয়ার্কের আসল তথ্য থেকে মাসিক রিপোর্ট কার্ড তৈরি করুন — ছাপানো বা PDF করা যাবে। তথ্য না থাকলে খালি দেখাবে, ভুয়া সংখ্যা বসবে না।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var student = field(form, "শিক্ষার্থীর নাম", "text", "");
+    var month = field(form, "মাস", "month"); month.value = new Date().toISOString().slice(0, 7);
+    var btn = el("button", "btn", "📄 রিপোর্ট কার্ড তৈরি করুন"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var out = el("div"); out.style.marginTop = "14px"; c.appendChild(out);
+    btn.onclick = function () {
+      var name = student.value.trim(); if (!name) return toast("শিক্ষার্থীর নাম দিন।");
+      var m = month.value;
+      var results = lsGet("ot-results", []).filter(function (r) { return (!r.student || r.student === name) && (!m || String(r.month || "").slice(0, 7) === m); });
+      var att = lsGet("ot-attendance", []).filter(function (a) { return (!a.student || a.student === name) && (!m || String(a.date || "").slice(0, 7) === m); });
+      var hw = lsGet("ot-homework", []);
+      var present = att.filter(function (a) { return /উপস্থিত|present/i.test(a.status || ""); }).length;
+      var hwDone = hw.filter(function (h) { return h.done; }).length;
+      var rowsHtml = results.length ? results.map(function (r) {
+        return "<tr><td>" + escHtml(r.subject) + "</td><td>" + escHtml(r.marks) + " / " + escHtml(r.total || 100) + "</td></tr>";
+      }).join("") : "<tr><td colspan='2'>এই মাসে রেজাল্টের তথ্য নেই</td></tr>";
+      var html = "<div style='border:2px solid #2563eb;border-radius:14px;padding:22px;font-family:sans-serif'>" +
+        "<h2 style='text-align:center;margin:0'>অনলাইন টিউশন বাংলাদেশ</h2>" +
+        "<h3 style='text-align:center'>মাসিক রিপোর্ট কার্ড — " + escHtml(m) + "</h3>" +
+        "<p>শিক্ষার্থী: <b>" + escHtml(name) + "</b></p>" +
+        "<table style='width:100%;border-collapse:collapse' border='1' cellpadding='8'><tr><th>বিষয়</th><th>নম্বর</th></tr>" + rowsHtml + "</table>" +
+        "<p>উপস্থিতি: " + (att.length ? present + " / " + att.length + " দিন" : "তথ্য নেই") + "</p>" +
+        "<p>হোমওয়ার্ক সম্পন্ন: " + hwDone + " / " + hw.length + "</p>" +
+        "<p style='color:#666'>tuition24.vercel.app</p></div>";
+      out.innerHTML = html;
+      var printBtn = el("button", "btn", "🖨 ছাপান / PDF করুন"); printBtn.style.marginTop = "10px"; out.appendChild(printBtn);
+      printBtn.onclick = function () {
+        var w = window.open("", "_blank");
+        if (!w) return toast("পপআপ বন্ধ আছে — ব্রাউজারে অনুমতি দিন।");
+        w.document.write("<html><head><title>রিপোর্ট কার্ড</title></head><body>" + html + "</body></html>");
+        w.document.close(); w.focus(); w.print();
+      };
+    };
+  }
+
+  /* ৫. ছাত্রের ব্যাজ/পয়েন্ট */
+  function pointsPanel(c) {
+    noteBox(c, "হোমওয়ার্ক শেষ, কুইজ, পরীক্ষা হল, উপস্থিতি আর পড়ার স্ট্রিক থেকে পয়েন্ট জমে। লিডারবোর্ডে শুধু আসল জমা দেওয়া স্কোরই দেখায়।");
+    var hwDone = lsGet("ot-homework", []).filter(function (h) { return h.done; }).length;
+    var quizBest = lsGet("ot-quiz-scores", []).reduce(function (a, s) { return Math.max(a, s.score || 0); }, 0);
+    var examBest = lsGet("ot-exam-hall", []).reduce(function (a, s) { return Math.max(a, s.score || 0); }, 0);
+    var present = lsGet("ot-attendance", []).filter(function (a) { return /উপস্থিত|present/i.test(a.status || ""); }).length;
+    var streakDays = lsGet("ot-study-days", []).length;
+    var points = hwDone * 10 + quizBest * 5 + examBest * 5 + present * 5 + streakDays * 5;
+    var badges = [];
+    if (points >= 50) badges.push("🥉 ব্রোঞ্জ তারা");
+    if (points >= 150) badges.push("🥈 রৌপ্য তারা");
+    if (points >= 300) badges.push("🥇 স্বর্ণ তারা");
+    if (streakDays >= 7) badges.push("🔥 ৭ দিনের স্ট্রিক");
+    if (quizBest >= 8) badges.push("🏆 কুইজ চ্যাম্পিয়ন");
+    c.appendChild(el("h3", "", "⭐ আপনার পয়েন্ট: " + bn(points)));
+    c.appendChild(el("p", "note", "হোমওয়ার্ক " + bn(hwDone) + "টি ×১০ • কুইজ সেরা " + bn(quizBest) + " ×৫ • পরীক্ষা হল সেরা " + bn(examBest) + " ×৫ • উপস্থিতি " + bn(present) + " দিন ×৫ • পড়ার দিন " + bn(streakDays) + " ×৫"));
+    c.appendChild(el("p", "", badges.length ? "ব্যাজ: " + badges.join("  ") : "এখনো ব্যাজ হয়নি — ৫০ পয়েন্টে প্রথম ব্যাজ 🥉"));
+    var form = el("div", "grid"); c.appendChild(form);
+    var nameIn = field(form, "লিডারবোর্ডের জন্য নাম", "text", displayName || "");
+    var submit = el("button", "btn", "লিডারবোর্ডে পয়েন্ট জমা দিন"); submit.style.marginTop = "10px"; c.appendChild(submit);
+    var board = el("div"); board.style.marginTop = "14px"; c.appendChild(board);
+    var entries = lsGet("ot-student-points", []);
+    function draw() {
+      board.innerHTML = ""; board.appendChild(el("h3", "", "🏆 পয়েন্ট লিডারবোর্ড"));
+      var rows = entries.slice().sort(function (a, b) { return b.points - a.points; }).slice(0, 10);
+      if (!rows.length) { board.appendChild(el("div", "empty", "এখনো কেউ পয়েন্ট জমা দেননি।")); return; }
+      rows.forEach(function (r, i) {
+        board.appendChild(el("p", "note", (["🥇", "🥈", "🥉"][i] || bn(i + 1) + "।") + " " + r.name + " — " + bn(r.points) + " পয়েন্ট" + (r.badges ? " (" + r.badges + ")" : "")));
+      });
+    }
+    submit.onclick = function () {
+      if (!nameIn.value.trim()) return toast("নাম দিন।");
+      var entry = { id: uid(), owner_id: user ? user.id : null, name: nameIn.value.trim(), points: points, badges: badges.join(", "), created_at: new Date().toISOString() };
+      entries = entries.filter(function (e) { return e.name !== entry.name; });
+      entries.push(entry); lsSet("ot-student-points", entries); draw();
+      if (user) sbInsert("student_points", { owner_id: user.id, name: entry.name, points: points, badges: entry.badges });
+      toast("পয়েন্ট জমা হয়েছে ⭐");
+    };
+    draw();
+    sbSelect("student_points", "created_at").then(function (rows) { if (rows && rows.length) { entries = rows; lsSet("ot-student-points", entries); draw(); } });
+    localNote3(c);
+  }
+
+  /* ৬. শিক্ষক যাচাই পরীক্ষা */
+  var TEACHER_TEST = [
+    { q: "অনলাইন ক্লাসে ছাত্র মনোযোগ হারালে প্রথমে কী করবেন?", o: ["বকা দেবেন", "প্রশ্ন করে অংশগ্রহণ করাবেন", "ক্লাস বন্ধ করবেন", "অভিভাবককে ফোন করবেন"], a: 1, e: "অংশগ্রহণই মনোযোগ ফেরায়।" },
+    { q: "হোমওয়ার্ক দেওয়ার সেরা উপায় কোনটি?", o: ["অনেক বেশি দেওয়া", "পাঠের সঙ্গে মিলিয়ে অল্প ও স্পষ্ট দেওয়া", "না দেওয়া", "শুধু মুখে বলা"], a: 1, e: "স্পষ্ট ও পরিমিত হোমওয়ার্ক কার্যকর।" },
+    { q: "ছাত্র ভুল উত্তর দিলে কী করা উচিত?", o: ["হাসা", "কেন ভুল বুঝিয়ে আবার চেষ্টা করানো", "এড়িয়ে যাওয়া", "নম্বর কাটা"], a: 1, e: "ভুল থেকেই শেখা হয়।" },
+    { q: "ক্লাস শুরুর আগে শিক্ষকের প্রস্তুতি কোনটি?", o: ["কিছুই না", "পাঠ পরিকল্পনা ও উপকরণ তৈরি রাখা", "শুধু লিংক পাঠানো", "দেরি করে ঢোকা"], a: 1, e: "প্রস্তুতিই ভালো ক্লাসের ভিত্তি।" },
+    { q: "অভিভাবকের সঙ্গে যোগাযোগের সঠিক মাধ্যম কোনটি?", o: ["ব্যক্তিগত WhatsApp", "প্ল্যাটফর্মের বার্তা", "ছাত্রের মাধ্যমে", "যোগাযোগই নয়"], a: 1, e: "সব যোগাযোগ প্ল্যাটফর্মের ভেতরে নিরাপদ।" },
+    { q: "২৫ × ৮ = কত?", o: ["১৮০", "২০০", "২২০", "২৪০"], a: 1, e: "২৫×৮=২০০।" },
+    { q: "‘He ___ to school’ — শূন্যস্থানে কোনটি?", o: ["go", "goes", "going", "gone"], a: 1, e: "He-এর পর goes।" },
+    { q: "মূল্যায়নের উদ্দেশ্য কী?", o: ["ভয় দেখানো", "দুর্বলতা খুঁজে উন্নতি করা", "শুধু নম্বর দেওয়া", "তুলনা করা"], a: 1, e: "মূল্যায়ন উন্নতির জন্য।" },
+    { q: "ক্লাস মিস হলে শিক্ষকের করণীয়?", o: ["চুপ থাকা", "মেকআপ ক্লাসের সময় জানানো", "ফি কেটে নেওয়া", "ছাত্রকে দোষ দেওয়া"], a: 1, e: "মেকআপ ক্লাসে পুষিয়ে দিতে হয়।" },
+    { q: "ভালো শিক্ষকের সবচেয়ে বড় গুণ কোনটি?", o: ["কঠোরতা", "ধৈর্য ও স্পষ্ট বোঝানো", "দ্রুত শেষ করা", "কম কথা বলা"], a: 1, e: "ধৈর্য ও স্পষ্টতাই মূল।" }
+  ];
+  function teacherTestPanel(c) {
+    noteBox(c, "শিক্ষক যাচাই পরীক্ষা: ১০টি প্রশ্ন, পাস করতে কমপক্ষে ৮টি সঠিক। পাস করলে ‘যাচাইকৃত’ ব্যাজের অনুরোধ যাবে — চূড়ান্ত অনুমোদন অ্যাডমিন দেবেন, পরিচয় যাচাই ছাড়া ব্যাজ চালু হয় না।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var nameIn = field(form, "শিক্ষকের নাম", "text", displayName || "");
+    var start = el("button", "btn", "✅ যাচাই পরীক্ষা শুরু করুন"); start.style.marginTop = "10px"; c.appendChild(start);
+    var box = el("div"); box.style.marginTop = "14px"; c.appendChild(box);
+    var prev = lsGet("ot-teacher-test", null);
+    if (prev) c.appendChild(el("p", "note", "আগের ফল: " + bn(prev.score) + "/" + bn(prev.total) + " — " + (prev.passed ? "পাস ✅ (ব্যাজের অনুরোধ পাঠানো হয়েছে)" : "পাস হয়নি, আবার চেষ্টা করুন")));
+    start.onclick = function () {
+      if (!nameIn.value.trim()) return toast("শিক্ষকের নাম দিন।");
+      mcqRunner(box, TEACHER_TEST, 10, function (score, total, secs, answers) {
+        var passed = score >= 8;
+        var entry = { name: nameIn.value.trim(), score: score, total: total, passed: passed, created_at: new Date().toISOString() };
+        lsSet("ot-teacher-test", entry);
+        if (user) sbInsert("teacher_tests", { teacher_id: user.id, teacher_name: entry.name, score: score, total: total, passed: passed, status: passed ? "badge_requested" : "failed" });
+        resultSheet(box, TEACHER_TEST, answers, score, secs);
+        toast(passed ? "পাস করেছেন ✅ ব্যাজের অনুরোধ গেছে, অ্যাডমিন অনুমোদন দেবেন।" : "পাস হয়নি — আবার চেষ্টা করুন।");
+      });
+    };
+    localNote3(c);
+  }
+
+  /* ৭. মেকআপ ক্লাস */
+  function makeupPanel(c) {
+    noteBox(c, "ক্লাস মিস হলে পরে পুষিয়ে দেওয়ার জন্য মেকআপ ক্লাসের অনুরোধ করুন। শিক্ষক গ্রহণ/বাতিল করবেন।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var student = field(form, "শিক্ষার্থীর নাম", "text", "");
+    var subj = field(form, "বিষয়", "text", "যেমন: গণিত");
+    var missed = field(form, "মিস হওয়া ক্লাসের তারিখ", "date");
+    var reason = field(form, "কারণ", "text", "যেমন: অসুস্থতা");
+    var newDate = field(form, "মেকআপ ক্লাসের প্রস্তাবিত তারিখ ও সময়", "datetime-local");
+    var btn = el("button", "btn", "🔁 মেকআপ ক্লাসের অনুরোধ পাঠান"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
+    var items = lsGet("ot-makeup", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "মেকআপ ক্লাসের অনুরোধ"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো অনুরোধ নেই।"));
+      items.forEach(function (it) {
+        var d = el("div", "ayah");
+        d.appendChild(el("p", "", it.student + " • " + it.subject + " • মিস: " + (it.missed_date || "—") + " • কারণ: " + (it.reason || "—")));
+        d.appendChild(el("p", "note", "প্রস্তাবিত সময়: " + (it.new_at ? new Date(it.new_at).toLocaleString("bn-BD") : "—") + " • অবস্থা: " + ({ pending: "অপেক্ষমাণ", accepted: "✅ গৃহীত", declined: "❌ বাতিল" }[it.status] || it.status)));
+        if (role === "teacher" && it.status === "pending") {
+          var row = el("div", "chip-row");
+          [["accepted", "✅ গ্রহণ করুন"], ["declined", "❌ বাতিল করুন"]].forEach(function (x) {
+            var b = el("button", "btn" + (x[0] === "accepted" ? "" : " ghost"), x[1]);
+            b.onclick = function () {
+              it.status = x[0]; lsSet("ot-makeup", items); draw();
+              if (db && it.id && String(it.id).length > 20) db.from("makeup_classes").update({ status: x[0] }).eq("id", it.id).then(function () {});
+              toast("অবস্থা হালনাগাদ হয়েছে।");
+            };
+            row.appendChild(b);
+          });
+          d.appendChild(row);
+        }
+        list.appendChild(d);
+      });
+    }
+    btn.onclick = function () {
+      if (!student.value.trim() || !subj.value.trim()) return toast("শিক্ষার্থীর নাম ও বিষয় দিন।");
+      var it = { id: uid(), owner_id: user ? user.id : null, student: student.value.trim(), subject: subj.value.trim(), missed_date: missed.value, reason: reason.value.trim(), new_at: newDate.value ? new Date(newDate.value).toISOString() : null, status: "pending", created_at: new Date().toISOString() };
+      items.unshift(it); lsSet("ot-makeup", items); draw();
+      if (user) sbInsert("makeup_classes", { owner_id: user.id, student: it.student, subject: it.subject, missed_date: it.missed_date || null, reason: it.reason, new_at: it.new_at, status: "pending" });
+      toast("অনুরোধ পাঠানো হয়েছে ✅");
+    };
+    draw();
+    sbSelect("makeup_classes", "created_at").then(function (rows) { if (rows && rows.length) { items = rows; lsSet("ot-makeup", items); draw(); } });
+    localNote3(c);
+  }
+
+  /* ৮. ভাইবোন ছাড় */
+  function siblingPanel(c) {
+    noteBox(c, "একই পরিবারের একাধিক ছাত্র পড়লে ভাইবোন ছাড় প্রযোজ্য হতে পারে। ছাড়ের হার অ্যাডমিন ঠিক করেন — এখানে হিসাব দেখুন, চূড়ান্ত ছাড় পেমেন্টের আগে অ্যাডমিন নিশ্চিত করবেন।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var fee = field(form, "একজন ছাত্রের মাসিক ফি (টাকা)", "number", "যেমন: ৩০০০");
+    var kids = field(form, "ছাত্র সংখ্যা (ভাইবোন)", "number", "২"); kids.value = 2;
+    var pct = field(form, "ছাড়ের হার % (অ্যাডমিন-নির্ধারিত)", "number", "১০"); pct.value = 10;
+    var out = el("div"); out.style.marginTop = "14px"; c.appendChild(out);
+    function calc() {
+      var f = Number(fee.value) || 0, k = Math.max(1, Number(kids.value) || 1), p = Math.min(100, Math.max(0, Number(pct.value) || 0));
+      var full = f * k;
+      var discount = k > 1 ? f * (k - 1) * p / 100 : 0;
+      out.innerHTML = "";
+      var card = el("div", "card");
+      card.appendChild(el("h3", "", "মাসিক হিসাব"));
+      card.appendChild(el("p", "", "ছাড় ছাড়া: " + bn(full) + " টাকা"));
+      card.appendChild(el("p", "", "ভাইবোন ছাড় (" + bn(p) + "%, প্রথম ছাত্র বাদে বাকিদের ওপর): −" + bn(Math.round(discount)) + " টাকা"));
+      card.appendChild(el("p", "", "ছাড়ের পর মাসিক ফি: " + bn(Math.round(full - discount)) + " টাকা"));
+      card.appendChild(el("p", "note", "বছরে সাশ্রয়: " + bn(Math.round(discount * 12)) + " টাকা। শিক্ষক পাবেন ছাড়ের পরের অঙ্কের ৮৫%।"));
+      out.appendChild(card);
+    }
+    [fee, kids, pct].forEach(function (i) { i.addEventListener("input", calc); });
+    calc();
+  }
+
+  /* ৯. রমজান/ঈদ স্পেশাল কোর্স */
+  function seasonalPanel(c) {
+    noteBox(c, "মৌসুমি স্পেশাল কোর্সে আগ্রহ জানান — ব্যাচ শুরু হলে জানানো হবে। তারিখ ও ফি অ্যাডমিন ঘোষণা করবেন, এখানে ভুয়া তারিখ/ফি দেওয়া হয়নি।");
+    var courses = [
+      ["🌙 রমজান কুরআন কোর্স", "রমজানে প্রতিদিন তিলাওয়াত, তাজভিদ ও হিফজ অনুশীলন"],
+      ["🕌 রমজান ইসলাম শিক্ষা ব্যাচ", "সিয়াম, যাকাত, দোয়া ও মাসআলা — সব বয়সের জন্য"],
+      ["🎉 ঈদ স্পেশাল রিভিশন", "ঈদের ছুটিতে স্কুলের পড়া ঝালাই ব্যাচ"],
+      ["📖 হিফজ ক্র্যাশ কোর্স", "ছুটিতে নির্দিষ্ট সূরা মুখস্থের নিবিড় ব্যাচ"]
+    ];
+    var grid = el("div", "grid"); c.appendChild(grid);
+    courses.forEach(function (x) {
+      var d = el("div", "card"); d.appendChild(el("h3", "", x[0])); d.appendChild(el("p", "", x[1])); grid.appendChild(d);
+    });
+    var form = el("div", "grid"); form.style.marginTop = "14px"; c.appendChild(form);
+    var nameIn = field(form, "আপনার নাম", "text", displayName || "");
+    var courseSel = selectField(form, "কোন কোর্সে আগ্রহী", courses.map(function (x) { return x[0]; }));
+    var btn = el("button", "btn", "✋ আগ্রহ জানান"); btn.style.marginTop = "10px"; c.appendChild(btn);
+    var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
+    var items = lsGet("ot-course-interest", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "আমার আগ্রহের তালিকা"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো কোনো কোর্সে আগ্রহ জানানো হয়নি।"));
+      items.forEach(function (it) { list.appendChild(el("p", "note", it.course + " — " + it.name + " (" + new Date(it.created_at).toLocaleDateString("bn-BD") + ")")); });
+    }
+    btn.onclick = function () {
+      if (!nameIn.value.trim()) return toast("নাম দিন।");
+      var it = { id: uid(), owner_id: user ? user.id : null, name: nameIn.value.trim(), course: courseSel.value, created_at: new Date().toISOString() };
+      items.unshift(it); lsSet("ot-course-interest", items); draw();
+      if (user) sbInsert("course_interests", { owner_id: user.id, name: it.name, course: it.course });
+      toast("আগ্রহ নথিভুক্ত হয়েছে ✅ ব্যাচ শুরু হলে জানানো হবে।");
+    };
+    draw(); localNote3(c);
+  }
+
+  /* ১০. BCS/ব্যাংক চাকরির প্রস্তুতি */
+  var BCS_MCQ = [
+    { q: "বাংলাদেশের সংবিধান কার্যকর হয় কবে?", o: ["১৯৭২ সালের ১৬ ডিসেম্বর", "১৯৭১ সালের ১৬ ডিসেম্বর", "১৯৭২ সালের ৪ নভেম্বর", "১৯৭৩ সালের ৭ মার্চ"], a: 0, e: "১৬ ডিসেম্বর ১৯৭২।" },
+    { q: "বাংলাদেশ ব্যাংকের প্রধান কাজ কোনটি?", o: ["ঋণ দেওয়া", "মুদ্রানীতি প্রণয়ন", "কর আদায়", "বাজেট তৈরি"], a: 1, e: "কেন্দ্রীয় ব্যাংক মুদ্রানীতি ঠিক করে।" },
+    { q: "১৫% লাভে ২০০ টাকার জিনিসের বিক্রয়মূল্য কত?", o: ["২১৫", "২২০", "২৩০", "২৫০"], a: 2, e: "২০০+৩০=২৩০।" },
+    { q: "Synonym of 'Candid' is—", o: ["Frank", "Deceptive", "Shy", "Rude"], a: 0, e: "Candid = frank/খোলামেলা।" },
+    { q: "পদ্মা সেতুর দৈর্ঘ্য প্রায় কত?", o: ["৪.৫ কিমি", "৬.১৫ কিমি", "৮ কিমি", "১০ কিমি"], a: 1, e: "৬.১৫ কিলোমিটার।" },
+    { q: "কোনটি ইনপুট ডিভাইস?", o: ["মনিটর", "প্রিন্টার", "কীবোর্ড", "স্পিকার"], a: 2, e: "কীবোর্ড দিয়ে তথ্য দেওয়া হয়।" },
+    { q: "x² − 5x + 6 = 0 হলে x-এর মান কোনটি?", o: ["২ ও ৩", "১ ও ৬", "−২ ও −৩", "৫ ও ৬"], a: 0, e: "(x−2)(x−3)=0।" },
+    { q: "জাতিসংঘের সদর দপ্তর কোথায়?", o: ["জেনেভা", "নিউইয়র্ক", "লন্ডন", "প্যারিস"], a: 1, e: "নিউইয়র্কে।" },
+    { q: "‘অমৃত’ শব্দের বিপরীত কোনটি?", o: ["সুধা", "গরল", "মধু", "অমর"], a: 1, e: "অমৃত ↔ গরল (বিষ)।" },
+    { q: "সাধারণত ব্যাংকে সুদের হার নির্ধারণে কোনটি প্রভাব ফেলে?", o: ["আবহাওয়া", "মুদ্রাস্ফীতি", "জনসংখ্যা", "ভূমিকম্প"], a: 1, e: "মুদ্রাস্ফীতি সুদের হারে প্রভাব ফেলে।" }
+  ];
+  function jobPrepPanel(c) {
+    noteBox(c, "BCS ও ব্যাংক চাকরির প্রস্তুতি — সিলেবাসের বিষয়, MCQ অনুশীলন ও দৈনিক রুটিন। এটি অনুশীলনী সহায়তা; চাকরি পাওয়ার নিশ্চয়তা কেউ দিতে পারে না।");
+    c.appendChild(el("h3", "", "📚 সিলেবাসের প্রধান বিষয়"));
+    var topics = ["বাংলা ভাষা ও সাহিত্য", "English Language & Literature", "বাংলাদেশ বিষয়াবলি", "আন্তর্জাতিক বিষয়াবলি", "গাণিতিক যুক্তি", "মানসিক দক্ষতা", "সাধারণ বিজ্ঞান", "কম্পিউটার ও তথ্যপ্রযুক্তি", "নৈতিকতা ও সুশাসন", "ব্যাংকিং ও অর্থনীতি (ব্যাংকের জন্য)"];
+    var grid = el("div", "grid"); c.appendChild(grid);
+    topics.forEach(function (t) { var d = el("div", "card"); d.appendChild(el("p", "", "• " + t)); grid.appendChild(d); });
+    c.appendChild(el("h3", "", "📝 MCQ অনুশীলন (১০ প্রশ্ন, ১০ মিনিট)"));
+    var start = el("button", "btn", "অনুশীলন শুরু করুন"); c.appendChild(start);
+    var box = el("div"); box.style.marginTop = "12px"; c.appendChild(box);
+    start.onclick = function () {
+      mcqRunner(box, BCS_MCQ, 10, function (score, total, secs, answers) { resultSheet(box, BCS_MCQ, answers, score, secs); });
+    };
+    c.appendChild(el("h3", "", "🗓 দৈনিক রুটিন (টিক দিন)"));
+    var routine = [["সকাল: বাংলা + English (২ ঘণ্টা)", "r1"], ["দুপুর: গণিত অনুশীলন (১.৫ ঘণ্টা)", "r2"], ["বিকাল: বাংলাদেশ/আন্তর্জাতিক বিষয় (১.৫ ঘণ্টা)", "r3"], ["রাত: MCQ মডেল টেস্ট + ভুল পর্যালোচনা (১ ঘণ্টা)", "r4"], ["সাপ্তাহিক: ১টি পূর্ণ মডেল টেস্ট", "r5"]];
+    var doneMap = lsGet("ot-bcs-routine", {});
+    routine.forEach(function (r) {
+      var d = el("div", "ayah");
+      var cb = el("input"); cb.type = "checkbox"; cb.checked = !!doneMap[r[1]]; cb.style.width = "auto"; cb.style.marginRight = "8px";
+      cb.onchange = function () { doneMap[r[1]] = cb.checked; lsSet("ot-bcs-routine", doneMap); };
+      d.appendChild(cb); d.appendChild(el("span", "", r[0])); c.appendChild(d);
+    });
+  }
+
+  var EXTRA_FEATURES = [
+    ["examhall", "📝 অনলাইন পরীক্ষা হল", "সময় বেঁধে পরীক্ষা, অটো রেজাল্ট শিট", examHallPanel],
+    ["demo", "🎥 লাইভ ডেমো ক্লাস", "সাপ্তাহিক খোলা ডেমো ক্লাস", demoClassPanel],
+    ["audiobook", "🔊 বইয়ের অডিও পাঠ", "শুনে শুনে বই পড়ুন", audioBookPanel],
+    ["reportcard", "📄 মাসিক রিপোর্ট কার্ড", "অভিভাবকের জন্য PDF রিপোর্ট", reportCardPanel],
+    ["points", "⭐ ব্যাজ ও পয়েন্ট", "পয়েন্ট জমিয়ে ব্যাজ জিতুন", pointsPanel],
+    ["teachertest", "✅ শিক্ষক যাচাই পরীক্ষা", "পাস করলেই যাচাইকৃত ব্যাজের অনুরোধ", teacherTestPanel],
+    ["makeup", "🔁 মেকআপ ক্লাস", "মিস ক্লাস পরে পুষিয়ে নিন", makeupPanel],
+    ["sibling", "👨‍👩‍👧‍👦 ভাইবোন ছাড়", "এক পরিবারে ছাড়ের হিসাব", siblingPanel],
+    ["seasonal", "🌙 রমজান/ঈদ স্পেশাল", "মৌসুমি স্পেশাল কোর্স", seasonalPanel],
+    ["jobprep", "🏛 BCS/ব্যাংক প্রস্তুতি", "সিলেবাস, MCQ ও রুটিন", jobPrepPanel]
+  ];
+  function extraPanel(c) {
+    c.innerHTML = "";
+    c.appendChild(el("p", "note", "আরও নতুন সুবিধা — যেকোনোটিতে চাপ দিলেই খুলবে।"));
+    var grid = el("div", "grid"); c.appendChild(grid);
+    var body = el("div"); body.style.marginTop = "16px"; c.appendChild(body);
+    EXTRA_FEATURES.forEach(function (f) {
+      var d = el("div", "card"); d.style.cursor = "pointer";
+      d.appendChild(el("h3", "", f[1])); d.appendChild(el("p", "", f[2]));
+      d.onclick = function () { body.innerHTML = ""; var card = el("div", "card"); card.appendChild(el("h3", "", f[1])); var inner = el("div"); card.appendChild(inner); body.appendChild(card); f[3](inner); card.scrollIntoView({ behavior: "smooth" }); };
+      grid.appendChild(d);
+    });
+  }
+  LOAD.extra = function (c) { extraPanel(c); };
+
+
+
 
   /* ---- শুরু ---- */
   function fillSelect(id, arr) {
@@ -2587,6 +3497,8 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
     if ($("homeFeed")) feedPanel($("homeFeed"));
     if ($("homeRanking")) rankingPanel($("homeRanking"));
     if ($("homeUnique")) uniquePanel($("homeUnique"));
+    if ($("homeMore")) morePanel($("homeMore"));
+    if ($("homeExtra")) extraPanel($("homeExtra"));
     try { var refCode = new URLSearchParams(location.search).get("ref"); if (refCode) localStorage.setItem("ot-ref-incoming", refCode); } catch (e) {}
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 
