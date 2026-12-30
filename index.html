@@ -371,7 +371,7 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
   <div class="grid">
     <div class="card"><h3>ব্যবহারের শর্ত</h3><p>সঠিক তথ্য দিয়ে নিবন্ধন করুন। প্ল্যাটফর্মের বাইরে যোগাযোগ বা লেনদেন, ভুয়া পোস্ট/আবেদন এবং যোগাযোগের তথ্য শেয়ার করা নিষিদ্ধ; নিয়ম ভাঙলে অ্যাকাউন্টের বিরুদ্ধে ব্যবস্থা নেওয়া হতে পারে। অভিভাবক মাসের শুরুতেই আগাম বিল পরিশোধ করেন, টাকা অ্যাপে জমা থাকে এবং মাস শেষে শিক্ষককে ৮৫% দেওয়া হয়; প্ল্যাটফর্ম কমিশন ১৫%। ক্লাস না হলে যাচাই সাপেক্ষে টাকা ফেরত দেওয়া হয়।</p></div>
     <div class="card"><h3>গোপনীয়তা</h3><p>আপনার নাম, ইমেইল, জেলা ও প্রোফাইলের তথ্য শুধু টিউশন মেলানো, বার্তা ও বিলের কাজে ব্যবহৃত হয়। ফোন নম্বর অন্য ব্যবহারকারীকে দেখানো হয় না। পেমেন্ট যাচাইয়ের জন্য জমা দেওয়া নম্বর ও TrxID শুধু অ্যাডমিন যাচাইয়ে ব্যবহৃত হয়।</p></div>
-    <div class="card" id="contact"><h3>যোগাযোগ</h3><p>সাহায্যের জন্য প্ল্যাটফর্মের বার্তা ব্যবহার করুন অথবা ইমেইল করুন:<br><strong>TODO: support@example.com</strong><br>ফোন: <strong>TODO: 01XXXXXXXXX</strong></p></div>
+    <div class="card" id="contact"><h3>যোগাযোগ</h3><p>সাহায্যের জন্য প্ল্যাটফর্মের বার্তা ব্যবহার করুন অথবা ইমেইল করুন:<br><strong>didaralam258036789@gmail.com</strong><br>ফোন: <strong>01890841967</strong></p></div>
   </div>
 </div></section>
 
@@ -428,7 +428,7 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
     <div><div class="logo"><span class="logo-mark">অ</span> অনলাইন টিউশন</div><p class="note">অভিভাবক ও শিক্ষকদের জন্য বাংলাদেশের টিউশন প্ল্যাটফর্ম — মোবাইলে লাইভ ক্লাস ও হোয়াইটবোর্ডসহ।</p></div>
     <div><h4>দ্রুত লিংক</h4><a href="#categories">টিউশন বিভাগ</a><a href="#classroom">অনলাইন ক্লাস</a><a href="#how">কিভাবে কাজ করে</a><a href="#faq">সাধারণ জিজ্ঞাসা</a></div>
     <div><h4>পেমেন্ট</h4><a href="#payment">বিকাশ</a><a href="#payment">নগদ</a><a href="#payment">ব্যাংক ট্রান্সফার</a><a href="#payment">কার্ড (শীঘ্রই)</a></div>
-    <div><h4>যোগাযোগ</h4><a href="#contact">সাহায্য ও যোগাযোগ</a><a href="#terms">শর্তাবলি</a><a href="#terms">গোপনীয়তা</a><p class="note">ইমেইল: TODO: support@example.com<br>ফোন: TODO: 01XXXXXXXXX</p></div>
+    <div><h4>যোগাযোগ</h4><a href="#contact">সাহায্য ও যোগাযোগ</a><a href="#terms">শর্তাবলি</a><a href="#terms">গোপনীয়তা</a><p class="note">ইমেইল: didaralam258036789@gmail.com<br>ফোন: 01890841967</p></div>
   </div>
   <div class="copy">© ২০২৬ অনলাইন টিউশন বাংলাদেশ। সর্বস্বত্ব সংরক্ষিত।</div>
 </div></footer>
@@ -979,7 +979,7 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
   };
 
   /* ---- শিক্ষকের যোগ্যতা ও অভিজ্ঞতা ---- */
-  function bn(n) { return Number(n).toLocaleString("bn-BD", { useGrouping: false }); }
+  function bn(n) { return String(n).replace(/[0-9]/g, function(d){return "০১২৩৪৫৬৭৮৯"[d];}); }
   function noTable(c, e) {
     c.innerHTML = "";
     var miss = e && (e.code === "42P01" || e.code === "PGRST205" || /does not exist|schema cache/i.test(e.message || ""));
