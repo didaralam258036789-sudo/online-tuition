@@ -141,6 +141,24 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 .feed-comment{background:var(--pr2);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:14px}
 .feed-crow{display:flex;gap:8px;margin-top:8px}.feed-crow input{flex:1}
 @media(max-width:760px){.book-frame{height:62vh}.ar-text{font-size:26px}}
+/* ---- সব সুবিধা এক নজরে ---- */
+.allfeat{background:linear-gradient(180deg,var(--pr2),var(--bg));padding:64px 0 40px}
+.allfeat+.wrap .stats{margin-top:6px}
+.allfeat .kicker{text-align:center;color:var(--pr);font-weight:700;letter-spacing:.04em;margin-bottom:6px}
+.allfeat h2{font-size:clamp(24px,4vw,34px)}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}
+.feat-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(0,0,0,.05);transition:.18s}
+.feat-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.10);border-color:var(--pr)}
+.feat-ic{width:52px;height:52px;border-radius:15px;background:var(--pr2);display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+.feat-card h3{font-size:18px;color:var(--tx);margin-bottom:4px}
+.feat-card>p{color:var(--mu);font-size:14px;margin-bottom:10px}
+.feat-card ul{list-style:none}
+.feat-card li{border-top:1px dashed var(--bd)}
+.feat-card li a{display:flex;justify-content:space-between;gap:8px;padding:7px 2px;color:var(--tx);text-decoration:none;font-size:15px}
+.feat-card li a:after{content:"›";color:var(--pr);font-weight:700}
+.feat-card li a:hover{color:var(--pr)}
+.feat-cta{text-align:center;margin-top:26px}
+@media(max-width:560px){.allfeat{padding:44px 0 30px}.feat-card{padding:17px}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b7a4b"></head>
 <body>
@@ -178,6 +196,91 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
     <p class="note" style="text-align:center">টিউশনের তালিকা দেখতে শিক্ষক হিসেবে লগইন করুন।</p>
   </div>
 </div></div>
+
+<section class="blk allfeat" id="all-features"><div class="wrap">
+  <p class="kicker">✨ এক প্ল্যাটফর্মেই সবকিছু</p>
+  <h2>সব সুবিধা এক নজরে</h2>
+  <p class="sub">শিক্ষক খোঁজা থেকে লাইভ ক্লাস, বই, পরীক্ষা, ব্যাচ, ড্রয়িং, AI ও ফ্রিল্যান্সিং — ৬০টির বেশি বিশেষ সুবিধা। যেকোনো সুবিধায় চাপ দিলেই সরাসরি সেখানে পৌঁছে যাবেন।</p>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-ic">👨‍👩‍👧</div><h3>শিক্ষক ও অভিভাবক</h3><p>টিউশন খোঁজা ও পড়ানো — দুটোই সহজে।</p><ul>
+      <li><a href="#categories">শিক্ষকদের ফ্রি নিবন্ধন</a></li>
+      <li><a href="#categories">টিউশন পোস্ট ও আবেদন</a></li>
+      <li><a href="#unique">৬৪ জেলা অনুযায়ী শিক্ষক</a></li>
+      <li><a href="#how">নিরাপদ বার্তা ও যাচাই</a></li>
+      <li><a href="#homeNew5">অভিভাবকের অভিযোগ বাক্স</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">🎥</div><h3>লাইভ ক্লাস ও হোয়াইটবোর্ড</h3><p>মোবাইল থেকেই পুরো ক্লাসরুম।</p><ul>
+      <li><a href="#classroom">লাইভ ভিডিও ক্লাস</a></li>
+      <li><a href="#classroom">ডিজিটাল হোয়াইটবোর্ড (সিঙ্কসহ)</a></li>
+      <li><a href="#classroom">ক্লাস নোট ও টাইমার</a></li>
+      <li><a href="#unique">ক্লাস রেকর্ডিং</a></li>
+      <li><a href="#unique">শিক্ষকের ভিডিও পরিচিতি</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">📚</div><h3>ই-বুক, কুরআন ও হাদিস</h3><p>ক্লাসে বই খুলেই পড়ান।</p><ul>
+      <li><a href="#library">৩১৭টি ই-বুক (ক্লাস ১–১০)</a></li>
+      <li><a href="#library">মাদ্রাসার ৯৯টি বই ও এসো আরবি শিখি</a></li>
+      <li><a href="#quran">আল-কুরআন — ১১৪ সূরা, অনুবাদ ও তিলাওয়াত</a></li>
+      <li><a href="#hadith">সিহাহ সিত্তাহ হাদিস (বাংলা)</a></li>
+      <li><a href="#unique">বইয়ের অডিও পাঠ</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">💳</div><h3>নিরাপদ পেমেন্ট</h3><p>Fiverr-এর মতো নিরাপদ ব্যবস্থা।</p><ul>
+      <li><a href="#payment">আগাম বিল, টাকা অ্যাপে জমা (Escrow)</a></li>
+      <li><a href="#payment">বিকাশ ও নগদে পেমেন্ট</a></li>
+      <li><a href="#payment">TrxID জমা ও যাচাই</a></li>
+      <li><a href="#payment">মাস শেষে শিক্ষক পান ৮৫%</a></li>
+      <li><a href="#faq">ক্লাস না হলে টাকা ফেরত</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">📣</div><h3>ফিড ও র‍্যাংকিং</h3><p>Facebook-এর মতো পোস্ট, আসল র‍্যাংকিং।</p><ul>
+      <li><a href="#feed">শিক্ষক-অভিভাবকের পোস্ট, লাইক ও মন্তব্য</a></li>
+      <li><a href="#ranking">সেরা শিক্ষক র‍্যাংকিং</a></li>
+      <li><a href="#tools">রেটিং, রিভিউ ও যাচাই ব্যাজ</a></li>
+      <li><a href="#homeNew5">সেরা ছাত্রের মাসিক পুরস্কার</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">📝</div><h3>পরীক্ষা, কুইজ ও রেজাল্ট</h3><p>অনুশীলন থেকে ফলাফল পর্যন্ত।</p><ul>
+      <li><a href="#tools">প্রশ্নব্যাংক ও MCQ অনুশীলন</a></li>
+      <li><a href="#unique">অনলাইন পরীক্ষা হল ও লাইভ কুইজ</a></li>
+      <li><a href="#unique">মেধা প্রতিযোগিতা</a></li>
+      <li><a href="#unique">রেজাল্ট ট্র্যাকার ও মাসিক রিপোর্ট কার্ড</a></li>
+      <li><a href="#unique">ব্যাজ ও পয়েন্ট</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">🎓</div><h3>ব্যাচ ও কোর্স</h3><p>স্কুল থেকে চাকরির প্রস্তুতি।</p><ul>
+      <li><a href="#unique">SSC/HSC ব্যাচ ও সাজেশন</a></li>
+      <li><a href="#homeNew5">বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি</a></li>
+      <li><a href="#unique">BCS/ব্যাংক প্রস্তুতি</a></li>
+      <li><a href="#unique">ইংরেজি স্পোকেন ও কম্পিউটার কোর্স</a></li>
+      <li><a href="#unique">রমজান/ঈদ স্পেশাল কোর্স</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">🕌</div><h3>ইসলামিক শিক্ষা</h3><p>কুরআন শেখা সবার জন্য।</p><ul>
+      <li><a href="#unique">হিফজ ট্র্যাকার</a></li>
+      <li><a href="#unique">নামাজ শিক্ষা ও আরবি ভাষা কোর্স</a></li>
+      <li><a href="#homeNew5">তিলাওয়াত প্রতিযোগিতা</a></li>
+      <li><a href="#unique">বয়স্কদের কুরআন ব্যাচ</a></li>
+      <li><a href="#unique">মহিলাদের আলাদা ব্যাচ (মহিলা শিক্ষিকা)</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">🌍</div><h3>বিশেষ ব্যাচ ও ক্লাস</h3><p>প্রয়োজন অনুযায়ী নমনীয় ক্লাস।</p><ul>
+      <li><a href="#unique">ফ্রি ট্রায়াল ও লাইভ ডেমো ক্লাস</a></li>
+      <li><a href="#unique">গ্রুপ ব্যাচ ও লাইভ রিভিশন ক্লাস</a></li>
+      <li><a href="#unique">প্রবাসী ছাত্র ব্যাচ (টাইমজোনসহ)</a></li>
+      <li><a href="#unique">জরুরি ক্লাস বুকিং ও মেকআপ ক্লাস</a></li>
+      <li><a href="#unique">শিক্ষকের সময়সূচি ক্যালেন্ডার</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">🎨</div><h3>ড্রয়িং ও সৃজনশীল</h3><p>বাচ্চাদের আঁকাআঁকির সব সরঞ্জাম।</p><ul>
+      <li><a href="#homeNew5">ড্রয়িং ক্লাস — রং, ব্রাশ, আকার, টেমপ্লেট</a></li>
+      <li><a href="#homeNew5">ছবি সেভ, গ্যালারি ও ডাউনলোড</a></li>
+      <li><a href="#unique">হাতের লেখা কোর্স</a></li>
+      <li><a href="#unique">অঙ্কের শর্টকাট/ভেদিক ম্যাথ</a></li>
+      <li><a href="#unique">বিজ্ঞান প্রজেক্ট সাহায্য</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">🤖</div><h3>AI ও স্মার্ট পড়াশোনা</h3><p>আধুনিক প্রযুক্তিতে শেখা।</p><ul>
+      <li><a href="#homeNew5">AI শেখার ব্যাচ</a></li>
+      <li><a href="#unique">সন্দেহ সমাধান (ছবি/প্রশ্ন পাঠান)</a></li>
+      <li><a href="#unique">ভয়েস নোট হোমওয়ার্ক</a></li>
+      <li><a href="#unique">স্টাডি প্ল্যানার ও রিমাইন্ডার</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">💼</div><h3>ফ্রিল্যান্সিংয়ের ১০টি কোর্স</h3><p>দক্ষতা শিখে আয়ের পথে এগিয়ে যান।</p><ul>
+      <li><a href="#homeNew7">Fiverr/Upwork প্রোফাইল ও প্রথম অর্ডার গাইড</a></li>
+      <li><a href="#homeNew7">গ্রাফিক ডিজাইন ও ভিডিও এডিটিং</a></li>
+      <li><a href="#homeNew7">ডাটা এন্ট্রি/Excel ও ডিজিটাল মার্কেটিং</a></li>
+      <li><a href="#homeNew7">ওয়েব ডিজাইন ও কনটেন্ট রাইটিং/SEO</a></li>
+      <li><a href="#homeNew7">ক্লায়েন্ট ইংরেজি, পোর্টফোলিও ও মেন্টরিং</a></li></ul></div>
+    <div class="feat-card"><div class="feat-ic">🧰</div><h3>শিক্ষা টুলস ও সাপোর্ট</h3><p>প্রতিদিনের পড়াশোনার সব ব্যবস্থা।</p><ul>
+      <li><a href="#tools">রুটিন, হোমওয়ার্ক, উপস্থিতি ও রিপোর্ট</a></li>
+      <li><a href="#unique">অভিভাবক নোটিফিকেশন ও মিটিং</a></li>
+      <li><a href="#unique">সার্টিফিকেট, রেফারেল বোনাস ও ভাইবোন ছাড়</a></li>
+      <li><a href="#unique">শিক্ষকের বেতন ক্যালকুলেটর, আয় রিপোর্ট ও প্রশিক্ষণ</a></li>
+      <li><a href="#unique">অভিভাবক লালন-পালন ক্লাস ও সাপোর্ট</a></li></ul></div>
+  </div>
+  <p class="feat-cta"><a class="btn" href="#unique">সব বিশেষ সুবিধা দেখুন ↓</a></p>
+</div></section>
 
 <div class="wrap"><div class="stats">
   <div class="stat"><b>ফ্রি নিবন্ধন</b>শিক্ষকদের কোনো ফি নেই</div>
