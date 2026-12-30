@@ -590,6 +590,8 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     <label for="lPass">পাসওয়ার্ড</label><input id="lPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন">
     <div id="lMsg"></div>
     <button class="btn full" id="lBtn" style="margin-top:14px">লগইন করুন</button>
+    <button class="btn ghost full" id="fpBtn" type="button" style="margin-top:10px">👆 ফিঙ্গারপ্রিন্ট দিয়ে ঢুকুন</button>
+    <p class="note" id="fpNote" style="text-align:center;margin-top:8px">প্রথমবার পাসওয়ার্ডে ঢুকে ড্যাশবোর্ড থেকে ফিঙ্গারপ্রিন্ট চালু করতে হবে।</p>
     <div class="sw"><a data-open="forgot">পাসওয়ার্ড ভুলে গেছেন?</a></div>
     <div class="sw">অ্যাকাউন্ট নেই? <a data-open="register">নিবন্ধন করুন</a></div>
   </div>
@@ -599,7 +601,9 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     <label for="rEmail">ইমেইল</label><input id="rEmail" type="email" autocomplete="email" placeholder="আপনার ইমেইল লিখুন">
     <label for="rRole">আমি একজন</label>
     <select id="rRole"><option value="parent">অভিভাবক</option><option value="teacher">শিক্ষক</option></select>
-    <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="পাসওয়ার্ড দিন">
+    <label for="rPhone">মোবাইল নম্বর</label><input id="rPhone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+    <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর, অক্ষর+সংখ্যা)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="শক্ত পাসওয়ার্ড দিন">
+    <div id="rPassMeter" class="note" aria-live="polite"></div>
     <div id="rMsg"></div>
     <button class="btn full" id="rBtn" style="margin-top:14px">নিবন্ধন করুন</button>
     <div class="sw">আগে থেকেই অ্যাকাউন্ট আছে? <a data-open="login">লগইন করুন</a></div>
@@ -614,7 +618,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   </div>
   <div id="rsForm" class="hidden">
     <h2>নতুন পাসওয়ার্ড দিন</h2>
-    <label for="rsPass">নতুন পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="rsPass" type="password" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড">
+    <label for="rsPass">নতুন পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর, অক্ষর+সংখ্যা)</label><input id="rsPass" type="password" autocomplete="new-password" placeholder="নতুন পাসওয়ার্ড">
     <label for="rsPass2">পাসওয়ার্ড আবার লিখুন</label><input id="rsPass2" type="password" autocomplete="new-password" placeholder="আবার লিখুন">
     <div id="rsMsg"></div>
     <button class="btn full" id="rsBtn" style="margin-top:14px">পাসওয়ার্ড সংরক্ষণ করুন</button>
@@ -655,7 +659,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
 
   var MENUS = {
     parent: [["overview","ড্যাশবোর্ড"],["market","🛍️ শিক্ষক গিগ খুঁজুন"],["orders","📦 আমার অর্ডার"],["favorites","❤️ প্রিয় শিক্ষক"],["wallet","👛 আমার ওয়ালেট"],["questions","❓ শিক্ষককে প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
-    admin: [["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["analytics","📊 অ্যানালিটিক্স"],["digital","📲 ডিজিটাল সুবিধা"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
+    admin: [["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["analytics","📊 অ্যানালিটিক্স"],["digital","📲 ডিজিটাল সুবিধা"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["asecurity","🛡️ নিরাপত্তা / সন্দেহজনক অ্যাকাউন্ট"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
     teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["withdrawals","💸 টাকা উত্তোলন"],["gigviews","👁️ গিগ ভিউ"],["questions","❓ অভিভাবকের প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
   };
   var EMPTY = {
@@ -691,11 +695,133 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     if (m.indexOf("not confirmed") > -1) return "আপনার ইমেইল এখনো যাচাই করা হয়নি। ইনবক্স দেখে যাচাই করুন।";
     if (m.indexOf("different from the old") > -1) return "নতুন পাসওয়ার্ড আগের পাসওয়ার্ডের মতো হতে পারবে না।";
     if (m.indexOf("already") > -1) return "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে। লগইন করুন।";
-    if (m.indexOf("password") > -1) return "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";
+    if (m.indexOf("password") > -1) return "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের, অক্ষর ও সংখ্যা মেশানো হতে হবে।";
     if (m.indexOf("valid email") > -1 || m.indexOf("invalid email") > -1) return "সঠিক ইমেইল ঠিকানা দিন।";
     if (m.indexOf("rate") > -1 || m.indexOf("too many") > -1) return "অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
     if (m.indexOf("fetch") > -1 || m.indexOf("network") > -1) return "ইন্টারনেট সংযোগে সমস্যা হয়েছে।";
     return "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।";
+  }
+
+  var DISPOSABLE = ["tempmail.com","temp-mail.org","10minutemail.com","guerrillamail.com","mailinator.com","yopmail.com","throwawaymail.com","fakeinbox.com","trashmail.com","getnada.com","maildrop.cc","dispostable.com","sharklasers.com","mailnesia.com","mintemail.com","tempinbox.com","moakt.com","emailondeck.com","burnermail.io","33mail.com"];
+  function deviceHash() {
+    try {
+      var cv = document.createElement("canvas"); var cx = cv.getContext("2d");
+      cx.textBaseline = "top"; cx.font = "14px Arial"; cx.fillStyle = "#f60"; cx.fillRect(10,10,60,20);
+      cx.fillStyle = "#069"; cx.fillText("OnlineTuitionBD", 2, 15);
+      var raw = [navigator.userAgent, navigator.language, screen.width+"x"+screen.height, screen.colorDepth,
+        (Intl.DateTimeFormat().resolvedOptions().timeZone||""), navigator.hardwareConcurrency||"", cv.toDataURL()].join("|");
+      var h1 = 0x811c9dc5, h2 = 5381;
+      for (var i=0;i<raw.length;i++){ h1 ^= raw.charCodeAt(i); h1 = Math.imul(h1, 0x01000193); h2 = ((h2<<5)+h2+raw.charCodeAt(i))|0; }
+      return "dev-" + (h1>>>0).toString(16) + (h2>>>0).toString(16);
+    } catch (e) { return "dev-unknown"; }
+  }
+  function passScore(pw) {
+    var sc = 0;
+    if (pw.length >= 8) sc++; if (pw.length >= 12) sc++;
+    if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) sc++;
+    if (/\d/.test(pw)) sc++;
+    if (/[^A-Za-z0-9]/.test(pw)) sc++;
+    if (/^(password|123456|qwerty|abcdef|111111|000000)/i.test(pw)) sc = Math.min(sc, 1);
+    return sc;
+  }
+  function passMeterText(pw) {
+    if (!pw) return "পাসওয়ার্ডের শক্তি: — (কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মেশান)";
+    var sc = passScore(pw), labels = ["খুব দুর্বল ❌","দুর্বল ❌","মোটামুটি ⚠️","ভালো ✅","শক্তিশালী ✅","খুব শক্তিশালী 🔒"];
+    var bar = "▰".repeat(Math.max(sc,1)) + "▱".repeat(5-Math.max(sc,1));
+    return "পাসওয়ার্ডের শক্তি: " + bar + " " + labels[sc];
+  }
+  function emailRisk(email) {
+    var e = String(email||"").trim().toLowerCase(), parts = e.split("@");
+    if (parts.length !== 2) return "সঠিক ইমেইল ঠিকানা দিন।";
+    if (DISPOSABLE.indexOf(parts[1]) >= 0) return "অস্থায়ী (temporary) ইমেইল দিয়ে অ্যাকাউন্ট খোলা যাবে না। নিজের আসল ইমেইল দিন।";
+    if (/(tempmail|fake|throwaway|disposable|noreply|no-reply)/.test(parts[0])) return "এই ইমেইলটি সন্দেহজনক মনে হচ্ছে। নিজের আসল ইমেইল দিন।";
+    var digits = (parts[0].match(/\d/g)||[]).length;
+    if (parts[0].length >= 8 && digits / parts[0].length > 0.7) return "এই ইমেইলটি ভুয়া মনে হচ্ছে। নিজের আসল ইমেইল দিন।";
+    return "";
+  }
+  function normEmail(email) {
+    var e = String(email||"").trim().toLowerCase(), p = e.split("@");
+    if (p.length !== 2) return e;
+    var local = p[0].split("+")[0];
+    if (p[1] === "gmail.com" || p[1] === "googlemail.com") local = local.replace(/\./g, "");
+    return local + "@" + p[1];
+  }
+  function regRateCheck() {
+    try {
+      var now = Date.now(), log = JSON.parse(localStorage.getItem("ot-reg-log")||"[]").filter(function(t){ return now-t < 864e5; });
+      if (log.length >= 3) return "এই ডিভাইস থেকে আজ অনেকগুলো অ্যাকাউন্ট খোলার চেষ্টা হয়েছে। নিরাপত্তার জন্য ২৪ ঘণ্টা পরে চেষ্টা করুন, অথবা আগের অ্যাকাউন্টে লগইন করুন।";
+      var last = log[log.length-1] || 0;
+      if (now-last < 60000) return "একটু অপেক্ষা করুন — পরপর অ্যাকাউন্ট খোলা যাবে না। ১ মিনিট পরে চেষ্টা করুন।";
+    } catch (e) {}
+    return "";
+  }
+  function regLog(email, phone, role) {
+    try {
+      var now = Date.now(), log = JSON.parse(localStorage.getItem("ot-reg-log")||"[]").filter(function(t){ return now-t < 864e5; });
+      log.push(now); localStorage.setItem("ot-reg-log", JSON.stringify(log));
+      var hist = JSON.parse(localStorage.getItem("ot-reg-history")||"[]");
+      hist.unshift({ email: normEmail(email), phone: phone||"", role: role||"", device: deviceHash(), at: new Date().toISOString() });
+      localStorage.setItem("ot-reg-history", JSON.stringify(hist.slice(0,50)));
+    } catch (e) {}
+  }
+  function regDuplicateRisk(email, phone) {
+    try {
+      var hist = JSON.parse(localStorage.getItem("ot-reg-history")||"[]"), ne = normEmail(email), dev = deviceHash();
+      var sameEmail = hist.filter(function(h){ return h.email === ne; }).length;
+      var samePhone = phone ? hist.filter(function(h){ return h.phone === phone; }).length : 0;
+      var sameDev = hist.filter(function(h){ return h.device === dev; }).length;
+      if (sameEmail) return "এই ইমেইল (বা এর +tag/ডট রূপ) দিয়ে এই ডিভাইসে আগেই অ্যাকাউন্ট খোলা হয়েছে। লগইন করুন।";
+      if (samePhone) return "এই মোবাইল নম্বর দিয়ে এই ডিভাইসে আগেই অ্যাকাউন্ট খোলা হয়েছে। এক নম্বরে একটাই অ্যাকাউন্ট।";
+      if (sameDev >= 2) return "এই ডিভাইস থেকে আগেই একাধিক অ্যাকাউন্ট খোলা হয়েছে। ভুয়া অ্যাকাউন্ট রোধে নতুন অ্যাকাউন্ট আটকানো হলো — প্রয়োজনে সাপোর্টে যোগাযোগ করুন।";
+    } catch (e) {}
+    return "";
+  }
+  function validBdPhone(v) { return /^01[3-9]\d{8}$/.test(String(v||"").replace(/[\s-]/g,"")); }
+  function trxCheck(method, trx, sender, amountSent, amountDue) {
+    var t = String(trx||"").trim().toUpperCase().replace(/[\s-]/g,"");
+    if (method === "bkash" || method === "nagad") {
+      if (!validBdPhone(sender)) return "প্রেরকের সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ সংখ্যা)।";
+      if (!/^[A-Z0-9]{8,16}$/.test(t) || !/[A-Z]/.test(t) || !/\d/.test(t))
+        return "TrxID সঠিক মনে হচ্ছে না। বিকাশ/নগদের SMS-এ পাওয়া TrxID হুবহু লিখুন (অক্ষর ও সংখ্যা মেশানো, যেমন 9HX7K2LMNP)।";
+    } else if (method && method.indexOf("usdt") === 0) {
+      if (!/^(0X)?[A-F0-9]{64}$/.test(t)) return "TxHash সঠিক মনে হচ্ছে না (৬৪ অক্ষরের হেক্স হতে হবে)।";
+    } else if (method === "bank") {
+      if (t.length < 6) return "ব্যাংক ট্রান্সফারের রেফারেন্স/TrxID দিন (কমপক্ষে ৬ অক্ষর)।";
+    }
+    if (amountDue != null && Number(amountDue) > 0) {
+      if (!(Number(amountSent) > 0)) return "কত টাকা পাঠিয়েছেন তা লিখুন।";
+      if (Number(amountSent) !== Number(amountDue))
+        return "পাঠানো টাকার পরিমাণ মিলছে না। পরিশোধযোগ্য " + amountDue + " টাকা, আপনি লিখেছেন " + amountSent + " টাকা। ঠিক পরিমাণ পাঠিয়ে সঠিক TrxID দিন।";
+    }
+    return "";
+  }
+  async function trxDuplicate(trx) {
+    var t = String(trx||"").trim().toUpperCase();
+    try {
+      var local = JSON.parse(localStorage.getItem("ot-orders")||"[]");
+      if (local.some(function(o){ return String(o.trx_id||"").toUpperCase() === t && o.status !== "cancelled"; })) return true;
+      var subs = JSON.parse(localStorage.getItem("ot-trx-used")||"[]");
+      if (subs.indexOf(t) >= 0) return true;
+    } catch (e) {}
+    if (db) {
+      try {
+        var q1 = await db.from("payment_submissions").select("id").eq("transaction_id", t).limit(1);
+        if (q1.data && q1.data.length) return true;
+        var q1b = await db.from("payment_submissions").select("id").eq("trx_id", t).limit(1);
+        if (q1b.data && q1b.data.length) return true;
+      } catch (e) {}
+      try {
+        var q2 = await db.from("orders").select("id").eq("trx_id", t).limit(1);
+        if (q2.data && q2.data.length) return true;
+      } catch (e) {}
+    }
+    return false;
+  }
+  function trxRemember(trx) {
+    try {
+      var t = String(trx||"").trim().toUpperCase(), subs = JSON.parse(localStorage.getItem("ot-trx-used")||"[]");
+      if (subs.indexOf(t) < 0) { subs.push(t); localStorage.setItem("ot-trx-used", JSON.stringify(subs.slice(-200))); }
+    } catch (e) {}
   }
 
   function openModal(which, r) {
@@ -717,20 +843,154 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     if (res.error) return msg("lMsg", bnError(res.error));
     closeModal();
   }
+
+  /* --- WebAuthn passkey / fingerprint (local unlock; server verification pending) --- */
+  var PASSKEY_KEY = "ot-passkey-v1";
+  function pkB64(buf) {
+    var b = new Uint8Array(buf), str = "";
+    for (var i = 0; i < b.length; i++) str += String.fromCharCode(b[i]);
+    return btoa(str).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function pkUnB64(str) {
+    str = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (str.length % 4) str += "=";
+    var bin = atob(str), b = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i);
+    return b.buffer;
+  }
+  function pkStored() {
+    try { return JSON.parse(localStorage.getItem(PASSKEY_KEY) || "null"); } catch (e) { return null; }
+  }
+  function pkSupported() {
+    return !!(window.isSecureContext && window.PublicKeyCredential && navigator.credentials &&
+      navigator.credentials.create && navigator.credentials.get);
+  }
+  async function pkPlatformReady() {
+    if (!pkSupported()) return false;
+    try {
+      if (PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)
+        return await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
+    } catch (e) {}
+    return true;
+  }
+  function pkErr(e) {
+    var n = e && e.name;
+    if (n === "NotAllowedError") return "ফিঙ্গারপ্রিন্ট যাচাই বাতিল হয়েছে বা সময় শেষ। আবার চেষ্টা করুন, অথবা পাসওয়ার্ড দিয়ে ঢুকুন।";
+    if (n === "InvalidStateError") return "এই ডিভাইসে এই অ্যাকাউন্টের ফিঙ্গারপ্রিন্ট আগেই চালু আছে।";
+    if (n === "NotSupportedError") return "এই ফোন/ব্রাউজারে ফিঙ্গারপ্রিন্ট লগইন সমর্থিত নয়। পাসওয়ার্ড দিয়ে ঢুকুন।";
+    if (n === "SecurityError") return "নিরাপদ সংযোগ (HTTPS) ছাড়া ফিঙ্গারপ্রিন্ট চলবে না। পাসওয়ার্ড দিয়ে ঢুকুন।";
+    return "ফিঙ্গারপ্রিন্ট কাজ করেনি। পাসওয়ার্ড দিয়ে ঢুকুন।";
+  }
+  async function pkRegister(statusEl, btn) {
+    if (!user) return;
+    if (!pkSupported()) { statusEl.textContent = "এই ফোন/ব্রাউজারে ফিঙ্গারপ্রিন্ট লগইন সমর্থিত নয় (HTTPS ও আধুনিক ব্রাউজার লাগবে)।"; return; }
+    if (!(await pkPlatformReady())) { statusEl.textContent = "এই ডিভাইসে ফিঙ্গারপ্রিন্ট/ফেস আনলক পাওয়া যায়নি। ফোনের সেটিংসে ফিঙ্গারপ্রিন্ট চালু করে আবার চেষ্টা করুন।"; return; }
+    btn.disabled = true; statusEl.textContent = "ফিঙ্গারপ্রিন্ট সেন্সরে আঙুল দিন...";
+    try {
+      var challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
+      var cred = await navigator.credentials.create({ publicKey: {
+        challenge: challenge,
+        rp: { name: "অনলাইন টিউশন বাংলাদেশ", id: location.hostname },
+        user: { id: new TextEncoder().encode(user.id), name: user.email || user.id, displayName: displayName || user.email || "ব্যবহারকারী" },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: "platform", residentKey: "preferred", userVerification: "required" },
+        attestation: "none", timeout: 60000
+      }});
+      if (!cred || !cred.rawId) throw new Error("no credential");
+      localStorage.setItem(PASSKEY_KEY, JSON.stringify({
+        credId: pkB64(cred.rawId), userId: user.id, email: user.email || "",
+        name: displayName || "", createdAt: new Date().toISOString()
+      }));
+      statusEl.textContent = "✅ ফিঙ্গারপ্রিন্ট চালু হয়েছে এই ডিভাইসে। পরেরবার লগইন পেজে “👆 ফিঙ্গারপ্রিন্ট দিয়ে ঢুকুন” চাপুন।";
+      toast("ফিঙ্গারপ্রিন্ট চালু হয়েছে ✅");
+      render("overview");
+    } catch (e) {
+      statusEl.textContent = pkErr(e);
+    }
+    btn.disabled = false;
+  }
+  function passkeyCard(card) {
+    var box = el("div", "card"); box.style.marginTop = "14px"; card.appendChild(box);
+    box.appendChild(el("h3", "", "👆 ফিঙ্গারপ্রিন্ট লগইন"));
+    var st = pkStored(), mine = st && user && st.userId === user.id;
+    var status = el("p", "note", "");
+    if (!pkSupported()) status.textContent = "এই ফোন/ব্রাউজারে ফিঙ্গারপ্রিন্ট লগইন সমর্থিত নয়। আধুনিক ব্রাউজারে HTTPS সাইট থেকে চেষ্টা করুন; পাসওয়ার্ড লগইন আগের মতোই চলবে।";
+    else if (mine) status.textContent = "✅ এই ডিভাইসে আপনার অ্যাকাউন্টের ফিঙ্গারপ্রিন্ট চালু আছে" + (st.createdAt ? " (" + dt(st.createdAt) + " থেকে)" : "") + "।";
+    else if (st) status.textContent = "এই ডিভাইসে অন্য অ্যাকাউন্টের ফিঙ্গারপ্রিন্ট চালু আছে। নিচের বাটনে আপনার অ্যাকাউন্টের জন্য বদলে নিতে পারবেন।";
+    else status.textContent = "চালু করলে পরেরবার পাসওয়ার্ড না লিখে ফিঙ্গারপ্রিন্ট/ফেস আনলকে ঢুকতে পারবেন (এই ডিভাইসে)।";
+    box.appendChild(status);
+    var btn = el("button", "btn", mine ? "ফিঙ্গারপ্রিন্ট আবার চালু করুন" : "ফিঙ্গারপ্রিন্ট চালু করুন");
+    btn.type = "button"; btn.style.marginTop = "10px";
+    if (!pkSupported()) btn.disabled = true;
+    btn.onclick = function () { pkRegister(status, btn); };
+    box.appendChild(btn);
+    if (st) {
+      var rm = el("button", "btn ghost", "ফিঙ্গারপ্রিন্ট বন্ধ করুন");
+      rm.type = "button"; rm.style.cssText = "margin:10px 0 0 8px";
+      rm.onclick = function () {
+        if (!confirm("এই ডিভাইস থেকে ফিঙ্গারপ্রিন্ট লগইন বন্ধ করবেন?")) return;
+        try { localStorage.removeItem(PASSKEY_KEY); } catch (e) {}
+        toast("ফিঙ্গারপ্রিন্ট বন্ধ হয়েছে।"); render("overview");
+      };
+      box.appendChild(rm);
+    }
+    box.appendChild(el("p", "note", "সৎ নোট: আপাতত ফিঙ্গারপ্রিন্টের তথ্য শুধু এই ডিভাইসে থাকে এবং এটি ডিভাইস-আনলক হিসেবে কাজ করে। পূর্ণ নিরাপত্তার জন্য সার্ভারে passkey যাচাই (server verification) চালু করা বাকি — ততদিন সেশন শেষ হয়ে গেলে একবার পাসওয়ার্ড লাগতে পারে। পাসওয়ার্ড লগইন সবসময় fallback হিসেবে থাকবে।"));
+    pkPlatformReady().then(function (ok) {
+      if (pkSupported() && !ok && !mine) status.textContent = "এই ডিভাইসে ফিঙ্গারপ্রিন্ট/ফেস আনলক পাওয়া যায়নি। ফোনের সেটিংসে চালু করে আবার চেষ্টা করুন।";
+    });
+  }
+  async function doFingerprintLogin() {
+    var st = pkStored();
+    if (!pkSupported()) return msg("lMsg", "এই ফোন/ব্রাউজারে ফিঙ্গারপ্রিন্ট লগইন সমর্থিত নয়। পাসওয়ার্ড দিয়ে ঢুকুন।");
+    if (!st || !st.credId) return msg("lMsg", "এই ডিভাইসে ফিঙ্গারপ্রিন্ট চালু নেই। প্রথমে পাসওয়ার্ডে ঢুকে ড্যাশবোর্ড থেকে “ফিঙ্গারপ্রিন্ট চালু করুন” চাপুন।");
+    var btn = $("fpBtn"); btn.disabled = true;
+    msg("lMsg", "ফিঙ্গারপ্রিন্ট সেন্সরে আঙুল দিন...", true);
+    try {
+      var challenge = new Uint8Array(32); crypto.getRandomValues(challenge);
+      var assertion = await navigator.credentials.get({ publicKey: {
+        challenge: challenge, rpId: location.hostname, timeout: 60000, userVerification: "required",
+        allowCredentials: [{ type: "public-key", id: pkUnB64(st.credId), transports: ["internal"] }]
+      }});
+      if (!assertion || pkB64(assertion.rawId) !== st.credId) throw new Error("credential mismatch");
+      var cd = JSON.parse(new TextDecoder().decode(assertion.response.clientDataJSON));
+      if (cd.type !== "webauthn.get" || cd.challenge !== pkB64(challenge) || cd.origin !== location.origin)
+        throw new Error("challenge mismatch");
+      msg("lMsg", "✅ ফিঙ্গারপ্রিন্ট মিলেছে। সেশন ফিরিয়ে আনা হচ্ছে...", true);
+      var r = db ? await db.auth.getSession() : { data: null };
+      var session = r && r.data && r.data.session;
+      if (session && session.user && session.user.id === st.userId) {
+        closeModal(); enterApp(session.user); return;
+      }
+      if (st.email) $("lEmail").value = st.email;
+      msg("lMsg", "✅ ফিঙ্গারপ্রিন্ট মিলেছে, কিন্তু লগইন সেশন শেষ হয়ে গেছে। নিরাপত্তার জন্য একবার পাসওয়ার্ড দিয়ে ঢুকুন — সার্ভারে passkey যাচাই চালু হলে এই ধাপ লাগবে না।");
+      $("lPass").focus();
+    } catch (e) {
+      msg("lMsg", (e && e.message && e.message.indexOf("mismatch") > -1)
+        ? "ফিঙ্গারপ্রিন্ট যাচাই মেলেনি। পাসওয়ার্ড দিয়ে ঢুকুন।" : pkErr(e));
+    }
+    btn.disabled = false;
+  }
+
   async function doRegister() {
     var name = $("rName").value.trim(), email = $("rEmail").value.trim(), pass = $("rPass").value, r = $("rRole").value;
+    var phone = ($("rPhone") ? $("rPhone").value.trim().replace(/[\s-]/g,"") : "");
     if (!name) return msg("rMsg", "আপনার পূর্ণ নাম লিখুন।");
     if (!email) return msg("rMsg", "ইমেইল ঠিকানা দিন।");
-    if (pass.length < 6) return msg("rMsg", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    var er = emailRisk(email); if (er) return msg("rMsg", er);
+    if (!validBdPhone(phone)) return msg("rMsg", "সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ সংখ্যা)। এক নম্বরে একটাই অ্যাকাউন্ট।");
+    if (pass.length < 8 || passScore(pass) < 2) return msg("rMsg", "শক্ত পাসওয়ার্ড দিন: কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মেশানো। " + passMeterText(pass));
+    var rr = regRateCheck(); if (rr) return msg("rMsg", rr);
+    var dr = regDuplicateRisk(email, phone); if (dr) return msg("rMsg", dr);
     $("rBtn").disabled = true; msg("rMsg", "অপেক্ষা করুন...", true);
     var res = await db.auth.signUp({
       email: email, password: pass,
-      options: { data: { full_name: name, role: r }, emailRedirectTo: window.location.origin }
+      options: { data: { full_name: name, role: r, phone: phone, device_hash: deviceHash() }, emailRedirectTo: window.location.origin }
     });
     $("rBtn").disabled = false;
     if (res.error) return msg("rMsg", bnError(res.error));
     if (res.data && res.data.user && res.data.user.identities && res.data.user.identities.length === 0)
       return msg("rMsg", "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে। লগইন করুন।");
+    regLog(email, phone, r);
     if (res.data && res.data.session) { closeModal(); return; }
     msg("rMsg", "নিবন্ধন সফল হয়েছে! আপনার ইমেইলে পাঠানো লিংকে ক্লিক করে ইমেইল যাচাই করুন, তারপর লগইন করুন।", true);
   }
@@ -752,7 +1012,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   }
   async function doReset() {
     var a = $("rsPass").value, b = $("rsPass2").value;
-    if (a.length < 6) return msg("rsMsg", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+    if (a.length < 8 || passScore(a) < 2) return msg("rsMsg", "শক্ত পাসওয়ার্ড দিন: কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মেশানো।");
     if (a !== b) return msg("rsMsg", "দুটি পাসওয়ার্ড মিলছে না।");
     $("rsBtn").disabled = true; msg("rsMsg", "অপেক্ষা করুন...", true);
     var res = await db.auth.updateUser({ password: a });
@@ -992,6 +1252,28 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       if (u.error || !u.data || !u.data.length) return msg("pMsg", "প্রোফাইল সংরক্ষণ করা যায়নি। প্রোফাইল হালনাগাদের অনুমতি এখনো চালু করা হয়নি।");
       displayName = n; $("who").textContent = n + " (" + roleBn() + ")"; msg("pMsg", "প্রোফাইল সংরক্ষণ করা হয়েছে।", true);
     };
+    if (role === "teacher") {
+      var doc = el("div"); doc.style.marginTop = "18px";
+      doc.innerHTML = "<h3>🛡️ যাচাইকৃত ব্যাজের জন্য নথি (বাধ্যতামূলক)</h3>" +
+        "<p class='note'>‘যাচাইকৃত’ ব্যাজ পেতে <strong>NID নম্বর ও শিক্ষাগত সার্টিফিকেট</strong> দুটোই লাগবে। অ্যাডমিন মিলিয়ে দেখার পরই ব্যাজ চালু হবে। ভুয়া নথি দিলে অ্যাকাউন্ট বন্ধ হবে।</p>" +
+        "<label>NID নম্বর (১০/১৩/১৭ সংখ্যা)</label><input id='pfNid' inputmode='numeric' placeholder='NID নম্বর'>" +
+        "<label>সার্টিফিকেটের ছবি/PDF (সর্বোচ্চ ২ MB)</label><input id='pfCert' type='file' accept='image/*,.pdf'>" +
+        "<div id='pfDocMsg'></div><button class='btn' id='pfDocBtn' style='margin-top:12px'>নথি জমা দিন</button>";
+      card.appendChild(doc);
+      if (p.nid_no) $("pfNid").value = p.nid_no;
+      $("pfDocBtn").onclick = async function () {
+        var nid = $("pfNid").value.trim().replace(/[\s-]/g, "");
+        var f = $("pfCert").files && $("pfCert").files[0];
+        if (!/^(\d{10}|\d{13}|\d{17})$/.test(nid)) return msg("pfDocMsg", "সঠিক NID নম্বর দিন (১০, ১৩ বা ১৭ সংখ্যা)।");
+        if (!f && !p.certificate_name) return msg("pfDocMsg", "সার্টিফিকেটের ছবি/PDF বেছে নিন।");
+        if (f && f.size > 2*1024*1024) return msg("pfDocMsg", "ফাইল ২ MB-এর বেশি হতে পারবে না।");
+        var certName = f ? f.name : p.certificate_name;
+        var u2 = await db.from("profiles").update({ nid_no: nid, certificate_name: certName }).eq("id", user.id).select();
+        if (u2.error || !u2.data || !u2.data.length)
+          return msg("pfDocMsg", "নথি সার্ভারে সংরক্ষণ করা যায়নি — অ্যাডমিনকে new_features14.sql চালাতে হবে। ততক্ষণ ব্যাজ চালু হবে না।");
+        msg("pfDocMsg", "নথি জমা হয়েছে ✅ অ্যাডমিন NID ও সার্টিফিকেট মিলিয়ে দেখলে ‘যাচাইকৃত’ ব্যাজ চালু হবে।", true);
+      };
+    }
   }
 
   function balanceCard(card) {
@@ -1039,6 +1321,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     card.appendChild(row("ভূমিকা", roleBn())); card.appendChild(row("ইমেইল", user.email));
     if (prof) card.appendChild(row("যাচাইকরণ", VER[prof.verification_status] || prof.verification_status || ""));
     if (role === "teacher" || role === "parent") balanceCard(card);
+    passkeyCard(card);
     card.appendChild(el("p", "note", role === "teacher"
       ? "শিক্ষক নিবন্ধন বিনামূল্যে। প্ল্যাটফর্ম মাসিক ১৫% কমিশন নেয়, আপনি পান ৮৫%।"
       : role === "admin" ? "বাম মেনু থেকে পোস্ট অনুমোদন, শিক্ষক নির্বাচন ও বিল তৈরি করুন।"
@@ -1148,12 +1431,18 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       var pn = await names(ps.data.map(function (x) { return x.parent_id; }));
       ps.data.forEach(function (x) {
         var d = item(c, (pn[x.parent_id] || "অভিভাবক") + " — " + tk(x.amount), x.method, ["প্রেরকের নম্বর: " + x.sender_number, "TrxID: " + x.transaction_id, "তারিখ: " + dt(x.created_at)]);
-        act(d, "যাচাই করে পরিশোধিত করুন", "", async function () {
+        var chk = el("div"); chk.innerHTML = "<p class='note'><strong>🛡️ অনুমোদনের আগে যাচাই তালিকা (সবগুলোতে টিক দিন):</strong></p>" +
+          ["বিকাশ/নগদ/ব্যাংক স্টেটমেন্টে টাকা সত্যিই এসেছে","TrxID স্টেটমেন্টের সঙ্গে হুবহু মিলেছে","পাঠানো টাকার পরিমাণ বিলের সঙ্গে মিলেছে","প্রেরকের নম্বর মিলেছে","এই TrxID আগে ব্যবহার হয়নি"].map(function(t){ return "<label style='display:block;margin:4px 0'><input type='checkbox' class='payChk'> "+t+"</label>"; }).join("");
+        d.appendChild(chk);
+        var approveBtn = el("button", "btn", "যাচাই করে পরিশোধিত করুন"); approveBtn.disabled = true; approveBtn.style.margin = "8px 8px 0 0";
+        chk.addEventListener("change", function(){ approveBtn.disabled = Array.prototype.some.call(chk.querySelectorAll(".payChk"), function(i){ return !i.checked; }); });
+        d.appendChild(approveBtn);
+        approveBtn.onclick = async function () {
           var u1 = await db.from("payment_submissions").update({ status: "verified" }).eq("id", x.id); if (u1.error) throw u1.error;
           var u2 = await db.from("monthly_invoices").update({ status: "paid" }).eq("id", x.invoice_id); if (u2.error) throw u2.error;
           notify(x.parent_id, "পেমেন্ট যাচাই হয়েছে", "আপনার পেমেন্ট (" + tk(x.amount) + ") যাচাই হয়েছে। ধন্যবাদ!");
           toast("বিল পরিশোধিত হিসেবে চিহ্নিত হয়েছে।"); render("acontracts");
-        });
+        };
         act(d, "প্রত্যাখ্যান", "ghost", async function () {
           var u = await db.from("payment_submissions").update({ status: "rejected" }).eq("id", x.id); if (u.error) throw u.error;
           toast("প্রত্যাখ্যান করা হয়েছে।"); render("acontracts");
@@ -1170,9 +1459,28 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     if (r.error) return loadErr(c);
     if (!r.data.length) return emptyIn(c, "কোনো ব্যবহারকারী নেই।");
     c.innerHTML = "";
+    c.appendChild(el("p", "note", "🛡️ শিক্ষকের ‘যাচাইকৃত’ ব্যাজ শুধু NID ও সার্টিফিকেট যাচাইয়ের পর দেওয়া যাবে। নথি না থাকলে যাচাই বাটন বন্ধ থাকবে।"));
     r.data.forEach(function (u) {
-      var d = item(c, u.full_name || "নামহীন", VER[u.verification_status] || u.verification_status, [RL[u.role] || u.role, u.phone, [u.district, u.upazila].filter(Boolean).join("، ")]);
-      if (u.role !== "admin" && u.verification_status !== "verified") act(d, "যাচাই করুন", "", function () { return setVer(u, "verified"); });
+      var hasNid = !!(u.nid_no || u.nid_number), hasCert = !!(u.certificate_name || u.certificate_url || u.cert_name);
+      var d = item(c, u.full_name || "নামহীন", VER[u.verification_status] || u.verification_status,
+        [RL[u.role] || u.role, u.phone, [u.district, u.upazila].filter(Boolean).join("، "),
+         u.role === "teacher" ? ("NID: " + (hasNid ? "জমা আছে (•••" + String(u.nid_no||u.nid_number).slice(-4) + ")" : "❌ জমা নেই") + " • সার্টিফিকেট: " + (hasCert ? "জমা আছে" : "❌ জমা নেই")) : ""]);
+      if (u.role === "teacher" && u.verification_status !== "verified") {
+        if (!hasNid || !hasCert) {
+          d.appendChild(el("p", "note", "⚠️ NID ও সার্টিফিকেট দুটোই জমা না হলে ‘যাচাইকৃত’ ব্যাজ দেওয়া যাবে না। শিক্ষককে প্রোফাইল থেকে নথি জমা দিতে বলুন।"));
+        } else {
+          var vchk = el("div");
+          vchk.innerHTML = ["NID নম্বর ও ছবি মিলিয়ে দেখেছি","সার্টিফিকেট আসল ও নাম মিলেছে","মোবাইল নম্বর যাচাই করেছি"].map(function(t){
+            return "<label style='display:block;margin:4px 0'><input type='checkbox' class='verChk'> "+t+"</label>"; }).join("");
+          d.appendChild(vchk);
+          var vb = el("button", "btn", "যাচাইকৃত ব্যাজ দিন"); vb.disabled = true; vb.style.margin = "8px 8px 0 0";
+          vchk.addEventListener("change", function(){ vb.disabled = Array.prototype.some.call(vchk.querySelectorAll(".verChk"), function(i){ return !i.checked; }); });
+          vb.onclick = function(){ return setVer(u, "verified"); };
+          d.appendChild(vb);
+        }
+      } else if (u.role !== "admin" && u.role !== "teacher" && u.verification_status !== "verified") {
+        act(d, "যাচাই করুন", "", function () { return setVer(u, "verified"); });
+      }
       if (u.role !== "admin" && u.verification_status === "pending") act(d, "প্রত্যাখ্যান", "ghost", function () { return setVer(u, "rejected"); });
     });
   };
@@ -1346,6 +1654,67 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     r.data.forEach(function (v) { item(c, nm[v.sender_id] || "ব্যবহারকারী", dt(v.created_at), ["মূল বার্তা: " + v.original_body, "সাম্প্রতিক মোট লঙ্ঘন: " + bn(cn[v.sender_id])]); });
   };
 
+  LOAD.asecurity = async function (c) {
+    c.innerHTML = "";
+    var head = el("div", "card");
+    head.innerHTML = "<h3>🔐 অ্যাকাউন্ট নিরাপত্তা (2FA)</h3>" +
+      "<p class='note'>2FA সাইটের ভেতরে বসানো যায় না — এটা <strong>অ্যাকাউন্ট পর্যায়ের</strong> সেটিং। নিচের তিন জায়গায় অবশ্যই চালু করুন:</p>" +
+      "<p>1️⃣ <strong>GitHub</strong> → Settings → Password and authentication → Two-factor authentication চালু করুন।<br>" +
+      "2️⃣ <strong>Vercel</strong> → Settings → Authentication → 2FA চালু করুন।<br>" +
+      "3️⃣ <strong>Supabase</strong> → Account → Security → Multi-factor authentication (TOTP) চালু করুন।<br>" +
+      "4️⃣ নিজের <strong>Gmail</strong>-এও 2-Step Verification চালু রাখুন — সব কোড ওই ইমেইলে আসে।</p>" +
+      "<p class='note'>⚠️ শক্ত, আলাদা পাসওয়ার্ড ব্যবহার করুন; পাসওয়ার্ড/কোড কারো সঙ্গে শেয়ার করবেন না। সাইটে নতুন নিবন্ধনে এখন শক্ত পাসওয়ার্ড (৮+ অক্ষর, অক্ষর+সংখ্যা), আসল ইমেইল (temporary ইমেইল বন্ধ), মোবাইল নম্বর বাধ্যতামূলক, এক ডিভাইসে দিনে সর্বোচ্চ ৩টি অ্যাকাউন্ট।</p>";
+    c.appendChild(head);
+    var r = await db.from("profiles").select("*").order("created_at", { ascending: false }).limit(200);
+    var users = (!r.error && r.data) ? r.data : [];
+    var flags = [];
+    var byPhone = {}, byName = {}, byDay = {};
+    users.forEach(function(u){
+      var ph = String(u.phone||"").replace(/[\s-]/g,"");
+      if (ph) (byPhone[ph] = byPhone[ph] || []).push(u);
+      var nm = String(u.full_name||"").trim().toLowerCase();
+      if (nm) (byName[nm] = byName[nm] || []).push(u);
+      var day = String(u.created_at||"").slice(0,10);
+      if (day) byDay[day] = (byDay[day]||0) + 1;
+      if (u.role === "teacher" && u.verification_status === "verified" && !(u.nid_no||u.nid_number))
+        flags.push(["⚠️ যাচাইকৃত শিক্ষক কিন্তু NID জমা নেই", u.full_name||"নামহীন", "ব্যাজ দেওয়ার আগে NID/সার্টিফিকেট যাচাই করুন।"]);
+      if (!ph && u.role !== "admin")
+        flags.push(["📵 মোবাইল নম্বর নেই", (u.full_name||"নামহীন")+" ("+(RL[u.role]||u.role)+")", "নম্বর ছাড়া অ্যাকাউন্ট সন্দেহজনক হতে পারে।"]);
+    });
+    Object.keys(byPhone).forEach(function(ph){
+      if (byPhone[ph].length > 1)
+        flags.push(["📱 একই মোবাইল নম্বরে একাধিক অ্যাকাউন্ট", ph, byPhone[ph].map(function(u){ return u.full_name||"নামহীন"; }).join(", ")]);
+    });
+    Object.keys(byName).forEach(function(nm){
+      if (byName[nm].length > 2)
+        flags.push(["👥 একই নামে অনেক অ্যাকাউন্ট", nm, byName[nm].length + "টি অ্যাকাউন্ট"]);
+    });
+    Object.keys(byDay).forEach(function(day){
+      if (byDay[day] >= 10) flags.push(["📈 একদিনে অনেক নিবন্ধন", day, byDay[day] + "টি অ্যাকাউন্ট — ভুয়া কিনা দেখুন।"]);
+    });
+    try {
+      var hist = JSON.parse(localStorage.getItem("ot-reg-history")||"[]");
+      var byDev = {};
+      hist.forEach(function(h){ (byDev[h.device] = byDev[h.device]||[]).push(h); });
+      Object.keys(byDev).forEach(function(d){
+        if (byDev[d].length > 1)
+          flags.push(["💻 এই ডিভাইস থেকে একাধিক নিবন্ধন", d, byDev[d].map(function(h){ return h.email; }).join(", ")]);
+      });
+    } catch (e) {}
+    try {
+      var ps = await db.from("payment_submissions").select("*").order("created_at",{ascending:false}).limit(200);
+      var seen = {};
+      (ps.data||[]).forEach(function(x){
+        var t = String(x.transaction_id||x.trx_id||"").toUpperCase();
+        if (t) { if (seen[t]) flags.push(["💳 একই TrxID দুইবার", t, "পেমেন্ট যাচাইয়ে সাবধান — এক TrxID একবারই চলবে।"]); seen[t] = 1; }
+      });
+    } catch (e) {}
+    c.appendChild(el("h3", "", "🚨 সন্দেহজনক অ্যাকাউন্ট/কার্যকলাপ (" + bn(flags.length) + "টি)"));
+    if (!flags.length) c.appendChild(el("div", "empty", "এখনো সন্দেহজনক কিছু পাওয়া যায়নি ✅"));
+    flags.forEach(function(f){ item(c, f[0], "", [f[1], f[2]]); });
+    c.appendChild(el("p", "note", "নোট: ডিভাইস ফিঙ্গারপ্রিন্ট ও নিবন্ধনের ইতিহাস আপাতত এই ডিভাইসে থাকে; সব ডিভাইসে ধরতে new_features14.sql চালিয়ে সার্ভারে device_hash সংরক্ষণ চালু করুন। সন্দেহজনক অ্যাকাউন্ট পেলে ‘ব্যবহারকারী’ মেনু থেকে যাচাই বন্ধ রাখুন ও পেমেন্ট অনুমোদনের আগে বাড়তি যাচাই করুন।"));
+  };
+
   function render(key) {
     stopTimer();
     if (key === "logout") return doLogout();
@@ -1392,7 +1761,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     var info = el("p", "note"); w.appendChild(info);
     var copyBtn = el("button", "btn ghost", "📋 অ্যাকাউন্ট নম্বর কপি করুন"); copyBtn.type = "button"; copyBtn.style.display = "none"; w.appendChild(copyBtn);
     copyBtn.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(PAYMENT_CONFIG.bankAccountNo); copyBtn.textContent = "✅ কপি হয়েছে"; };
-    w.insertAdjacentHTML("beforeend", '<label>যে নম্বর থেকে পাঠিয়েছেন</label><input class="pSender" type="tel" placeholder="01XXXXXXXXX"><label>Transaction ID (TrxID)</label><input class="pTrx" placeholder="যেমন: 9HX7K2LMNP"><div class="pOut"></div>');
+    w.insertAdjacentHTML("beforeend", '<label>যে নম্বর থেকে পাঠিয়েছেন</label><input class="pSender" type="tel" placeholder="01XXXXXXXXX"><label>কত টাকা পাঠিয়েছেন (টাকা)</label><input class="pAmt" type="number" min="1" value="'+Number(inv.total_amount)+'"><label>Transaction ID (TrxID)</label><input class="pTrx" placeholder="যেমন: 9HX7K2LMNP"><p class="note">⚠️ TrxID একবারই ব্যবহার করা যাবে। ভুল/অন্যের TrxID দিলে পেমেন্ট বাতিল হবে।</p><div class="pOut"></div>');
     var btn = el("button", "btn", "পেমেন্ট তথ্য জমা দিন"); btn.style.marginTop = "12px"; w.appendChild(btn);
     function drawInfo() {
       copyBtn.style.display = "none";
@@ -1426,9 +1795,13 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     sel.onchange = drawInfo; drawInfo();
     btn.onclick = async function () {
       var out = w.querySelector(".pOut"); out.innerHTML = "";
-      var sender = w.querySelector(".pSender").value.trim(), trx = w.querySelector(".pTrx").value.trim();
+      var sender = w.querySelector(".pSender").value.trim(), trx = w.querySelector(".pTrx").value.trim().toUpperCase();
       if (!sender || !trx) return out.appendChild(el("div", "msg er", sel.value.indexOf("usdt")===0 ? "আপনার ওয়ালেট ঠিকানা ও TxID/TxHash দুটোই দিন।" : "প্রেরকের নম্বর ও TrxID দুটোই দিন।"));
+      var amtSent = Number(w.querySelector(".pAmt").value);
+      var tc = trxCheck(sel.value, trx, sender, sel.value.indexOf("usdt")===0 ? Number(inv.total_amount) : amtSent, Number(inv.total_amount));
+      if (tc) return out.appendChild(el("div", "msg er", tc));
       btn.disabled = true;
+      if (await trxDuplicate(trx)) { btn.disabled = false; return out.appendChild(el("div", "msg er", "এই TrxID আগেই ব্যবহার করা হয়েছে। এক TrxID দিয়ে দুইবার পেমেন্ট হবে না — নতুন পেমেন্ট করে তার TrxID দিন।")); }
       var r = await db.from("payment_submissions").insert({
         invoice_id: inv.id, parent_id: user.id, method: sel.value,
         sender_number: sender, transaction_id: trx, amount: Number(inv.total_amount), status: "pending_verification"
@@ -1437,6 +1810,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       if (r.error) {
         return out.appendChild(el("div", "msg er", "পেমেন্টের তথ্য সংরক্ষণ করা যায়নি। আপনার TrxID (" + trx + ") অ্যাডমিনকে জানান — যাচাইয়ের পরই বিল পরিশোধিত হবে। এখনো পেমেন্ট সফল ধরা হচ্ছে না।"));
       }
+      trxRemember(trx);
       out.appendChild(el("div", "msg ok", "ধন্যবাদ! পেমেন্টের তথ্য জমা হয়েছে। অ্যাডমিন যাচাই করার পর বিল পরিশোধিত হিসেবে চিহ্নিত হবে।"));
       toast("পেমেন্ট তথ্য জমা হয়েছে, যাচাই অপেক্ষমাণ।");
     };
@@ -5477,7 +5851,9 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       '<label>পেমেন্ট মাধ্যম</label><select id="goMethod"><option value="bkash">বিকাশ — '+escHtml(PAYMENT_CONFIG.bkash)+'</option><option value="nagad">নগদ — '+escHtml(PAYMENT_CONFIG.nagad)+'</option><option value="usdt-trc20">Crypto USDT — TRC20 (Tron)</option><option value="usdt-bep20">Crypto USDT — BEP20 (BSC)</option></select>'+
       '<button class="btn ghost" id="goCopyBank" type="button" style="display:none">📋 অ্যাকাউন্ট নম্বর কপি করুন</button>'+'<p class="note" id="goPayNote">উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
       '<label id="goSenderLab">যে নম্বর থেকে পাঠিয়েছেন</label><input id="goSender" type="tel" placeholder="01XXXXXXXXX">'+
+      '<label>কত টাকা পাঠিয়েছেন (টাকা)</label><input id="goAmt" type="number" min="1" value="'+(Number(pkg.price)||0)+'">'+
       '<label id="goTrxLab">Transaction ID (TrxID)</label><input id="goTrx" placeholder="যেমন: 9HX7K2LMNP">'+
+      '<p class="note">⚠️ TrxID একবারই ব্যবহার করা যাবে। পাঠানো টাকা প্যাকেজের দামের সঙ্গে মিলতে হবে।</p>'+
       '<button class="btn full" id="goSubmit" style="margin-top:14px">অর্ডার জমা দিন</button>', true);
     m.querySelector("#goMethod").onchange = function(){
       var v = this.value, note = m.querySelector("#goPayNote");
@@ -5522,14 +5898,19 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       if (!r.ok) { appliedCoupon = null; m.querySelector("#goTotal").textContent = pkg.price?tk(pkg.price):"আলোচনা"; msgEl.textContent = "❌ "+r.error; return; }
       appliedCoupon = r.coupon;
       var total = Math.round((Number(pkg.price)||0) * (100 - Number(r.coupon.percent)) / 100);
-      m.querySelector("#goTotal").textContent = tk(total);
+      m.querySelector("#goTotal").textContent = tk(total); m.querySelector("#goAmt").value = total;
       msgEl.textContent = "✅ "+code+" — "+bn(r.coupon.percent)+"% ছাড় প্রযোজ্য। পেমেন্ট যাচাইয়ে ছাড় নিশ্চিত হবে।";
     };
     m.querySelector("#goSubmit").onclick = async function(){
       var student = m.querySelector("#goStudent").value.trim();
-      var trx = m.querySelector("#goTrx").value.trim();
+      var trx = m.querySelector("#goTrx").value.trim().toUpperCase();
       if (!student) return toast("শিক্ষার্থীর নাম দিন।");
       if (!trx) return toast(m.querySelector("#goMethod").value.indexOf("usdt")===0 ? "পেমেন্টের TxID/TxHash দিন।" : "পেমেন্টের TrxID দিন।");
+      var dueAmt = appliedCoupon ? Math.round((Number(pkg.price)||0)*(100-Number(appliedCoupon.percent))/100) : (Number(pkg.price)||0);
+      var tc2 = trxCheck(m.querySelector("#goMethod").value, trx, m.querySelector("#goSender").value.trim(),
+        m.querySelector("#goMethod").value.indexOf("usdt")===0 ? dueAmt : Number(m.querySelector("#goAmt").value), dueAmt);
+      if (tc2) return toast(tc2);
+      if (await trxDuplicate(trx)) return toast("এই TrxID আগেই ব্যবহার করা হয়েছে। এক TrxID দিয়ে দুইবার অর্ডার হবে না।");
       var order = { id:uid(), gig_id:String(g.id), gig_title:g.title, teacher_id:g.teacher_id||"", teacher_name:g.teacher_name,
         buyer_id:user.id, buyer_name:displayName, package_name:pkg.name||"বেসিক",
         original_amount:Number(pkg.price)||0,
@@ -5552,6 +5933,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
         if (appliedCoupon) bumpCoupon(appliedCoupon);
         await tryInsert("payment_submissions", { user_id:user.id, method:order.method, sender:order.sender, trx_id:trx, amount:order.amount, note:"গিগ অর্ডার: "+g.title });
       }
+      trxRemember(trx);
       m.remove();
       toast(ok ? "অর্ডার জমা হয়েছে — পেমেন্ট যাচাইয়ের পর শিক্ষক গ্রহণ করবেন।" : "অর্ডার এই ডিভাইসে জমা হয়েছে; সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন।");
     };
@@ -7591,6 +7973,13 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     };
     $("fgBtn").onclick = doForgot; $("rsBtn").onclick = doReset;
     $("lBtn").onclick = doLogin; $("rBtn").onclick = doRegister;
+    if ($("fpBtn")) {
+      $("fpBtn").onclick = doFingerprintLogin;
+      var _pk = pkStored();
+      if (!pkSupported()) $("fpNote").textContent = "এই ফোন/ব্রাউজারে ফিঙ্গারপ্রিন্ট সমর্থিত নয় — পাসওয়ার্ড দিয়ে ঢুকুন।";
+      else if (_pk && _pk.email) $("fpNote").textContent = "এই ডিভাইসে ফিঙ্গারপ্রিন্ট চালু আছে (" + _pk.email + ")।";
+    }
+    if ($("rPass")) { $("rPassMeter").textContent = passMeterText(""); $("rPass").addEventListener("input", function(){ $("rPassMeter").textContent = passMeterText(this.value); }); }
     $("lPass").addEventListener("keydown", function (e) { if (e.key === "Enter") doLogin(); });
     $("sBtn").onclick = function () {
       if (user) return;
