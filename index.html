@@ -261,6 +261,13 @@ body{top:0!important}
 .chiprow button:hover{border-color:var(--pr);color:var(--pr)}
 @media(max-width:760px){.langcur select{max-width:104px;padding:7px 4px;font-size:13px}}
 section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-width:100%}.skel{border-radius:12px;min-height:120px;background:linear-gradient(100deg,var(--card) 40%,var(--pr2) 50%,var(--card) 60%);background-size:200% 100%;animation:sk 1.2s infinite}@keyframes sk{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.skel{animation:none}}
+.mode-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--bd);border-radius:99px;background:var(--bg);vertical-align:middle}
+.mode-switch button{border:0;background:transparent;color:var(--mu);border-radius:99px;padding:6px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.mode-switch button.on{background:var(--pr);color:#fff;box-shadow:0 2px 8px rgba(11,122,75,.3)}
+.mode-switch button:focus-visible{outline:2px solid var(--pr);outline-offset:2px}
+.mode-card{margin:14px 0;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--bg)}
+.mode-card .mode-switch{margin-top:8px}
+@media(max-width:640px){.mode-switch button{padding:6px 8px;font-size:12px}}
 html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.bigtext2 body{line-height:1.75}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b7a4b"></head>
@@ -279,7 +286,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     <a class="hl" href="#how">কিভাবে কাজ করে</a>
     <a class="hl" href="#faq">জিজ্ঞাসা</a>
     <span class="langcur notranslate"><select class="langSel" aria-label="Language / ভাষা"></select><select class="curSel" aria-label="Currency / মুদ্রা"></select></span><button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button>
-    <button class="btn ghost" data-open="login">লগইন</button>
+    <span class="mode-switch hidden" role="group" aria-label="মোড বদলান"><button type="button" data-mode="teacher" aria-pressed="false">👨‍🏫 শিক্ষক মোড</button><button type="button" data-mode="parent" aria-pressed="false">👨‍👩‍👧 অভিভাবক মোড</button></span><button class="btn ghost" data-open="login">লগইন</button>
     <button class="btn" data-open="register">নিবন্ধন করুন</button>
   </nav>
 </div></header>
@@ -674,7 +681,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     <div id="rTeacherFields" class="hidden">
       <label for="rMainSubject">আপনার প্রধান বিষয় (এই বিষয়ে স্কিল টেস্ট দিতে হবে)</label>
       <select id="rMainSubject"><option value="">বিষয় নির্বাচন করুন</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>বাংলা</option><option>আরবি/কুরআন</option><option>SSC/HSC</option><option>BCS</option><option>ফ্রিল্যান্সিং</option><option>AI</option><option>ড্রয়িং</option><option>স্পোকেন</option><option>কম্পিউটার</option></select>
-      <p class="note">শিক্ষক হিসেবে গিগ প্রকাশের আগে লাগবে: ID যাচাই (NID+সেলফি+ঠিকানা প্রমাণ), বিষয়ভিত্তিক স্কিল টেস্টে কমপক্ষে ৭০% পাস, ভিডিও পরিচিতি ও ৫ মিনিটের লাইভ ডেমো ক্লাস।</p>
+      <p class="note">শিক্ষক হিসেবে গিগ প্রকাশের আগে লাগবে: ID যাচাই (সরকারি ID+সেলফি+ঠিকানা প্রমাণ), বিষয়ভিত্তিক স্কিল টেস্টে কমপক্ষে ৭০% পাস, ভিডিও পরিচিতি ও ৫ মিনিটের লাইভ ডেমো ক্লাস।</p>
     </div>
     <label for="rReferral">রেফারেল কোড (থাকলে)</label><input id="rReferral" type="text" placeholder="বন্ধুর রেফারেল কোড" style="text-transform:uppercase">
     <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর, অক্ষর+সংখ্যা)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="শক্ত পাসওয়ার্ড দিন">
@@ -711,7 +718,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
 <div id="dashboard" class="hidden">
 <header><div class="wrap nav">
   <div class="logo"><span class="logo-mark">অ</span> অনলাইন টিউশন</div>
-  <div class="nav-links"><span class="langcur notranslate"><select class="langSel" aria-label="Language / ভাষা"></select><select class="curSel" aria-label="Currency / মুদ্রা"></select></span><button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button><span id="who" style="font-size:14px;color:var(--mu)"></span></div>
+  <div class="nav-links"><span class="langcur notranslate"><select class="langSel" aria-label="Language / ভাষা"></select><select class="curSel" aria-label="Currency / মুদ্রা"></select></span><button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button><span class="mode-switch hidden" role="group" aria-label="মোড বদলান"><button type="button" data-mode="teacher" aria-pressed="false">👨‍🏫 শিক্ষক মোড</button><button type="button" data-mode="parent" aria-pressed="false">👨‍👩‍👧 অভিভাবক মোড</button></span><span id="who" style="font-size:14px;color:var(--mu)"></span></div>
 </div></header>
 <div class="wrap"><div class="dash">
   <aside class="side" id="side"></aside>
@@ -756,6 +763,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   };
 
   var user = null, role = "parent", current = "overview";
+  var accountRole = "parent", mode = "parent"; /* Fiverr-ধাঁচে এক অ্যাকাউন্টে দুই মোড; role = চলতি মোড */
   var recovering = /type=recovery/.test(window.location.hash);
 
   function toast(t) {
@@ -1127,6 +1135,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   async function doLogout() {
     if (!confirm("আপনি কি লগআউট করতে চান?")) return;
     await db.auth.signOut();
+    user = null; syncModeUI();
     toast("সফলভাবে লগআউট হয়েছে।");
   }
 
@@ -1203,12 +1212,61 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   }
   /* Teacher ID verification state */
   var ID_DOC_FIELDS = [
-    ["nid_front_name", "🪪 NID কার্ডের সামনের ছবি"],
-    ["nid_back_name", "🪪 NID কার্ডের পেছনের ছবি"],
+    ["nid_front_name", "🪪 সরকারি ID-র সামনের ছবি"],
+    ["nid_back_name", "🪪 সরকারি ID-র পেছনের ছবি (থাকলে)"],
     ["selfie_name", "🤳 সেলফি (নিজের মুখের ছবি)"],
     ["address_proof_name", "🏠 ঠিকানার প্রমাণ (বিদ্যুৎ বিল/ব্যাংক স্টেটমেন্ট)"],
     ["certificate_name", "🎓 শিক্ষাগত সার্টিফিকেট"]
   ];
+  /* ID document types: not every country has an NID, so any govt photo ID is accepted */
+  var ID_TYPES = [
+    ["nid", "জাতীয় পরিচয়পত্র (NID)"],
+    ["passport", "পাসপোর্ট (Passport)"],
+    ["driving_licence", "ড্রাইভিং লাইসেন্স (Driving Licence)"],
+    ["birth_certificate", "জন্ম নিবন্ধন সনদ (Birth Certificate)"],
+    ["voter_card", "ভোটার কার্ড (Voter Card)"],
+    ["other_govt", "অন্য সরকারি ছবিওয়ালা ID"]
+  ];
+  var ID_COUNTRIES = [
+    ["BD","বাংলাদেশ"],["IN","ভারত"],["PK","পাকিস্তান"],["NP","নেপাল"],["LK","শ্রীলঙ্কা"],["MM","মিয়ানমার"],
+    ["MY","মালয়েশিয়া"],["SG","সিঙ্গাপুর"],["AE","সংযুক্ত আরব আমিরাত"],["SA","সৌদি আরব"],["QA","কাতার"],
+    ["KW","কুয়েত"],["OM","ওমান"],["BH","বাহরাইন"],["GB","যুক্তরাজ্য (UK)"],["US","যুক্তরাষ্ট্র (USA)"],
+    ["CA","কানাডা"],["AU","অস্ট্রেলিয়া"],["NZ","নিউজিল্যান্ড"],["DE","জার্মানি"],["FR","ফ্রান্স"],["IT","ইতালি"],
+    ["ES","স্পেন"],["NL","নেদারল্যান্ডস"],["SE","সুইডেন"],["NO","নরওয়ে"],["DK","ডেনমার্ক"],["FI","ফিনল্যান্ড"],
+    ["IE","আয়ারল্যান্ড"],["PT","পর্তুগাল"],["GR","গ্রিস"],["TR","তুরস্ক"],["EG","মিশর"],["ZA","দক্ষিণ আফ্রিকা"],
+    ["NG","নাইজেরিয়া"],["KE","কেনিয়া"],["GH","ঘানা"],["ID","ইন্দোনেশিয়া"],["TH","থাইল্যান্ড"],["VN","ভিয়েতনাম"],
+    ["PH","ফিলিপাইনস"],["JP","জাপান"],["KR","দক্ষিণ কোরিয়া"],["CN","চীন"],["HK","হংকং"],["BR","ব্রাজিল"],
+    ["MX","মেক্সিকো"],["AR","আর্জেন্টিনা"],["CL","চিলি"],["CO","কলম্বিয়া"],["PE","পেরু"],["RU","রাশিয়া"],
+    ["UA","ইউক্রেন"],["PL","পোল্যান্ড"],["AF","আফগানিস্তান"],["BT","ভুটান"],["MV","মালদ্বীপ"],["OTHER","অন্য দেশ"]
+  ];
+  function idTypeLabel(t) {
+    for (var i = 0; i < ID_TYPES.length; i++) if (ID_TYPES[i][0] === t) return ID_TYPES[i][1];
+    return ID_TYPES[0][1];
+  }
+  function idCountryLabel(c) {
+    for (var i = 0; i < ID_COUNTRIES.length; i++) if (ID_COUNTRIES[i][0] === c) return ID_COUNTRIES[i][1];
+    return c || "বাংলাদেশ";
+  }
+  function idBackRequired(t) { return t !== "passport" && t !== "birth_certificate"; }
+  function idNumberClean(v) { return String(v || "").replace(/[\s-]/g, "").toUpperCase(); }
+  function idNumberValid(type, country, v) {
+    var n = idNumberClean(v);
+    if (!n || /^(.)\1+$/.test(n)) return false;
+    if (type === "nid" && (!country || country === "BD")) return /^(\d{10}|\d{13}|\d{17})$/.test(n);
+    if (type === "passport") return /^[A-Z0-9]{6,15}$/.test(n) && /\d/.test(n);
+    if (type === "birth_certificate" && (!country || country === "BD")) return /^\d{17}$/.test(n) || /^[A-Z0-9]{5,20}$/.test(n);
+    if (type === "other_govt") return /^[A-Z0-9]{4,25}$/.test(n);
+    return /^[A-Z0-9]{5,20}$/.test(n);
+  }
+  function idNumberHint(type, country) {
+    if (type === "nid" && (!country || country === "BD")) return "বাংলাদেশি NID: ১০, ১৩ বা ১৭ সংখ্যা।";
+    if (type === "passport") return "পাসপোর্ট নম্বর: অক্ষর ও সংখ্যা মিলিয়ে ৬–১৫টি (যেমন A12345678)।";
+    if (type === "driving_licence") return "ড্রাইভিং লাইসেন্স নম্বর যেভাবে কার্ডে আছে সেভাবেই দিন (অক্ষর/সংখ্যা)।";
+    if (type === "birth_certificate") return "জন্ম নিবন্ধন নম্বর দিন (বাংলাদেশে সাধারণত ১৭ সংখ্যা)।";
+    if (type === "voter_card") return "ভোটার কার্ডের নম্বর যেভাবে কার্ডে আছে সেভাবেই দিন।";
+    if (type === "other_govt") return "সরকারি ছবিওয়ালা ID-র নম্বর দিন; অ্যাডমিন ছবি দেখে যাচাই করবেন।";
+    return "ID নম্বর যেভাবে নথিতে আছে সেভাবেই দিন (অক্ষর/সংখ্যা)।";
+  }
   function idDocsLocal(uid2) { return lsJ("ot-id-docs-" + (uid2 || ""), {}); }
   function idState(p) {
     p = p || {};
@@ -1218,9 +1276,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var otp = !!(p.mobile_otp_verified_at || (p.phone && otpIsVerified(p.phone)) || local.otp_verified);
     var demoBooked = !!(p.demo_booked_at || local.demo_booked_at);
     var demoDone = !!(p.demo_done || local.demo_done);
+    var idType = p.id_document_type || local.id_document_type || "nid";
+    var idCountry = p.id_country || local.id_country || "BD";
+    var idNumber = p.id_number || p.nid_no || p.nid_number || local.id_number || "";
     var steps = [
-      ["NID নম্বর", /^\d{10}$|^\d{13}$|^\d{17}$/.test(String(p.nid_no || p.nid_number || "").replace(/[\s-]/g, ""))],
-      ["NID সামনে + পেছনের ছবি", !!(docs.nid_front_name && docs.nid_back_name)],
+      [idTypeLabel(idType) + " নম্বর (" + idCountryLabel(idCountry) + ")", idNumberValid(idType, idCountry, idNumber)],
+      [idTypeLabel(idType) + (idBackRequired(idType) ? " সামনে + পেছনের ছবি" : " ছবি (সামনের পাতা)"),
+        idBackRequired(idType) ? !!(docs.nid_front_name && docs.nid_back_name) : !!docs.nid_front_name],
       ["সেলফি", !!docs.selfie_name],
       ["ঠিকানার প্রমাণ", !!docs.address_proof_name],
       ["সার্টিফিকেট", !!docs.certificate_name],
@@ -1229,6 +1291,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     ];
     var done = steps.filter(function (x) { return x[1]; }).length;
     return { docs: docs, otp: otp, demoBooked: demoBooked, demoDone: demoDone, steps: steps, done: done,
+      idType: idType, idCountry: idCountry, idNumber: idNumber,
       total: steps.length, complete: done === steps.length, local: local };
   }
   function idProgressHtml(p) {
@@ -1260,6 +1323,32 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   function dt(s) { return s ? new Date(s).toLocaleDateString("bn-BD") : ""; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function roleBn() { return role === "teacher" ? "শিক্ষক" : role === "admin" ? "অ্যাডমিন" : "অভিভাবক"; }
+  function modeBn() { return mode === "teacher" ? "শিক্ষক মোড" : "অভিভাবক মোড"; }
+  function syncModeUI() {
+    var show = !!user && accountRole !== "admin";
+    document.querySelectorAll(".mode-switch").forEach(function (sw) {
+      sw.classList.toggle("hidden", !show);
+      sw.querySelectorAll("button[data-mode]").forEach(function (b) {
+        var on = b.getAttribute("data-mode") === mode;
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    if (user && displayName) $("who").textContent = displayName + " (" + (accountRole === "admin" ? "অ্যাডমিন" : modeBn()) + ")";
+  }
+  function setMode(m, quiet) {
+    if (!user || accountRole === "admin") return; /* অ্যাডমিন অপরিবর্তিত */
+    if (m !== "teacher" && m !== "parent") return;
+    mode = m; role = m;
+    try { localStorage.setItem("ot-mode-" + user.id, m); } catch (e) {}
+    syncModeUI();
+    if (!quiet) { current = "overview"; render("overview"); show("dashboard");
+      toast(m === "teacher" ? "👨‍🏫 শিক্ষক মোড চালু — গিগ, অর্ডার ও আয়ের মেনু দেখছেন।"
+                            : "👨‍👩‍👧 অভিভাবক মোড চালু — শিক্ষক খোঁজা, অর্ডার ও ওয়ালেটের মেনু দেখছেন।"); }
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".mode-switch button[data-mode]") : null;
+    if (b) setMode(b.getAttribute("data-mode"));
+  });
   function row(k, v) {
     var d = el("div", "kv"); d.appendChild(el("span", "", k)); d.appendChild(el("strong", "", v)); return d;
   }
@@ -1505,14 +1594,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         var base = { full_name: upd.full_name, phone: upd.phone, district: upd.district, upazila: upd.upazila, profile_photo: upd.profile_photo };
         u = await db.from("profiles").update(base).eq("id", user.id).select();
         if (!u.error && u.data && u.data.length) {
-          displayName = n; $("who").textContent = n + " (" + roleBn() + ")";
+          displayName = n; $("who").textContent = n + " (" + (accountRole === "admin" ? "অ্যাডমিন" : modeBn()) + ")";
           return msg("pMsg", "প্রোফাইল সংরক্ষণ হয়েছে। (সন্তানের ক্লাস/বিষয় সার্ভারে রাখতে অ্যাডমিনকে new_features15.sql চালাতে হবে।)", true);
         }
       }
       if (u.error && blocked(u.error)) return msg("pMsg", WARN);
       if (u.error || !u.data || !u.data.length) return msg("pMsg", "প্রোফাইল সংরক্ষণ করা যায়নি। প্রোফাইল হালনাগাদের অনুমতি এখনো চালু করা হয়নি।");
       prof = u.data[0];
-      displayName = n; $("who").textContent = n + " (" + roleBn() + ")"; msg("pMsg", "প্রোফাইল সংরক্ষণ করা হয়েছে।", true);
+      displayName = n; $("who").textContent = n + " (" + (accountRole === "admin" ? "অ্যাডমিন" : modeBn()) + ")"; msg("pMsg", "প্রোফাইল সংরক্ষণ করা হয়েছে।", true);
     };
     if (role === "teacher") {
       var doc = el("div"); doc.style.marginTop = "18px"; card.appendChild(doc);
@@ -1522,13 +1611,19 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         : "⏳ যাচাই অপেক্ষমাণ (Pending)";
       doc.innerHTML = "<h3>🛡️ ID যাচাই (Fiverr-এর মতো — গিগ প্রকাশের আগে বাধ্যতামূলক)</h3>" +
         "<p class='note'><strong>অবস্থা: " + statusTxt + "</strong></p>" + idProgressHtml(p) +
-        "<p class='note'>🔒 <strong>গোপনীয়তা:</strong> আপনার NID, সেলফি, ঠিকানার প্রমাণ ও সার্টিফিকেট শুধু অ্যাডমিন দেখবেন — অভিভাবক বা অন্য শিক্ষক কেউ দেখতে পাবেন না, পাবলিক প্রোফাইলেও যাবে না। " +
+        "<p class='note'>🔒 <strong>গোপনীয়তা:</strong> আপনার সরকারি ID, সেলফি, ঠিকানার প্রমাণ ও সার্টিফিকেট শুধু অ্যাডমিন দেখবেন — অভিভাবক বা অন্য শিক্ষক কেউ দেখতে পাবেন না, পাবলিক প্রোফাইলেও যাবে না। " +
         "সার্ভারে নিরাপদে (private storage) রাখতে অ্যাডমিনকে Supabase-এ private bucket ও new_features15.sql চালু করতে হবে; ততদিন ছবির কপি এই ডিভাইসে থাকে এবং ফাইলের নাম সার্ভারে জমা হয় — অ্যাডমিন অন্য ডিভাইস থেকে ছবি দেখতে পারবেন না। ভুয়া নথি দিলে অ্যাকাউন্ট স্থায়ী বন্ধ হবে।</p>" +
-        "<label>NID নম্বর (১০/১৩/১৭ সংখ্যা)</label><input id='pfNid' inputmode='numeric' placeholder='NID নম্বর'>" +
+        "<p class='note'>সব দেশে NID থাকে না — পাসপোর্ট, ড্রাইভিং লাইসেন্স, জন্ম নিবন্ধন, ভোটার কার্ড বা অন্য যেকোনো সরকারি ছবিওয়ালা ID দিলেই হবে।</p>" +
+        "<label>দেশ (ID যে দেশের)</label><select id='pfIdCountry'>" +
+          ID_COUNTRIES.map(function (c) { return "<option value='" + c[0] + "'>" + c[1] + "</option>"; }).join("") + "</select>" +
+        "<label>নথির ধরন</label><select id='pfIdType'>" +
+          ID_TYPES.map(function (t) { return "<option value='" + t[0] + "'>" + t[1] + "</option>"; }).join("") + "</select>" +
+        "<label id='pfNidLabel'>ID নম্বর</label><input id='pfNid' placeholder='ID নম্বর'>" +
+        "<p class='note' id='pfIdHint'></p>" +
         ID_DOC_FIELDS.map(function (f) {
           var accept = f[0] === "certificate_name" || f[0] === "address_proof_name" ? "image/*,.pdf" : "image/*";
           var cap = f[0] === "selfie_name" ? " capture='user'" : "";
-          return "<label>" + f[1] + " (সর্বোচ্চ ৫ MB)</label><input id='pfDoc_" + f[0] + "' type='file' accept='" + accept + "'" + cap + ">" +
+          return "<label id='pfDocLabel_" + f[0] + "'>" + f[1] + " (সর্বোচ্চ ৫ MB)</label><input id='pfDoc_" + f[0] + "' type='file' accept='" + accept + "'" + cap + ">" +
             "<div id='pfPrev_" + f[0] + "'></div>";
         }).join("") +
         "<label>বর্তমান ঠিকানা</label><input id='pfAddress' placeholder='বাসা/রোড, এলাকা, জেলা'>" +
@@ -1545,7 +1640,23 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         "<div style='display:flex;gap:8px'><input id='pfDemoAt' type='datetime-local' style='flex:1'>" +
         "<button class='btn ghost' id='pfDemoBook' type='button'>ডেমো বুক করুন</button></div>" +
         "<div id='pfDocMsg'></div><button class='btn' id='pfDocBtn' style='margin-top:12px'>সব নথি জমা দিন (যাচাইয়ের জন্য)</button>";
-      if (p.nid_no) $("pfNid").value = p.nid_no;
+      if (p.id_number || p.nid_no) $("pfNid").value = p.id_number || p.nid_no;
+      $("pfIdType").value = p.id_document_type || localDocs.id_document_type || "nid";
+      $("pfIdCountry").value = p.id_country || localDocs.id_country || "BD";
+      function pfIdRefresh() {
+        var t = $("pfIdType").value, ctry = $("pfIdCountry").value, lbl = idTypeLabel(t);
+        $("pfNidLabel").textContent = lbl + " নম্বর";
+        $("pfNid").placeholder = lbl + " নম্বর";
+        $("pfNid").inputMode = (t === "nid" && ctry === "BD") || t === "birth_certificate" ? "numeric" : "text";
+        $("pfIdHint").textContent = idNumberHint(t, ctry) +
+          (idBackRequired(t) ? " সামনে ও পেছনে — দুই দিকের ছবিই লাগবে।" : " শুধু সামনের পাতার ছবি লাগবে; পেছনের ছবি থাকলে দিতে পারেন।");
+        var fl = $("pfDocLabel_nid_front_name"), bl = $("pfDocLabel_nid_back_name");
+        if (fl) fl.textContent = "🪪 " + lbl + " — সামনের ছবি (সর্বোচ্চ ৫ MB)";
+        if (bl) bl.textContent = "🪪 " + lbl + " — পেছনের ছবি" + (idBackRequired(t) ? "" : " (থাকলে)") + " (সর্বোচ্চ ৫ MB)";
+      }
+      $("pfIdType").onchange = pfIdRefresh;
+      $("pfIdCountry").onchange = pfIdRefresh;
+      pfIdRefresh();
       if (p.address) $("pfAddress").value = p.address;
       var chosen = {};
       ID_DOC_FIELDS.forEach(function (f) {
@@ -1585,9 +1696,12 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         $("pfDemoNote").textContent = "📅 ডেমো বুক করা আছে: " + new Date(iso).toLocaleString("bn-BD");
       };
       $("pfDocBtn").onclick = async function () {
-        var nid = $("pfNid").value.trim().replace(/[\s-]/g, "");
-        if (!/^(\d{10}|\d{13}|\d{17})$/.test(nid)) return msg("pfDocMsg", "সঠিক NID নম্বর দিন (১০, ১৩ বা ১৭ সংখ্যা)।");
-        var merged = Object.assign({}, p, { nid_no: nid, phone: $("pfPhone").value.trim() });
+        var idType = $("pfIdType").value, idCountry = $("pfIdCountry").value;
+        var nid = idNumberClean($("pfNid").value);
+        if (!idNumberValid(idType, idCountry, nid))
+          return msg("pfDocMsg", "সঠিক " + idTypeLabel(idType) + " নম্বর দিন। " + idNumberHint(idType, idCountry));
+        var merged = Object.assign({}, p, { nid_no: nid, id_number: nid, id_document_type: idType,
+          id_country: idCountry, phone: $("pfPhone").value.trim() });
         ID_DOC_FIELDS.forEach(function (f) { if (chosen[f[0]]) merged[f[0]] = chosen[f[0]].name; });
         var st = idState(merged);
         var missing = st.steps.filter(function (x) { return !x[1] && x[0].indexOf("ডেমো") < 0; }).map(function (x) { return x[0]; });
@@ -1595,9 +1709,11 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         if (!st.demoBooked && !st.demoDone) return msg("pfDocMsg", "৫ মিনিটের লাইভ ডেমো ক্লাস বুক করুন — ব্যাজের আগে ডেমো বাধ্যতামূলক।");
         if (p.verification_status === "verified" && !confirm("নতুন নথি জমা দিলে ব্যাজ আবার যাচাইয়ের অপেক্ষায় যাবে। জমা দেবেন?")) return;
         ID_DOC_FIELDS.forEach(function (f) { if (chosen[f[0]]) localDocs[f[0]] = chosen[f[0]]; });
+        localDocs.id_document_type = idType; localDocs.id_country = idCountry; localDocs.id_number = nid;
         localDocs.submitted_at = new Date().toISOString();
         lsS("ot-id-docs-" + user.id, localDocs);
-        var upd = { nid_no: nid, verification_status: "pending", verification_reject_reason: null,
+        var upd = { nid_no: nid, id_number: nid, id_document_type: idType, id_country: idCountry,
+          verification_status: "pending", verification_reject_reason: null,
           id_submitted_at: new Date().toISOString(), address: $("pfAddress").value.trim() };
         ID_DOC_FIELDS.forEach(function (f) { upd[f[0]] = merged[f[0]] || null; });
         if (st.otp) upd.mobile_otp_verified_at = p.mobile_otp_verified_at || new Date().toISOString();
@@ -1606,7 +1722,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           var fb = await db.from("profiles").update({ nid_no: nid, certificate_name: merged.certificate_name || null, verification_status: "pending" }).eq("id", user.id).select();
           if (fb.error || !fb.data || !fb.data.length)
             return msg("pfDocMsg", "নথি সার্ভারে সংরক্ষণ করা যায়নি — অ্যাডমিনকে new_features15.sql চালাতে হবে। ছবি এই ডিভাইসে আছে; ততক্ষণ ব্যাজ চালু হবে না।");
-          return msg("pfDocMsg", "আংশিক জমা হয়েছে (NID নম্বর ও সার্টিফিকেটের নাম)। বাকি নথির তথ্য সার্ভারে রাখতে অ্যাডমিনকে new_features15.sql চালাতে হবে।", true);
+          return msg("pfDocMsg", "আংশিক জমা হয়েছে (ID নম্বর ও সার্টিফিকেটের নাম)। নথির ধরন/দেশসহ বাকি তথ্য সার্ভারে রাখতে অ্যাডমিনকে new_features15.sql ও new_features18.sql চালাতে হবে।", true);
         }
         prof = u2.data[0];
         msg("pfDocMsg", "সব নথি জমা হয়েছে ✅ অবস্থা: যাচাই অপেক্ষমাণ। অ্যাডমিন সব নথি + ডেমো ক্লাস দেখে অনুমোদন দিলে ‘যাচাইকৃত’ ব্যাজ চালু হবে এবং গিগ প্রকাশ করা যাবে।", true);
@@ -1656,7 +1772,19 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   }
   function overview(card) {
     card.appendChild(el("h3", "", "স্বাগতম, " + displayName + "!"));
-    card.appendChild(row("ভূমিকা", roleBn())); card.appendChild(row("ইমেইল", user.email));
+    card.appendChild(row("ভূমিকা", accountRole === "admin" ? "অ্যাডমিন" : modeBn())); card.appendChild(row("ইমেইল", user.email));
+    if (accountRole !== "admin") {
+      var mc = el("div", "mode-card");
+      mc.appendChild(el("strong", "", "🔄 মোড বদলান (এক অ্যাকাউন্টেই দুই ভূমিকা)"));
+      mc.appendChild(el("p", "note", "Fiverr-এর মতো: শিক্ষক মোডে গিগ/আয়, অভিভাবক মোডে শিক্ষক খোঁজা/অর্ডার। পছন্দ এই ডিভাইসে মনে থাকবে।"));
+      var sw = el("span", "mode-switch"); sw.setAttribute("role", "group"); sw.setAttribute("aria-label", "মোড বদলান");
+      [["teacher", "👨‍🏫 শিক্ষক মোড"], ["parent", "👨‍👩‍👧 অভিভাবক মোড"]].forEach(function (x) {
+        var b = el("button", x[0] === mode ? "on" : "", x[1]); b.type = "button";
+        b.setAttribute("data-mode", x[0]); b.setAttribute("aria-pressed", x[0] === mode ? "true" : "false");
+        sw.appendChild(b);
+      });
+      mc.appendChild(sw); card.appendChild(mc);
+    }
     if (prof) card.appendChild(row("যাচাইকরণ", VER[prof.verification_status] || prof.verification_status || ""));
     if (role === "teacher" || role === "parent") balanceCard(card);
     passkeyCard(card);
@@ -1803,7 +1931,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     if (r.error) return loadErr(c);
     if (!r.data.length) return emptyIn(c, "কোনো ব্যবহারকারী নেই।");
     c.innerHTML = "";
-    c.appendChild(el("p", "note", "🛡️ শিক্ষকের ‘যাচাইকৃত’ ব্যাজ শুধু সব নথি (NID সামনে-পেছনে, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট), মোবাইল OTP ও ৫ মিনিটের লাইভ ডেমো ক্লাস যাচাইয়ের পর দেওয়া যাবে। কোনোটি বাকি থাকলে অনুমোদন বাটন বন্ধ থাকবে। নথি শুধু অ্যাডমিনের জন্য — ছবি অন্য ডিভাইস থেকে দেখতে Supabase private storage চালু করতে হবে।"));
+    c.appendChild(el("p", "note", "🛡️ শিক্ষকের ‘যাচাইকৃত’ ব্যাজ শুধু সব নথি (সরকারি ID সামনে-পেছনে, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট), মোবাইল OTP ও ৫ মিনিটের লাইভ ডেমো ক্লাস যাচাইয়ের পর দেওয়া যাবে। কোনোটি বাকি থাকলে অনুমোদন বাটন বন্ধ থাকবে। নথি শুধু অ্যাডমিনের জন্য — ছবি অন্য ডিভাইস থেকে দেখতে Supabase private storage চালু করতে হবে।"));
     r.data.forEach(function (u) {
       var st = idState(u);
       var docLine = u.role === "teacher"
@@ -1814,7 +1942,8 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         : "";
       var d = item(c, u.full_name || "নামহীন", VER[u.verification_status] || u.verification_status,
         [RL[u.role] || u.role, u.phone, [u.district, u.upazila].filter(Boolean).join(", "),
-         u.role === "teacher" ? ("NID: " + (u.nid_no ? "•••" + String(u.nid_no).slice(-4) : "❌ জমা নেই") + " • " + docLine) : ""]);
+         u.role === "teacher" ? (idTypeLabel(st.idType) + " (" + idCountryLabel(st.idCountry) + "): " +
+           (st.idNumber ? "•••" + String(st.idNumber).slice(-4) : "❌ জমা নেই") + " • " + docLine) : ""]);
       if (u.role === "teacher") {
         var local = idDocsLocal(u.id), thumbs = ID_DOC_FIELDS.filter(function (f) { return local[f[0]] && local[f[0]].data; });
         if (thumbs.length) {
@@ -1841,8 +1970,10 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
             d.appendChild(el("p", "note", "⚠️ বাকি আছে: " + st.steps.filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; }).join(", ") +
               "। সব সম্পূর্ণ না হলে ‘যাচাইকৃত’ ব্যাজ দেওয়া যাবে না।"));
           } else {
-            var checks = ["NID সামনের ছবি স্পষ্ট ও NID নম্বর মিলেছে", "NID পেছনের ছবি মিলেছে",
-              "সেলফির মুখ NID-এর ছবির সঙ্গে মিলেছে", "ঠিকানার প্রমাণের ঠিকানা প্রোফাইলের সঙ্গে মিলেছে",
+            var idLbl = idTypeLabel(st.idType) + " (" + idCountryLabel(st.idCountry) + ")";
+            var checks = [idLbl + " সামনের ছবি স্পষ্ট ও নম্বর মিলেছে",
+              idBackRequired(st.idType) ? idLbl + " পেছনের ছবি মিলেছে" : idLbl + " সামনের পাতার সব তথ্য মিলেছে",
+              "সেলফির মুখ ID-র ছবির সঙ্গে মিলেছে", "ঠিকানার প্রমাণের ঠিকানা প্রোফাইলের সঙ্গে মিলেছে",
               "সার্টিফিকেট আসল ও নাম মিলেছে", "মোবাইল OTP যাচাই হয়েছে",
               "৫ মিনিটের লাইভ ডেমো ক্লাস নিজে দেখেছি", "নাম ও মোবাইল নম্বর প্রোফাইলের সঙ্গে মিলেছে"];
             var vchk = el("div");
@@ -2173,10 +2304,17 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         }
       } catch (e) {}
     }
-    role = (prof && prof.role) || meta.role;
-    if (role !== "teacher" && role !== "admin") role = "parent";
+    accountRole = (prof && prof.role) || meta.role;
+    if (accountRole !== "teacher" && accountRole !== "admin") accountRole = "parent";
+    if (accountRole === "admin") { mode = "admin"; role = "admin"; }
+    else {
+      var _savedMode = null;
+      try { _savedMode = localStorage.getItem("ot-mode-" + u.id); } catch (e) {}
+      mode = (_savedMode === "teacher" || _savedMode === "parent") ? _savedMode : accountRole;
+      role = mode;
+    }
     displayName = (prof && prof.full_name) || meta.full_name || u.email;
-    $("who").textContent = displayName + " (" + roleBn() + ")";
+    syncModeUI();
     current = "overview"; render("overview"); show("dashboard"); bellRefresh(); presenceInit();
   }
 
@@ -7116,7 +7254,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         status:(edit&&edit.status)||"active", created_at:(edit&&edit.created_at)||new Date().toISOString() };
       var draftReasons = [];
       if (gig.status === "active") {
-        if (!(await teacherVerifiedFresh())) draftReasons.push("ID যাচাই সম্পন্ন হয়নি (প্রোফাইল থেকে NID+সেলফি+ঠিকানা প্রমাণ+OTP+ডেমো)");
+        if (!(await teacherVerifiedFresh())) draftReasons.push("ID যাচাই সম্পন্ন হয়নি (প্রোফাইল থেকে সরকারি ID+সেলফি+ঠিকানা প্রমাণ+OTP+ডেমো)");
         if (!skillPassed(gig.category)) draftReasons.push("“" + gig.category + "” বিষয়ে স্কিল টেস্টে ৭০% পাস হয়নি (🎓 বিষয় স্কিল টেস্ট মেনু)");
         if (!validVideoUrl(gig.video_url)) draftReasons.push("ভিডিও পরিচিতির সঠিক লিংক নেই (YouTube/Vimeo/MP4)");
         if (draftReasons.length) gig.status = "paused";
@@ -7163,7 +7301,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       '<div id="sellerStats" class="gig-filters" style="margin:12px 0"></div>';
     paintSellerLevel(c);
     if (!prof || prof.verification_status !== "verified") {
-      var warn = el("div", "msg er", "🛡️ গিগ প্রকাশের আগে ID যাচাই (NID সামনে-পেছনে, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট, মোবাইল OTP, ৫ মিনিটের লাইভ ডেমো) সম্পন্ন করে অ্যাডমিনের অনুমোদন লাগবে। এছাড়া প্রতি বিষয়ে স্কিল টেস্টে ৭০% পাস ও ভিডিও পরিচিতি বাধ্যতামূলক। শর্ত পূরণ না হলে গিগ খসড়া হিসেবে থাকবে।");
+      var warn = el("div", "msg er", "🛡️ গিগ প্রকাশের আগে ID যাচাই (সরকারি ID সামনে-পেছনে, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট, মোবাইল OTP, ৫ মিনিটের লাইভ ডেমো) সম্পন্ন করে অ্যাডমিনের অনুমোদন লাগবে। এছাড়া প্রতি বিষয়ে স্কিল টেস্টে ৭০% পাস ও ভিডিও পরিচিতি বাধ্যতামূলক। শর্ত পূরণ না হলে গিগ খসড়া হিসেবে থাকবে।");
       c.appendChild(warn);
       var wb = el("div"); wb.style.margin = "8px 0";
       var b1 = el("button", "btn ghost", "🛡️ ID যাচাই করুন (প্রোফাইল)"); b1.onclick = function () { render("profile"); };
