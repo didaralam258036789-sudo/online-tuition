@@ -315,6 +315,20 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   <div id="homeMarketplace"></div>
 </div></section>
 
+<section class="blk" id="high-demand"><div class="wrap">
+  <p class="kicker" style="text-align:center;color:var(--pr);font-weight:700">🔥 বেশি চাহিদার টিউশন</p>
+  <h2>যে বিষয়ে চাহিদা সবচেয়ে বেশি</h2>
+  <p class="sub" style="text-align:center;color:var(--mu)">আসল গিগ, অর্ডার ও ভিউ থেকে হিসাব করা — ভুয়া দাম বা সংখ্যা নয়। কার্ডে চাপ দিলে ওই বিষয়ের শিক্ষক দেখবেন।</p>
+  <div id="homeDemand"></div>
+</div></section>
+
+<section class="blk" id="tuition-wanted"><div class="wrap">
+  <p class="kicker" style="text-align:center;color:var(--pr);font-weight:700">📣 অভিভাবক শিক্ষক খুঁজছেন</p>
+  <h2>শিক্ষক চাই — অভিভাবকের পোস্ট</h2>
+  <p class="sub" style="text-align:center;color:var(--mu)">অভিভাবকদের প্রকাশিত টিউশন পোস্ট ও ফিডের “শিক্ষক চাই” পোস্ট। শিক্ষক হলে আবেদন করুন।</p>
+  <div id="homeWanted"></div>
+</div></section>
+
 <section class="blk howuse" id="how-to-use"><div class="wrap">
   <h2>অ্যাপটা যেভাবে ব্যবহার করবেন</h2>
   <p class="sub" style="text-align:center;color:var(--mu)">অভিভাবক ও শিক্ষক — দুজনের জন্যই ধাপে ধাপে সহজ গাইড।</p>
@@ -590,6 +604,11 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     <label for="lPass">পাসওয়ার্ড</label><input id="lPass" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন">
     <div id="lMsg"></div>
     <button class="btn full" id="lBtn" style="margin-top:14px">লগইন করুন</button>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn ghost full" id="lGoogle" type="button">🔵 Google দিয়ে লগইন</button>
+      <button class="btn ghost full" id="lFacebook" type="button">📘 Facebook দিয়ে লগইন</button>
+    </div>
+    <p class="note" style="text-align:center;margin-top:6px">Google/Facebook লগইন চালু করতে Supabase Dashboard → Authentication → Providers-এ Google ও Facebook enable করে এই সাইটের ঠিকানা redirect URL-এ যোগ করতে হবে। সেটআপ না হলে বাটনে চাপ দিলে কারণ দেখাবে।</p>
     <button class="btn ghost full" id="fpBtn" type="button" style="margin-top:10px">👆 ফিঙ্গারপ্রিন্ট দিয়ে ঢুকুন</button>
     <p class="note" id="fpNote" style="text-align:center;margin-top:8px">প্রথমবার পাসওয়ার্ডে ঢুকে ড্যাশবোর্ড থেকে ফিঙ্গারপ্রিন্ট চালু করতে হবে।</p>
     <div class="sw"><a data-open="forgot">পাসওয়ার্ড ভুলে গেছেন?</a></div>
@@ -602,10 +621,37 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     <label for="rRole">আমি একজন</label>
     <select id="rRole"><option value="parent">অভিভাবক</option><option value="teacher">শিক্ষক</option></select>
     <label for="rPhone">মোবাইল নম্বর</label><input id="rPhone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+    <label for="rOtp">মোবাইল OTP কোড (বাধ্যতামূলক)</label>
+    <div style="display:flex;gap:8px"><input id="rOtp" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার কোড" style="flex:1">
+    <button class="btn ghost" id="rOtpSend" type="button">কোড পাঠান</button>
+    <button class="btn ghost" id="rOtpVerify" type="button">যাচাই করুন</button></div>
+    <p class="note" id="rOtpNote">⚠️ SMS gateway এখনো চালু হয়নি — আপাতত ডেমো কোড এখানেই দেখানো হবে (কোডের hash-ই শুধু এই ডিভাইসে থাকে)। SMS gateway চালু হলে কোড মোবাইলে SMS যাবে।</p>
+    <label for="rPhoto">প্রোফাইল ছবি (বাধ্যতামূলক)</label><input id="rPhoto" type="file" accept="image/*">
+    <div id="rPhotoPrev"></div>
+    <label for="rDistrict">জেলা (বাধ্যতামূলক)</label><select id="rDistrict"><option value="">জেলা নির্বাচন করুন</option></select>
+    <label for="rArea">এলাকা / উপজেলা (বাধ্যতামূলক)</label><input id="rArea" type="text" placeholder="যেমন: মিরপুর / ফটিকছড়ি">
+    <div id="rParentFields">
+      <label for="rChildClass">সন্তানের ক্লাস</label>
+      <select id="rChildClass"><option value="">ক্লাস নির্বাচন করুন</option><option>ক্লাস ১–৫</option><option>ক্লাস ৬–৮</option><option>ক্লাস ৯–১০</option><option>একাদশ–দ্বাদশ</option><option>ভর্তি প্রস্তুতি</option><option>ইংরেজি মাধ্যম</option><option>কুরআন/মাদ্রাসা</option></select>
+      <label for="rChildSubject">কোন বিষয়ে শিক্ষক চান</label>
+      <select id="rChildSubject"><option value="">বিষয় নির্বাচন করুন</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>বাংলা</option><option>আরবি/কুরআন</option><option>SSC/HSC</option><option>BCS</option><option>ফ্রিল্যান্সিং</option><option>AI</option><option>ড্রয়িং</option><option>স্পোকেন</option><option>কম্পিউটার</option></select>
+    </div>
+    <div id="rTeacherFields" class="hidden">
+      <label for="rMainSubject">আপনার প্রধান বিষয় (এই বিষয়ে স্কিল টেস্ট দিতে হবে)</label>
+      <select id="rMainSubject"><option value="">বিষয় নির্বাচন করুন</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>বাংলা</option><option>আরবি/কুরআন</option><option>SSC/HSC</option><option>BCS</option><option>ফ্রিল্যান্সিং</option><option>AI</option><option>ড্রয়িং</option><option>স্পোকেন</option><option>কম্পিউটার</option></select>
+      <p class="note">শিক্ষক হিসেবে গিগ প্রকাশের আগে লাগবে: ID যাচাই (NID+সেলফি+ঠিকানা প্রমাণ), বিষয়ভিত্তিক স্কিল টেস্টে কমপক্ষে ৭০% পাস, ভিডিও পরিচিতি ও ৫ মিনিটের লাইভ ডেমো ক্লাস।</p>
+    </div>
+    <label for="rReferral">রেফারেল কোড (থাকলে)</label><input id="rReferral" type="text" placeholder="বন্ধুর রেফারেল কোড" style="text-transform:uppercase">
     <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর, অক্ষর+সংখ্যা)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="শক্ত পাসওয়ার্ড দিন">
     <div id="rPassMeter" class="note" aria-live="polite"></div>
+    <label style="display:block;margin-top:12px"><input type="checkbox" id="rTerms" style="width:auto;margin-right:8px">আমি <a href="#terms" target="_blank" rel="noopener">ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতি</a> পড়েছি এবং মেনে নিচ্ছি (বাধ্যতামূলক)</label>
     <div id="rMsg"></div>
     <button class="btn full" id="rBtn" style="margin-top:14px">নিবন্ধন করুন</button>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn ghost full" id="rGoogle" type="button">🔵 Google দিয়ে খুলুন</button>
+      <button class="btn ghost full" id="rFacebook" type="button">📘 Facebook দিয়ে খুলুন</button>
+    </div>
+    <p class="note" style="text-align:center;margin-top:6px">Google/Facebook দিয়ে খুললে উপরের ভূমিকা (অভিভাবক/শিক্ষক) অনুযায়ী অ্যাকাউন্ট হবে; শর্তাবলিতে টিক দেওয়া বাধ্যতামূলক। Supabase-এ provider চালু না থাকলে কারণ দেখাবে।</p>
     <div class="sw">আগে থেকেই অ্যাকাউন্ট আছে? <a data-open="login">লগইন করুন</a></div>
   </div>
   <div id="fgForm" class="hidden">
@@ -660,7 +706,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   var MENUS = {
     parent: [["overview","ড্যাশবোর্ড"],["market","🛍️ শিক্ষক গিগ খুঁজুন"],["orders","📦 আমার অর্ডার"],["favorites","❤️ প্রিয় শিক্ষক"],["wallet","👛 আমার ওয়ালেট"],["questions","❓ শিক্ষককে প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
     admin: [["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["analytics","📊 অ্যানালিটিক্স"],["digital","📲 ডিজিটাল সুবিধা"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["asecurity","🛡️ নিরাপত্তা / সন্দেহজনক অ্যাকাউন্ট"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
-    teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["withdrawals","💸 টাকা উত্তোলন"],["gigviews","👁️ গিগ ভিউ"],["questions","❓ অভিভাবকের প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
+    teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["skilltest","🎓 বিষয় স্কিল টেস্ট"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["withdrawals","💸 টাকা উত্তোলন"],["gigviews","👁️ গিগ ভিউ"],["questions","❓ অভিভাবকের প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
   };
   var EMPTY = {
     newpost: "টিউশন পোস্ট করার ফর্ম ডাটাবেস সংযোগের পর চালু হবে।",
@@ -831,6 +877,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     msg("lMsg", ""); msg("rMsg", ""); msg("fgMsg", ""); msg("rsMsg", "");
     $("closeModal").classList.toggle("hidden", which === "reset");
     if (r) $("rRole").value = r;
+    if ($("rRole")) $("rRole").dispatchEvent(new Event("change"));
   }
   function closeModal() { $("modal").classList.add("hidden"); }
 
@@ -971,6 +1018,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     btn.disabled = false;
   }
 
+  var regPhotoData = "";
   async function doRegister() {
     var name = $("rName").value.trim(), email = $("rEmail").value.trim(), pass = $("rPass").value, r = $("rRole").value;
     var phone = ($("rPhone") ? $("rPhone").value.trim().replace(/[\s-]/g,"") : "");
@@ -978,19 +1026,40 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     if (!email) return msg("rMsg", "ইমেইল ঠিকানা দিন।");
     var er = emailRisk(email); if (er) return msg("rMsg", er);
     if (!validBdPhone(phone)) return msg("rMsg", "সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ সংখ্যা)। এক নম্বরে একটাই অ্যাকাউন্ট।");
+    if (!otpIsVerified(phone)) return msg("rMsg", "আগে মোবাইল OTP যাচাই করুন — “কোড পাঠান” চেপে কোড বসিয়ে “যাচাই করুন” চাপুন।");
+    if (!regPhotoData) return msg("rMsg", "প্রোফাইল ছবি বাধ্যতামূলক — ছবি বেছে নিন।");
+    var district = $("rDistrict") ? $("rDistrict").value : "", area = $("rArea") ? $("rArea").value.trim() : "";
+    if (!district) return msg("rMsg", "জেলা নির্বাচন করুন।");
+    if (!area) return msg("rMsg", "এলাকা / উপজেলা লিখুন।");
+    var childClass = "", childSubject = "", mainSubject = "";
+    if (r === "parent") {
+      childClass = $("rChildClass").value; childSubject = $("rChildSubject").value;
+      if (!childClass) return msg("rMsg", "সন্তানের ক্লাস নির্বাচন করুন।");
+      if (!childSubject) return msg("rMsg", "কোন বিষয়ে শিক্ষক চান তা নির্বাচন করুন।");
+    } else {
+      mainSubject = $("rMainSubject").value;
+      if (!mainSubject) return msg("rMsg", "আপনার প্রধান বিষয় নির্বাচন করুন।");
+    }
+    var referral = $("rReferral") ? $("rReferral").value.trim().toUpperCase() : "";
+    if (referral && !/^[A-Z0-9-]{4,24}$/.test(referral)) return msg("rMsg", "রেফারেল কোড সঠিক নয়।");
+    if (!$("rTerms") || !$("rTerms").checked) return msg("rMsg", "ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতিতে টিক দেওয়া বাধ্যতামূলক।");
     if (pass.length < 8 || passScore(pass) < 2) return msg("rMsg", "শক্ত পাসওয়ার্ড দিন: কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মেশানো। " + passMeterText(pass));
     var rr = regRateCheck(); if (rr) return msg("rMsg", rr);
     var dr = regDuplicateRisk(email, phone); if (dr) return msg("rMsg", dr);
     $("rBtn").disabled = true; msg("rMsg", "অপেক্ষা করুন...", true);
-    var res = await db.auth.signUp({
-      email: email, password: pass,
-      options: { data: { full_name: name, role: r, phone: phone, device_hash: deviceHash() }, emailRedirectTo: window.location.origin }
-    });
+    var meta = { full_name: name, role: r, phone: phone, device_hash: deviceHash(), district: district, area: area,
+      child_class: childClass, child_subject: childSubject, main_subject: mainSubject, referral_code: referral,
+      terms_accepted_at: new Date().toISOString(), mobile_otp_verified_at: new Date().toISOString() };
+    var res = await db.auth.signUp({ email: email, password: pass, options: { data: meta, emailRedirectTo: window.location.origin } });
     $("rBtn").disabled = false;
     if (res.error) return msg("rMsg", bnError(res.error));
     if (res.data && res.data.user && res.data.user.identities && res.data.user.identities.length === 0)
       return msg("rMsg", "এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে। লগইন করুন।");
     regLog(email, phone, r);
+    try {
+      localStorage.setItem("ot-reg-extra-" + email.toLowerCase(), JSON.stringify(Object.assign({}, meta, { profile_photo: regPhotoData })));
+      if (referral) localStorage.setItem("ot-pending-referral", referral);
+    } catch (e) {}
     if (res.data && res.data.session) { closeModal(); return; }
     msg("rMsg", "নিবন্ধন সফল হয়েছে! আপনার ইমেইলে পাঠানো লিংকে ক্লিক করে ইমেইল যাচাই করুন, তারপর লগইন করুন।", true);
   }
@@ -1027,7 +1096,121 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   }
 
   var prof = null, displayName = "";
+
   var VER = { pending: "যাচাই অপেক্ষমাণ", verified: "যাচাইকৃত", rejected: "প্রত্যাখ্যাত" };
+  var DISTRICTS_ALL = ["বাগেরহাট","বান্দরবান","বরগুনা","বরিশাল","ভোলা","বগুড়া","ব্রাহ্মণবাড়িয়া","চাঁদপুর","চাঁপাইনবাবগঞ্জ","চট্টগ্রাম","চুয়াডাঙ্গা","কক্সবাজার","কুমিল্লা","ঢাকা","দিনাজপুর","ফরিদপুর","ফেনী","গাইবান্ধা","গাজীপুর","গোপালগঞ্জ","হবিগঞ্জ","জামালপুর","যশোর","ঝালকাঠি","ঝিনাইদহ","জয়পুরহাট","খাগড়াছড়ি","খুলনা","কিশোরগঞ্জ","কুড়িগ্রাম","কুষ্টিয়া","লক্ষ্মীপুর","লালমনিরহাট","মাদারীপুর","মাগুরা","মানিকগঞ্জ","মেহেরপুর","মৌলভীবাজার","মুন্সীগঞ্জ","ময়মনসিংহ","নওগাঁ","নড়াইল","নারায়ণগঞ্জ","নরসিংদী","নাটোর","নেত্রকোণা","নীলফামারী","নোয়াখালী","পাবনা","পঞ্চগড়","পটুয়াখালী","পিরোজপুর","রাজবাড়ী","রাজশাহী","রাঙামাটি","রংপুর","সাতক্ষীরা","শরীয়তপুর","শেরপুর","সিরাজগঞ্জ","সুনামগঞ্জ","সিলেট","টাঙ্গাইল","ঠাকুরগাঁও"];
+  function lsJ(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsS(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  async function sha256Hex(t) {
+    try {
+      var buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(t)));
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    } catch (e) {
+      var h = 0, str = String(t);
+      for (var i = 0; i < str.length; i++) { h = ((h << 5) - h + str.charCodeAt(i)) | 0; }
+      return "fallback-" + (h >>> 0).toString(16);
+    }
+  }
+  /* Mobile OTP: hashed code in localStorage (demo until SMS gateway is connected) */
+  async function otpSend(phone, noteEl) {
+    phone = String(phone || "").replace(/[\s-]/g, "");
+    if (!validBdPhone(phone)) { if (noteEl) noteEl.textContent = "আগে সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ সংখ্যা)।"; return false; }
+    var code = String(Math.floor(100000 + Math.random() * 900000));
+    var rec = { phone: phone, hash: await sha256Hex(phone + ":" + code), exp: Date.now() + 5 * 60 * 1000, tries: 0, verified: false };
+    lsS("ot-otp-" + phone, rec);
+    if (noteEl) noteEl.innerHTML = "📱 ডেমো OTP কোড: <strong>" + code + "</strong> (৫ মিনিটের মধ্যে ব্যবহার করুন)। ⚠️ SMS gateway চালু হয়নি বলে কোড এখানে দেখানো হচ্ছে; চালু হলে SMS যাবে, কোড পর্দায় দেখা যাবে না।";
+    return true;
+  }
+  async function otpVerify(phone, code, noteEl) {
+    phone = String(phone || "").replace(/[\s-]/g, ""); code = String(code || "").trim();
+    var rec = lsJ("ot-otp-" + phone, null);
+    if (!rec) { if (noteEl) noteEl.textContent = "আগে “কোড পাঠান” চাপুন।"; return false; }
+    if (Date.now() > rec.exp) { if (noteEl) noteEl.textContent = "কোডের মেয়াদ শেষ। আবার কোড পাঠান।"; return false; }
+    if (rec.tries >= 5) { if (noteEl) noteEl.textContent = "অনেকবার ভুল কোড দেওয়া হয়েছে। আবার কোড পাঠান।"; return false; }
+    rec.tries++;
+    if ((await sha256Hex(phone + ":" + code)) !== rec.hash) {
+      lsS("ot-otp-" + phone, rec);
+      if (noteEl) noteEl.textContent = "ভুল কোড। আবার দেখে লিখুন।";
+      return false;
+    }
+    rec.verified = true; rec.verifiedAt = new Date().toISOString(); lsS("ot-otp-" + phone, rec);
+    if (noteEl) noteEl.textContent = "✅ মোবাইল নম্বর যাচাই হয়েছে।";
+    return true;
+  }
+  function otpIsVerified(phone) {
+    var rec = lsJ("ot-otp-" + String(phone || "").replace(/[\s-]/g, ""), null);
+    return !!(rec && rec.verified);
+  }
+  function resizeImageFile(f, maxPx, quality) {
+    return new Promise(function (resolve) {
+      if (!f || !/^image\//.test(f.type)) return resolve("");
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () {
+        try {
+          var scale = Math.min(1, maxPx / Math.max(img.width, img.height));
+          var cv = document.createElement("canvas");
+          cv.width = Math.max(1, Math.round(img.width * scale)); cv.height = Math.max(1, Math.round(img.height * scale));
+          cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+          URL.revokeObjectURL(url);
+          resolve(cv.toDataURL("image/jpeg", quality || 0.8));
+        } catch (e) { URL.revokeObjectURL(url); resolve(""); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(""); };
+      img.src = url;
+    });
+  }
+  async function oauthLogin(provider, msgId) {
+    if (!db) return msg(msgId, "সার্ভারের সাথে সংযোগ হয়নি।");
+    try { localStorage.setItem("ot-oauth-role", ($("rRole") && $("rRole").value) || "parent"); } catch (e) {}
+    msg(msgId, (provider === "google" ? "Google" : "Facebook") + "-এ নিয়ে যাওয়া হচ্ছে...", true);
+    var res = await db.auth.signInWithOAuth({ provider: provider, options: { redirectTo: window.location.origin + window.location.pathname } });
+    if (res && res.error) msg(msgId, "এই লগইন এখনো চালু হয়নি। Supabase Dashboard → Authentication → Providers-এ " + (provider === "google" ? "Google" : "Facebook") + " enable করে redirect URL যোগ করতে হবে। (" + res.error.message + ")");
+  }
+  /* Teacher ID verification state */
+  var ID_DOC_FIELDS = [
+    ["nid_front_name", "🪪 NID কার্ডের সামনের ছবি"],
+    ["nid_back_name", "🪪 NID কার্ডের পেছনের ছবি"],
+    ["selfie_name", "🤳 সেলফি (নিজের মুখের ছবি)"],
+    ["address_proof_name", "🏠 ঠিকানার প্রমাণ (বিদ্যুৎ বিল/ব্যাংক স্টেটমেন্ট)"],
+    ["certificate_name", "🎓 শিক্ষাগত সার্টিফিকেট"]
+  ];
+  function idDocsLocal(uid2) { return lsJ("ot-id-docs-" + (uid2 || ""), {}); }
+  function idState(p) {
+    p = p || {};
+    var local = idDocsLocal(p.id || (user && user.id) || "");
+    var docs = {};
+    ID_DOC_FIELDS.forEach(function (f) { docs[f[0]] = p[f[0]] || (local[f[0]] && local[f[0]].name) || ""; });
+    var otp = !!(p.mobile_otp_verified_at || (p.phone && otpIsVerified(p.phone)) || local.otp_verified);
+    var demoBooked = !!(p.demo_booked_at || local.demo_booked_at);
+    var demoDone = !!(p.demo_done || local.demo_done);
+    var steps = [
+      ["NID নম্বর", /^\d{10}$|^\d{13}$|^\d{17}$/.test(String(p.nid_no || p.nid_number || "").replace(/[\s-]/g, ""))],
+      ["NID সামনে + পেছনের ছবি", !!(docs.nid_front_name && docs.nid_back_name)],
+      ["সেলফি", !!docs.selfie_name],
+      ["ঠিকানার প্রমাণ", !!docs.address_proof_name],
+      ["সার্টিফিকেট", !!docs.certificate_name],
+      ["মোবাইল OTP যাচাই", otp],
+      ["৫ মিনিটের লাইভ ডেমো ক্লাস", demoDone]
+    ];
+    var done = steps.filter(function (x) { return x[1]; }).length;
+    return { docs: docs, otp: otp, demoBooked: demoBooked, demoDone: demoDone, steps: steps, done: done,
+      total: steps.length, complete: done === steps.length, local: local };
+  }
+  function idProgressHtml(p) {
+    var st = idState(p), pct = Math.round(st.done / st.total * 100);
+    return "<p class='note'><strong>ID যাচাই অগ্রগতি: " + bn(st.done) + "/" + bn(st.total) + " ধাপ (" + bn(pct) + "%)</strong></p>" +
+      "<div style='height:10px;background:var(--bd,#ddd);border-radius:99px;overflow:hidden'><div style='height:100%;width:" + pct + "%;background:var(--pr,#0b7a4b)'></div></div>" +
+      st.steps.map(function (x) { return "<p class='note' style='margin:4px 0'>" + (x[1] ? "✅" : "⏳") + " " + x[0] + "</p>"; }).join("");
+  }
+  async function teacherVerifiedFresh() {
+    if (!user) return false;
+    try {
+      var r = await db.from("profiles").select("verification_status").eq("id", user.id).maybeSingle();
+      if (r.data) { if (prof) prof.verification_status = r.data.verification_status; return r.data.verification_status === "verified"; }
+    } catch (e) {}
+    return !!(prof && prof.verification_status === "verified");
+  }
+
   var ST = { pending_review: "পর্যালোচনাধীন", published: "প্রকাশিত", assigned: "শিক্ষক নির্ধারিত", in_progress: "চলমান", completed: "সম্পন্ন", cancelled: "বাতিল", rejected: "প্রত্যাখ্যাত", pending: "অপেক্ষমাণ", shortlisted: "বাছাইকৃত", interview_scheduled: "ইন্টারভিউ নির্ধারিত", interview_completed: "ইন্টারভিউ সম্পন্ন", selected: "নির্বাচিত", active: "সক্রিয়", paused: "স্থগিত", unpaid: "অপরিশোধিত", payment_pending: "পেমেন্ট অপেক্ষমাণ", paid: "অ্যাপে জমা (Escrow)", processing: "প্রক্রিয়াধীন", partially_refunded: "আংশিক ফেরত", refunded: "ফেরত দেওয়া হয়েছে" };
   function st(s) { return ST[s] || s || ""; }
   function tk(n) {
@@ -1240,38 +1423,158 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     var p = r.data; card.innerHTML = "";
     card.appendChild(row("ইমেইল", user.email)); card.appendChild(row("ভূমিকা", roleBn()));
     card.appendChild(row("যাচাইকরণ", VER[p.verification_status] || p.verification_status));
-    card.insertAdjacentHTML("beforeend", '<label>পূর্ণ নাম</label><input id="pfName"><label>ফোন নম্বর</label><input id="pfPhone" type="tel" placeholder="ফোন নম্বর লিখুন"><label>জেলা</label><select id="pfDist"><option value="">নির্বাচন করুন</option></select><label>উপজেলা / থানা</label><input id="pfUp"><div id="pMsg"></div><button class="btn" id="pfBtn" style="margin-top:14px">সংরক্ষণ করুন</button>');
-    fillSelect("pfDist", DISTRICTS);
+    card.insertAdjacentHTML("beforeend",
+      '<label>প্রোফাইল ছবি (বাধ্যতামূলক)</label><div id="pfPhotoPrev"></div><input id="pfPhoto" type="file" accept="image/*">' +
+      '<label>পূর্ণ নাম</label><input id="pfName"><label>ফোন নম্বর</label><input id="pfPhone" type="tel" placeholder="ফোন নম্বর লিখুন">' +
+      '<label>জেলা</label><select id="pfDist"><option value="">নির্বাচন করুন</option></select>' +
+      '<label>এলাকা / উপজেলা</label><input id="pfUp" placeholder="যেমন: মিরপুর / ফটিকছড়ি">' +
+      (role === "parent"
+        ? '<label>সন্তানের ক্লাস</label><select id="pfChildClass"><option value="">ক্লাস নির্বাচন করুন</option><option>ক্লাস ১–৫</option><option>ক্লাস ৬–৮</option><option>ক্লাস ৯–১০</option><option>একাদশ–দ্বাদশ</option><option>ভর্তি প্রস্তুতি</option><option>ইংরেজি মাধ্যম</option><option>কুরআন/মাদ্রাসা</option></select>' +
+          '<label>কোন বিষয়ে শিক্ষক চান</label><select id="pfChildSubject"><option value="">বিষয় নির্বাচন করুন</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>বাংলা</option><option>আরবি/কুরআন</option><option>SSC/HSC</option><option>BCS</option><option>ফ্রিল্যান্সিং</option><option>AI</option><option>ড্রয়িং</option><option>স্পোকেন</option><option>কম্পিউটার</option></select>'
+        : role === "teacher"
+        ? '<label>আপনার প্রধান বিষয়</label><select id="pfMainSubject"><option value="">বিষয় নির্বাচন করুন</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>বাংলা</option><option>আরবি/কুরআন</option><option>SSC/HSC</option><option>BCS</option><option>ফ্রিল্যান্সিং</option><option>AI</option><option>ড্রয়িং</option><option>স্পোকেন</option><option>কম্পিউটার</option></select>'
+        : "") +
+      '<div id="pMsg"></div><button class="btn" id="pfBtn" style="margin-top:14px">সংরক্ষণ করুন</button>');
+    DISTRICTS_ALL.forEach(function (d) { var o = document.createElement("option"); o.value = d; o.textContent = d; $("pfDist").appendChild(o); });
     $("pfName").value = p.full_name || ""; $("pfPhone").value = p.phone || ""; $("pfDist").value = p.district || ""; $("pfUp").value = p.upazila || "";
+    if ($("pfChildClass")) $("pfChildClass").value = p.child_class || "";
+    if ($("pfChildSubject")) $("pfChildSubject").value = p.child_subject || "";
+    if ($("pfMainSubject")) $("pfMainSubject").value = p.main_subject || "";
+    var pfPhotoData = p.profile_photo || "";
+    function paintPfPhoto() {
+      $("pfPhotoPrev").innerHTML = pfPhotoData
+        ? '<img alt="প্রোফাইল ছবি" style="width:84px;height:84px;object-fit:cover;border-radius:50%" src="' + pfPhotoData.replace(/"/g, "&quot;") + '">'
+        : '<p class="note">⚠️ প্রোফাইল ছবি নেই — ছবি দেওয়া বাধ্যতামূলক।</p>';
+    }
+    paintPfPhoto();
+    $("pfPhoto").onchange = async function () {
+      var f = this.files && this.files[0]; if (!f) return;
+      if (f.size > 5 * 1024 * 1024) return msg("pMsg", "ছবি ৫ MB-এর বেশি হতে পারবে না।");
+      var d = await resizeImageFile(f, 600, 0.82);
+      if (!d) return msg("pMsg", "ছবি পড়া যায়নি — অন্য ছবি দিন।");
+      pfPhotoData = d; paintPfPhoto();
+    };
     $("pfBtn").onclick = async function () {
       var n = $("pfName").value.trim();
       if (!n) return msg("pMsg", "নাম খালি রাখা যাবে না।");
+      if (!pfPhotoData) return msg("pMsg", "প্রোফাইল ছবি বাধ্যতামূলক — ছবি বেছে নিন।");
+      if (!$("pfDist").value) return msg("pMsg", "জেলা নির্বাচন করুন।");
+      if (!$("pfUp").value.trim()) return msg("pMsg", "এলাকা / উপজেলা লিখুন।");
       if (hasContact(n) || hasContact($("pfUp").value)) return msg("pMsg", WARN);
-      var u = await db.from("profiles").update({ full_name: n, phone: $("pfPhone").value.trim(), district: $("pfDist").value, upazila: $("pfUp").value.trim() }).eq("id", user.id).select();
+      var upd = { full_name: n, phone: $("pfPhone").value.trim(), district: $("pfDist").value,
+        upazila: $("pfUp").value.trim(), profile_photo: pfPhotoData };
+      if ($("pfChildClass")) { upd.child_class = $("pfChildClass").value; upd.child_subject = $("pfChildSubject").value; }
+      if ($("pfMainSubject")) upd.main_subject = $("pfMainSubject").value;
+      var u = await db.from("profiles").update(upd).eq("id", user.id).select();
+      if (u.error) {
+        var base = { full_name: upd.full_name, phone: upd.phone, district: upd.district, upazila: upd.upazila, profile_photo: upd.profile_photo };
+        u = await db.from("profiles").update(base).eq("id", user.id).select();
+        if (!u.error && u.data && u.data.length) {
+          displayName = n; $("who").textContent = n + " (" + roleBn() + ")";
+          return msg("pMsg", "প্রোফাইল সংরক্ষণ হয়েছে। (সন্তানের ক্লাস/বিষয় সার্ভারে রাখতে অ্যাডমিনকে new_features15.sql চালাতে হবে।)", true);
+        }
+      }
       if (u.error && blocked(u.error)) return msg("pMsg", WARN);
       if (u.error || !u.data || !u.data.length) return msg("pMsg", "প্রোফাইল সংরক্ষণ করা যায়নি। প্রোফাইল হালনাগাদের অনুমতি এখনো চালু করা হয়নি।");
+      prof = u.data[0];
       displayName = n; $("who").textContent = n + " (" + roleBn() + ")"; msg("pMsg", "প্রোফাইল সংরক্ষণ করা হয়েছে।", true);
     };
     if (role === "teacher") {
-      var doc = el("div"); doc.style.marginTop = "18px";
-      doc.innerHTML = "<h3>🛡️ যাচাইকৃত ব্যাজের জন্য নথি (বাধ্যতামূলক)</h3>" +
-        "<p class='note'>‘যাচাইকৃত’ ব্যাজ পেতে <strong>NID নম্বর ও শিক্ষাগত সার্টিফিকেট</strong> দুটোই লাগবে। অ্যাডমিন মিলিয়ে দেখার পরই ব্যাজ চালু হবে। ভুয়া নথি দিলে অ্যাকাউন্ট বন্ধ হবে।</p>" +
+      var doc = el("div"); doc.style.marginTop = "18px"; card.appendChild(doc);
+      var localDocs = idDocsLocal(user.id);
+      var statusTxt = p.verification_status === "verified" ? "✅ যাচাইকৃত (ID Verified)"
+        : p.verification_status === "rejected" ? "❌ প্রত্যাখ্যাত" + (p.verification_reject_reason ? " — কারণ: " + p.verification_reject_reason : "")
+        : "⏳ যাচাই অপেক্ষমাণ (Pending)";
+      doc.innerHTML = "<h3>🛡️ ID যাচাই (Fiverr-এর মতো — গিগ প্রকাশের আগে বাধ্যতামূলক)</h3>" +
+        "<p class='note'><strong>অবস্থা: " + statusTxt + "</strong></p>" + idProgressHtml(p) +
+        "<p class='note'>🔒 <strong>গোপনীয়তা:</strong> আপনার NID, সেলফি, ঠিকানার প্রমাণ ও সার্টিফিকেট শুধু অ্যাডমিন দেখবেন — অভিভাবক বা অন্য শিক্ষক কেউ দেখতে পাবেন না, পাবলিক প্রোফাইলেও যাবে না। " +
+        "সার্ভারে নিরাপদে (private storage) রাখতে অ্যাডমিনকে Supabase-এ private bucket ও new_features15.sql চালু করতে হবে; ততদিন ছবির কপি এই ডিভাইসে থাকে এবং ফাইলের নাম সার্ভারে জমা হয় — অ্যাডমিন অন্য ডিভাইস থেকে ছবি দেখতে পারবেন না। ভুয়া নথি দিলে অ্যাকাউন্ট স্থায়ী বন্ধ হবে।</p>" +
         "<label>NID নম্বর (১০/১৩/১৭ সংখ্যা)</label><input id='pfNid' inputmode='numeric' placeholder='NID নম্বর'>" +
-        "<label>সার্টিফিকেটের ছবি/PDF (সর্বোচ্চ ২ MB)</label><input id='pfCert' type='file' accept='image/*,.pdf'>" +
-        "<div id='pfDocMsg'></div><button class='btn' id='pfDocBtn' style='margin-top:12px'>নথি জমা দিন</button>";
-      card.appendChild(doc);
+        ID_DOC_FIELDS.map(function (f) {
+          var accept = f[0] === "certificate_name" || f[0] === "address_proof_name" ? "image/*,.pdf" : "image/*";
+          var cap = f[0] === "selfie_name" ? " capture='user'" : "";
+          return "<label>" + f[1] + " (সর্বোচ্চ ৫ MB)</label><input id='pfDoc_" + f[0] + "' type='file' accept='" + accept + "'" + cap + ">" +
+            "<div id='pfPrev_" + f[0] + "'></div>";
+        }).join("") +
+        "<label>বর্তমান ঠিকানা</label><input id='pfAddress' placeholder='বাসা/রোড, এলাকা, জেলা'>" +
+        "<h4>📱 মোবাইল OTP যাচাই</h4>" +
+        "<p class='note' id='pfOtpNote'>" + (idState(p).otp ? "✅ মোবাইল নম্বর যাচাই হয়েছে।" :
+          "উপরের ফোন নম্বরে কোড পাঠিয়ে যাচাই করুন। ⚠️ SMS gateway চালু হয়নি — ডেমো কোড এখানেই দেখানো হবে (hash-ই শুধু থাকে)।") + "</p>" +
+        "<div style='display:flex;gap:8px'><input id='pfOtp' inputmode='numeric' maxlength='6' placeholder='৬ সংখ্যার কোড' style='flex:1'>" +
+        "<button class='btn ghost' id='pfOtpSend' type='button'>কোড পাঠান</button>" +
+        "<button class='btn ghost' id='pfOtpVerify' type='button'>যাচাই করুন</button></div>" +
+        "<h4>🎥 ৫ মিনিটের লাইভ ডেমো ক্লাস (ব্যাজের আগে বাধ্যতামূলক)</h4>" +
+        "<p class='note' id='pfDemoNote'>" + (idState(p).demoDone ? "✅ ডেমো ক্লাস সম্পন্ন — অ্যাডমিন নিশ্চিত করেছেন।"
+          : idState(p).demoBooked ? "📅 ডেমো বুক করা আছে" + ((p.demo_booked_at || localDocs.demo_booked_at) ? ": " + new Date(p.demo_booked_at || localDocs.demo_booked_at).toLocaleString("bn-BD") : "") + "। নির্ধারিত সময়ে লাইভ ক্লাস রুমে এসে ৫ মিনিট পড়িয়ে দেখান; অ্যাডমিন দেখে সম্পন্ন চিহ্নিত করবেন।"
+          : "তারিখ ও সময় বেছে ডেমো বুক করুন। অ্যাডমিন লাইভে ৫ মিনিটের পড়ানো দেখে তবেই ‘যাচাইকৃত’ ব্যাজ দেবেন।") + "</p>" +
+        "<div style='display:flex;gap:8px'><input id='pfDemoAt' type='datetime-local' style='flex:1'>" +
+        "<button class='btn ghost' id='pfDemoBook' type='button'>ডেমো বুক করুন</button></div>" +
+        "<div id='pfDocMsg'></div><button class='btn' id='pfDocBtn' style='margin-top:12px'>সব নথি জমা দিন (যাচাইয়ের জন্য)</button>";
       if (p.nid_no) $("pfNid").value = p.nid_no;
+      if (p.address) $("pfAddress").value = p.address;
+      var chosen = {};
+      ID_DOC_FIELDS.forEach(function (f) {
+        var key = f[0], prev = $("pfPrev_" + key), existing = p[key] || (localDocs[key] && localDocs[key].name) || "";
+        function paint(dataUrl, name) {
+          prev.innerHTML = dataUrl
+            ? '<img alt="" style="max-width:180px;max-height:140px;border-radius:10px;margin-top:6px" src="' + dataUrl.replace(/"/g, "&quot;") + '"><p class="note">জমা আছে: ' + name + "</p>"
+            : name ? '<p class="note">📄 জমা আছে: ' + name + "</p>" : "";
+        }
+        paint(localDocs[key] && localDocs[key].data, existing);
+        $("pfDoc_" + key).onchange = async function () {
+          var file = this.files && this.files[0]; if (!file) return;
+          if (file.size > 5 * 1024 * 1024) { msg("pfDocMsg", "ফাইল ৫ MB-এর বেশি হতে পারবে না।"); this.value = ""; return; }
+          var data = /^image\//.test(file.type) ? await resizeImageFile(file, 1200, 0.8) : "";
+          chosen[key] = { name: file.name, data: data };
+          paint(data, file.name);
+        };
+      });
+      $("pfOtpSend").onclick = function () { otpSend($("pfPhone").value, $("pfOtpNote")); };
+      $("pfOtpVerify").onclick = async function () {
+        var ok = await otpVerify($("pfPhone").value, $("pfOtp").value, $("pfOtpNote"));
+        if (ok) {
+          localDocs.otp_verified = true; lsS("ot-id-docs-" + user.id, localDocs);
+          try { await db.from("profiles").update({ mobile_otp_verified_at: new Date().toISOString(), phone: $("pfPhone").value.trim() }).eq("id", user.id); } catch (e) {}
+        }
+      };
+      $("pfDemoBook").onclick = async function () {
+        var v = $("pfDemoAt").value;
+        if (!v) return msg("pfDocMsg", "ডেমো ক্লাসের তারিখ ও সময় বেছে নিন।");
+        if (new Date(v) < new Date()) return msg("pfDocMsg", "ভবিষ্যতের তারিখ ও সময় দিন।");
+        var iso = new Date(v).toISOString();
+        localDocs.demo_booked_at = iso; lsS("ot-id-docs-" + user.id, localDocs);
+        var r = await db.from("profiles").update({ demo_booked_at: iso }).eq("id", user.id).select();
+        msg("pfDocMsg", (!r.error && r.data && r.data.length)
+          ? "📅 ডেমো ক্লাস বুক হয়েছে: " + new Date(iso).toLocaleString("bn-BD") + "। নির্ধারিত সময়ে লাইভ ক্লাসে আসুন।"
+          : "ডেমো এই ডিভাইসে বুক হয়েছে; সার্ভারে রাখতে অ্যাডমিনকে new_features15.sql চালাতে হবে।", true);
+        $("pfDemoNote").textContent = "📅 ডেমো বুক করা আছে: " + new Date(iso).toLocaleString("bn-BD");
+      };
       $("pfDocBtn").onclick = async function () {
         var nid = $("pfNid").value.trim().replace(/[\s-]/g, "");
-        var f = $("pfCert").files && $("pfCert").files[0];
         if (!/^(\d{10}|\d{13}|\d{17})$/.test(nid)) return msg("pfDocMsg", "সঠিক NID নম্বর দিন (১০, ১৩ বা ১৭ সংখ্যা)।");
-        if (!f && !p.certificate_name) return msg("pfDocMsg", "সার্টিফিকেটের ছবি/PDF বেছে নিন।");
-        if (f && f.size > 2*1024*1024) return msg("pfDocMsg", "ফাইল ২ MB-এর বেশি হতে পারবে না।");
-        var certName = f ? f.name : p.certificate_name;
-        var u2 = await db.from("profiles").update({ nid_no: nid, certificate_name: certName }).eq("id", user.id).select();
-        if (u2.error || !u2.data || !u2.data.length)
-          return msg("pfDocMsg", "নথি সার্ভারে সংরক্ষণ করা যায়নি — অ্যাডমিনকে new_features14.sql চালাতে হবে। ততক্ষণ ব্যাজ চালু হবে না।");
-        msg("pfDocMsg", "নথি জমা হয়েছে ✅ অ্যাডমিন NID ও সার্টিফিকেট মিলিয়ে দেখলে ‘যাচাইকৃত’ ব্যাজ চালু হবে।", true);
+        var merged = Object.assign({}, p, { nid_no: nid, phone: $("pfPhone").value.trim() });
+        ID_DOC_FIELDS.forEach(function (f) { if (chosen[f[0]]) merged[f[0]] = chosen[f[0]].name; });
+        var st = idState(merged);
+        var missing = st.steps.filter(function (x) { return !x[1] && x[0].indexOf("ডেমো") < 0; }).map(function (x) { return x[0]; });
+        if (missing.length) return msg("pfDocMsg", "এগুলো বাকি আছে: " + missing.join(", ") + "। সব পূরণ করে জমা দিন।");
+        if (!st.demoBooked && !st.demoDone) return msg("pfDocMsg", "৫ মিনিটের লাইভ ডেমো ক্লাস বুক করুন — ব্যাজের আগে ডেমো বাধ্যতামূলক।");
+        if (p.verification_status === "verified" && !confirm("নতুন নথি জমা দিলে ব্যাজ আবার যাচাইয়ের অপেক্ষায় যাবে। জমা দেবেন?")) return;
+        ID_DOC_FIELDS.forEach(function (f) { if (chosen[f[0]]) localDocs[f[0]] = chosen[f[0]]; });
+        localDocs.submitted_at = new Date().toISOString();
+        lsS("ot-id-docs-" + user.id, localDocs);
+        var upd = { nid_no: nid, verification_status: "pending", verification_reject_reason: null,
+          id_submitted_at: new Date().toISOString(), address: $("pfAddress").value.trim() };
+        ID_DOC_FIELDS.forEach(function (f) { upd[f[0]] = merged[f[0]] || null; });
+        if (st.otp) upd.mobile_otp_verified_at = p.mobile_otp_verified_at || new Date().toISOString();
+        var u2 = await db.from("profiles").update(upd).eq("id", user.id).select();
+        if (u2.error || !u2.data || !u2.data.length) {
+          var fb = await db.from("profiles").update({ nid_no: nid, certificate_name: merged.certificate_name || null, verification_status: "pending" }).eq("id", user.id).select();
+          if (fb.error || !fb.data || !fb.data.length)
+            return msg("pfDocMsg", "নথি সার্ভারে সংরক্ষণ করা যায়নি — অ্যাডমিনকে new_features15.sql চালাতে হবে। ছবি এই ডিভাইসে আছে; ততক্ষণ ব্যাজ চালু হবে না।");
+          return msg("pfDocMsg", "আংশিক জমা হয়েছে (NID নম্বর ও সার্টিফিকেটের নাম)। বাকি নথির তথ্য সার্ভারে রাখতে অ্যাডমিনকে new_features15.sql চালাতে হবে।", true);
+        }
+        prof = u2.data[0];
+        msg("pfDocMsg", "সব নথি জমা হয়েছে ✅ অবস্থা: যাচাই অপেক্ষমাণ। অ্যাডমিন সব নথি + ডেমো ক্লাস দেখে অনুমোদন দিলে ‘যাচাইকৃত’ ব্যাজ চালু হবে এবং গিগ প্রকাশ করা যাবে।", true);
       };
     }
   }
@@ -1450,8 +1753,14 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       });
     }
   };
-  async function setVer(u, s) {
-    var r = await db.from("profiles").update({ verification_status: s }).eq("id", u.id); if (r.error) throw r.error;
+  async function setVer(u, s, extra) {
+    var upd = Object.assign({ verification_status: s, verification_reviewed_at: new Date().toISOString() }, extra || {});
+    var r = await db.from("profiles").update(upd).eq("id", u.id);
+    if (r.error) { r = await db.from("profiles").update({ verification_status: s }).eq("id", u.id); }
+    if (r.error) throw r.error;
+    notify(u.id, "ID যাচাইয়ের অবস্থা", s === "verified" ? "অভিনন্দন! আপনার ID যাচাই সম্পন্ন হয়েছে — এখন গিগ প্রকাশ করতে পারবেন।"
+      : s === "rejected" ? "আপনার ID যাচাই প্রত্যাখ্যাত হয়েছে।" + (extra && extra.verification_reject_reason ? " কারণ: " + extra.verification_reject_reason : "")
+      : "আপনার ID যাচাইয়ের অবস্থা হালনাগাদ হয়েছে।");
     toast("সম্পন্ন হয়েছে।"); render("ausers");
   }
   LOAD.ausers = async function (c) {
@@ -1459,29 +1768,72 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     if (r.error) return loadErr(c);
     if (!r.data.length) return emptyIn(c, "কোনো ব্যবহারকারী নেই।");
     c.innerHTML = "";
-    c.appendChild(el("p", "note", "🛡️ শিক্ষকের ‘যাচাইকৃত’ ব্যাজ শুধু NID ও সার্টিফিকেট যাচাইয়ের পর দেওয়া যাবে। নথি না থাকলে যাচাই বাটন বন্ধ থাকবে।"));
+    c.appendChild(el("p", "note", "🛡️ শিক্ষকের ‘যাচাইকৃত’ ব্যাজ শুধু সব নথি (NID সামনে-পেছনে, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট), মোবাইল OTP ও ৫ মিনিটের লাইভ ডেমো ক্লাস যাচাইয়ের পর দেওয়া যাবে। কোনোটি বাকি থাকলে অনুমোদন বাটন বন্ধ থাকবে। নথি শুধু অ্যাডমিনের জন্য — ছবি অন্য ডিভাইস থেকে দেখতে Supabase private storage চালু করতে হবে।"));
     r.data.forEach(function (u) {
-      var hasNid = !!(u.nid_no || u.nid_number), hasCert = !!(u.certificate_name || u.certificate_url || u.cert_name);
+      var st = idState(u);
+      var docLine = u.role === "teacher"
+        ? ID_DOC_FIELDS.map(function (f) { return f[1] + ": " + (st.docs[f[0]] ? "✅ জমা" : "❌ নেই"); }).join(" • ") +
+          " • মোবাইল OTP: " + (st.otp ? "✅" : "❌") + " • ডেমো: " + (st.demoDone ? "✅ সম্পন্ন" : st.demoBooked ? "📅 বুক করা" : "❌ বুক হয়নি") +
+          (u.id_submitted_at ? " • জমা: " + dt(u.id_submitted_at) : "") +
+          (u.verification_reject_reason ? " • প্রত্যাখ্যানের কারণ: " + u.verification_reject_reason : "")
+        : "";
       var d = item(c, u.full_name || "নামহীন", VER[u.verification_status] || u.verification_status,
-        [RL[u.role] || u.role, u.phone, [u.district, u.upazila].filter(Boolean).join("، "),
-         u.role === "teacher" ? ("NID: " + (hasNid ? "জমা আছে (•••" + String(u.nid_no||u.nid_number).slice(-4) + ")" : "❌ জমা নেই") + " • সার্টিফিকেট: " + (hasCert ? "জমা আছে" : "❌ জমা নেই")) : ""]);
-      if (u.role === "teacher" && u.verification_status !== "verified") {
-        if (!hasNid || !hasCert) {
-          d.appendChild(el("p", "note", "⚠️ NID ও সার্টিফিকেট দুটোই জমা না হলে ‘যাচাইকৃত’ ব্যাজ দেওয়া যাবে না। শিক্ষককে প্রোফাইল থেকে নথি জমা দিতে বলুন।"));
-        } else {
-          var vchk = el("div");
-          vchk.innerHTML = ["NID নম্বর ও ছবি মিলিয়ে দেখেছি","সার্টিফিকেট আসল ও নাম মিলেছে","মোবাইল নম্বর যাচাই করেছি"].map(function(t){
-            return "<label style='display:block;margin:4px 0'><input type='checkbox' class='verChk'> "+t+"</label>"; }).join("");
-          d.appendChild(vchk);
-          var vb = el("button", "btn", "যাচাইকৃত ব্যাজ দিন"); vb.disabled = true; vb.style.margin = "8px 8px 0 0";
-          vchk.addEventListener("change", function(){ vb.disabled = Array.prototype.some.call(vchk.querySelectorAll(".verChk"), function(i){ return !i.checked; }); });
-          vb.onclick = function(){ return setVer(u, "verified"); };
-          d.appendChild(vb);
+        [RL[u.role] || u.role, u.phone, [u.district, u.upazila].filter(Boolean).join(", "),
+         u.role === "teacher" ? ("NID: " + (u.nid_no ? "•••" + String(u.nid_no).slice(-4) : "❌ জমা নেই") + " • " + docLine) : ""]);
+      if (u.role === "teacher") {
+        var local = idDocsLocal(u.id), thumbs = ID_DOC_FIELDS.filter(function (f) { return local[f[0]] && local[f[0]].data; });
+        if (thumbs.length) {
+          var trow = el("div"); trow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:8px";
+          thumbs.forEach(function (f) {
+            var fig = el("figure"); fig.style.cssText = "margin:0;text-align:center";
+            fig.innerHTML = '<img alt="" style="max-width:130px;max-height:100px;border-radius:8px" src="' + String(local[f[0]].data).replace(/"/g, "&quot;") + '">' +
+              '<figcaption class="note">' + f[1] + "</figcaption>";
+            trow.appendChild(fig);
+          });
+          d.appendChild(trow);
+        } else if (st.done > 0) {
+          d.appendChild(el("p", "note", "📄 নথির ছবি এই ডিভাইসে নেই (শিক্ষকের ডিভাইসে/সার্ভার private storage-এ)। ছবি দেখে যাচাই করতে private storage চালু করুন।"));
         }
-      } else if (u.role !== "admin" && u.role !== "teacher" && u.verification_status !== "verified") {
+        if (st.demoBooked && !st.demoDone) {
+          act(d, "🎥 ডেমো ক্লাস সম্পন্ন হয়েছে", "ghost", async function () {
+            var r = await db.from("profiles").update({ demo_done: true }).eq("id", u.id);
+            if (r.error) { var l = idDocsLocal(u.id); l.demo_done = true; lsS("ot-id-docs-" + u.id, l); }
+            toast("ডেমো সম্পন্ন চিহ্নিত হয়েছে।"); render("ausers");
+          });
+        }
+        if (u.verification_status !== "verified") {
+          if (!st.complete) {
+            d.appendChild(el("p", "note", "⚠️ বাকি আছে: " + st.steps.filter(function (x) { return !x[1]; }).map(function (x) { return x[0]; }).join(", ") +
+              "। সব সম্পূর্ণ না হলে ‘যাচাইকৃত’ ব্যাজ দেওয়া যাবে না।"));
+          } else {
+            var checks = ["NID সামনের ছবি স্পষ্ট ও NID নম্বর মিলেছে", "NID পেছনের ছবি মিলেছে",
+              "সেলফির মুখ NID-এর ছবির সঙ্গে মিলেছে", "ঠিকানার প্রমাণের ঠিকানা প্রোফাইলের সঙ্গে মিলেছে",
+              "সার্টিফিকেট আসল ও নাম মিলেছে", "মোবাইল OTP যাচাই হয়েছে",
+              "৫ মিনিটের লাইভ ডেমো ক্লাস নিজে দেখেছি", "নাম ও মোবাইল নম্বর প্রোফাইলের সঙ্গে মিলেছে"];
+            var vchk = el("div");
+            vchk.innerHTML = "<p class='note'><strong>অ্যাডমিন যাচাই তালিকা (সবগুলোতে টিক দিন):</strong></p>" + checks.map(function (t) {
+              return "<label style='display:block;margin:4px 0'><input type='checkbox' class='verChk'> " + t + "</label>"; }).join("");
+            d.appendChild(vchk);
+            var vb = el("button", "btn", "✅ যাচাইকৃত ব্যাজ দিন (Approve)"); vb.disabled = true; vb.style.margin = "8px 8px 0 0";
+            vchk.addEventListener("change", function () { vb.disabled = Array.prototype.some.call(vchk.querySelectorAll(".verChk"), function (i) { return !i.checked; }); });
+            vb.onclick = function () {
+              return setVer(u, "verified", { verification_reject_reason: null,
+                verification_checklist: checks.map(function (t) { return { item: t, ok: true }; }) });
+            };
+            d.appendChild(vb);
+          }
+          var reasonIn = el("input"); reasonIn.placeholder = "প্রত্যাখ্যানের কারণ (বাধ্যতামূলক)"; reasonIn.style.marginTop = "8px";
+          d.appendChild(reasonIn);
+          act(d, "❌ প্রত্যাখ্যান করুন (Reject)", "ghost", function () {
+            var reason = reasonIn.value.trim();
+            if (!reason) { toast("প্রত্যাখ্যানের কারণ লিখুন।"); return Promise.resolve(); }
+            return setVer(u, "rejected", { verification_reject_reason: reason });
+          });
+        }
+      } else if (u.role !== "admin" && u.verification_status !== "verified") {
         act(d, "যাচাই করুন", "", function () { return setVer(u, "verified"); });
+        if (u.verification_status === "pending") act(d, "প্রত্যাখ্যান", "ghost", function () { return setVer(u, "rejected"); });
       }
-      if (u.role !== "admin" && u.verification_status === "pending") act(d, "প্রত্যাখ্যান", "ghost", function () { return setVer(u, "rejected"); });
     });
   };
 
@@ -1676,8 +2028,9 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       if (nm) (byName[nm] = byName[nm] || []).push(u);
       var day = String(u.created_at||"").slice(0,10);
       if (day) byDay[day] = (byDay[day]||0) + 1;
-      if (u.role === "teacher" && u.verification_status === "verified" && !(u.nid_no||u.nid_number))
-        flags.push(["⚠️ যাচাইকৃত শিক্ষক কিন্তু NID জমা নেই", u.full_name||"নামহীন", "ব্যাজ দেওয়ার আগে NID/সার্টিফিকেট যাচাই করুন।"]);
+      if (u.role === "teacher" && u.verification_status === "verified" && !idState(u).complete)
+        flags.push(["⚠️ যাচাইকৃত শিক্ষক কিন্তু ID যাচাই অসম্পূর্ণ", u.full_name||"নামহীন",
+          "বাকি: " + idState(u).steps.filter(function(x){return !x[1];}).map(function(x){return x[0];}).join(", ") + " — ব্যাজ রাখা ঠিক কিনা যাচাই করুন।"]);
       if (!ph && u.role !== "admin")
         flags.push(["📵 মোবাইল নম্বর নেই", (u.full_name||"নামহীন")+" ("+(RL[u.role]||u.role)+")", "নম্বর ছাড়া অ্যাকাউন্ট সন্দেহজনক হতে পারে।"]);
     });
@@ -1734,7 +2087,57 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     if (user && user.id === u.id) return;
     user = u;
     var meta = u.user_metadata || {};
-    try { var r = await db.from("profiles").select("full_name,role,verification_status").eq("id", u.id).maybeSingle(); prof = r.data; } catch (e) { prof = null; }
+    try { var r = await db.from("profiles").select("*").eq("id", u.id).maybeSingle(); prof = r.data; } catch (e) { prof = null; }
+    if (!prof && db) {
+      var _meta = u.user_metadata || {}, _oauthRole = null;
+      try { _oauthRole = localStorage.getItem("ot-oauth-role"); } catch (e) {}
+      var _role = _meta.role || _oauthRole || "parent";
+      if (_role !== "teacher" && _role !== "admin") _role = "parent";
+      var _ins = { id: u.id, full_name: _meta.full_name || _meta.name || (u.email || "").split("@")[0],
+        role: _role, phone: _meta.phone || "", district: _meta.district || "", upazila: _meta.area || "",
+        verification_status: "pending" };
+      try {
+        var _ir = await db.from("profiles").insert(_ins).select().maybeSingle();
+        if (!_ir.error && _ir.data) prof = _ir.data;
+        else { delete _ins.district; delete _ins.upazila; delete _ins.verification_status;
+          var _ir2 = await db.from("profiles").insert(_ins).select().maybeSingle();
+          if (!_ir2.error && _ir2.data) prof = _ir2.data; }
+      } catch (e) {}
+      if (!prof) prof = _ins;
+    }
+    if (prof && db) {
+      try {
+        var _extra = lsJ("ot-reg-extra-" + String(u.email || "").toLowerCase(), null);
+        var _upd = {};
+        if (_extra) {
+          if (_extra.profile_photo && !prof.profile_photo) _upd.profile_photo = _extra.profile_photo;
+          if (_extra.district && !prof.district) _upd.district = _extra.district;
+          if (_extra.area && !prof.upazila) _upd.upazila = _extra.area;
+          if (_extra.child_class) _upd.child_class = _extra.child_class;
+          if (_extra.child_subject) _upd.child_subject = _extra.child_subject;
+          if (_extra.main_subject) _upd.main_subject = _extra.main_subject;
+          if (_extra.mobile_otp_verified_at && !prof.mobile_otp_verified_at) _upd.mobile_otp_verified_at = _extra.mobile_otp_verified_at;
+          if (_extra.terms_accepted_at && !prof.terms_accepted_at) _upd.terms_accepted_at = _extra.terms_accepted_at;
+        }
+        var _oauthPhoto = (u.user_metadata || {}).avatar_url || (u.user_metadata || {}).picture || "";
+        if (_oauthPhoto && !prof.profile_photo && !_upd.profile_photo) _upd.profile_photo = _oauthPhoto;
+        if (Object.keys(_upd).length) {
+          var _ur = await db.from("profiles").update(_upd).eq("id", u.id).select().maybeSingle();
+          if (_ur.error) { /* new columns may need new_features15.sql; retry photo only */
+            if (_upd.profile_photo) await db.from("profiles").update({ profile_photo: _upd.profile_photo }).eq("id", u.id);
+          } else if (_ur.data) prof = _ur.data;
+        }
+        var _ref = null;
+        try { _ref = localStorage.getItem("ot-pending-referral") || (u.user_metadata || {}).referral_code || ""; } catch (e) {}
+        if (_ref && !lsJ("ot-referral-applied-" + u.id, null)) {
+          var _rr = await db.from("referrals").insert({ code: String(_ref).toUpperCase(), referred_id: u.id,
+            referred_name: prof.full_name || "", status: "pending",
+            referral_type: prof.role === "teacher" ? "teacher" : "student",
+            free_class_credit: prof.role === "teacher" ? 0 : 1, commission_rate: prof.role === "teacher" ? 10 : 15 });
+          if (!_rr.error) lsS("ot-referral-applied-" + u.id, { code: _ref, at: Date.now() });
+        }
+      } catch (e) {}
+    }
     role = (prof && prof.role) || meta.role;
     if (role !== "teacher" && role !== "admin") role = "parent";
     displayName = (prof && prof.full_name) || meta.full_name || u.email;
@@ -4118,26 +4521,293 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     { q: "ক্লাস মিস হলে শিক্ষকের করণীয়?", o: ["চুপ থাকা", "মেকআপ ক্লাসের সময় জানানো", "ফি কেটে নেওয়া", "ছাত্রকে দোষ দেওয়া"], a: 1, e: "মেকআপ ক্লাসে পুষিয়ে দিতে হয়।" },
     { q: "ভালো শিক্ষকের সবচেয়ে বড় গুণ কোনটি?", o: ["কঠোরতা", "ধৈর্য ও স্পষ্ট বোঝানো", "দ্রুত শেষ করা", "কম কথা বলা"], a: 1, e: "ধৈর্য ও স্পষ্টতাই মূল।" }
   ];
+  var SKILL_BANK = {
+    "গণিত": [
+      ["২৫ × ৮ = কত?", ["১৮০","২০০","২২০","২৪০"], 1],
+      ["x² − 5x + 6 = 0 হলে x-এর মান কোনটি?", ["২ ও ৩","১ ও ৬","−২ ও −৩","৫ ও ৬"], 0],
+      ["একটি ত্রিভুজের তিন কোণের সমষ্টি কত?", ["৯০°","১৮০°","২৭০°","৩৬০°"], 1],
+      ["√১৪৪ = কত?", ["১১","১২","১৪","১৬"], 1],
+      ["৫০০ টাকার ১৫% কত?", ["৬৫","৭০","৭৫","৮০"], 2],
+      ["2, 5, 8, 11, ... ধারার পরের পদ কোনটি?", ["১৩","১৪","১৫","১৬"], 1],
+      ["একটি বর্গক্ষেত্রের বাহু ৯ সেমি হলে ক্ষেত্রফল কত?", ["৩৬","৭২","৮১","৯০"], 2],
+      ["log₁₀(1000) = কত?", ["২","৩","১০","১০০"], 1],
+      ["sin²θ + cos²θ = কত?", ["০","১","২","tan θ"], 1],
+      ["৩/৪ + ১/২ = কত?", ["৪/৬","৫/৪","১","৭/৮"], 1]
+    ],
+    "ইংরেজি": [
+      ["He ___ to school every day.", ["go","goes","going","gone"], 1],
+      ["Synonym of 'Candid' is—", ["Frank","Deceptive","Shy","Rude"], 0],
+      ["She has been reading ___ morning.", ["from","since","for","at"], 1],
+      ["Antonym of 'Expand' is—", ["Extend","Contract","Enlarge","Spread"], 1],
+      ["The passive of 'He wrote a letter' is—", ["A letter was written by him","A letter is written by him","A letter wrote by him","A letter has write by him"], 0],
+      ["Which is a correct sentence?", ["I am agree with you","I agree with you","I am agrees with you","I agreeing with you"], 1],
+      ["Plural of 'child' is—", ["childs","children","childes","childrens"], 1],
+      ["'Barking dogs seldom bite' means—", ["কুকুর কামড়ায়","যে বেশি বলে সে কম করে","কুকুর ভয় পায়","চুপ থাকা ভালো"], 1],
+      ["He is good ___ mathematics.", ["in","at","on","for"], 1],
+      ["Past participle of 'teach' is—", ["teached","taught","teaching","teaches"], 1]
+    ],
+    "বিজ্ঞান": [
+      ["পানির রাসায়নিক সংকেত কোনটি?", ["CO₂","H₂O","O₂","NaCl"], 1],
+      ["মানুষের শরীরের সবচেয়ে বড় অঙ্গ কোনটি?", ["যকৃৎ","ত্বক","হৃৎপিণ্ড","মস্তিষ্ক"], 1],
+      ["আলোর বেগ প্রতি সেকেন্ডে প্রায় কত?", ["৩×১০⁵ কিমি","৩×১০⁸ কিমি","৩×১০³ কিমি","১৫০০ কিমি"], 0],
+      ["সালোকসংশ্লেষণে কোন গ্যাস নির্গত হয়?", ["CO₂","অক্সিজেন","নাইট্রোজেন","হাইড্রোজেন"], 1],
+      ["বলের একক কোনটি?", ["জুল","নিউটন","ওয়াট","প্যাসকেল"], 1],
+      ["DNA-এর পূর্ণরূপ কোনটি?", ["Deoxyribonucleic Acid","Diribonucleic Acid","Deoxyribose Nucleic Atom","Dual Nucleic Acid"], 0],
+      ["পৃথিবীর সবচেয়ে কাছের নক্ষত্র কোনটি?", ["ধ্রুবতারা","সূর্য","সিরিয়াস","শুক্র"], 1],
+      ["অম্লীয় দ্রবণের pH কেমন?", ["৭-এর বেশি","৭-এর কম","ঠিক ৭","১৪"], 1],
+      ["মানুষের রক্তে অক্সিজেন বহন করে কোনটি?", ["প্লাজমা","হিমোগ্লোবিন","প্লেটলেট","শ্বেতকণিকা"], 1],
+      ["শক্তির SI একক কোনটি?", ["নিউটন","জুল","ওহম","অ্যাম্পিয়ার"], 1]
+    ],
+    "বাংলা": [
+      ["‘অমৃত’ শব্দের বিপরীত কোনটি?", ["সুধা","গরল","মধু","অমর"], 1],
+      ["বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?", ["১০টি","১১টি","১২টি","৩৯টি"], 1],
+      ["‘সন্ধি’ শব্দের অর্থ কোনটি?", ["বিচ্ছেদ","মিলন","যুদ্ধ","শান্তি"], 1],
+      ["কোনটি তৎসম শব্দ?", ["হাত","চন্দ্র","কাজ","গাঁ"], 1],
+      ["‘আমি স্কুলে যাই’ — কোন কাল?", ["অতীত","বর্তমান","ভবিষ্যৎ","ঘটমান অতীত"], 1],
+      ["‘দুঃখ’ শব্দের সন্ধি বিচ্ছেদ কোনটি?", ["দুঃ + খ","দু + খ","দুঃখ + অ","দুশ + খ"], 0],
+      ["বাগধারা ‘অগস্ত্য যাত্রা’ অর্থ কী?", ["শেষ যাত্রা/চিরবিদায়","দ্রুত যাত্রা","সমুদ্র যাত্রা","শুভ যাত্রা"], 0],
+      ["‘কবি’ শব্দের স্ত্রীলিঙ্গ কোনটি?", ["কবিনী","মহিলা কবি","কবিয়িত্রী","কবিতা"], 1],
+      ["উপসর্গ কোনটি?", ["প্র","টা","খানা","গুলো"], 0],
+      ["‘সে বই পড়ছে’ — কর্ম কোনটি?", ["সে","বই","পড়ছে","কোনোটিই নয়"], 1]
+    ],
+    "আরবি/কুরআন": [
+      ["কুরআনে মোট সূরা কয়টি?", ["১১০","১১৪","১২০","৯৯"], 1],
+      ["সবচেয়ে বড় সূরা কোনটি?", ["আলে ইমরান","বাকারা","নিসা","মায়িদা"], 1],
+      ["‘বিসমিল্লাহ’ দিয়ে শুরু হয়নি কোন সূরা?", ["ফাতিহা","তাওবা","ইখলাস","নাস"], 1],
+      ["মাদ্দের হরফ কয়টি?", ["২টি","৩টি","৪টি","৫টি"], 1],
+      ["ইদগামে বাগুন্নার হরফ কোনগুলো?", ["ي ر م ل و ن","ي ن م و","ر ل","ق ط ب ج د"], 1],
+      ["কুরআন নাজিল শুরু হয় কোন মাসে?", ["মুহাররম","রমজান","শাওয়াল","জিলহজ"], 1],
+      ["সূরা ফাতিহার আয়াত কয়টি?", ["৫","৬","৭","৮"], 2],
+      ["‘আলহামদু’ অর্থ কী?", ["সকল প্রশংসা","সকল শক্তি","সকল জ্ঞান","সকল রহমত"], 0],
+      ["ওয়াকফের চিহ্ন ‘ط’ অর্থ কী?", ["থামা যাবে না","থামা উত্তম","থামতেই হবে","ইচ্ছামতো"], 1],
+      ["মাখরাজ অনুযায়ী ‘ع’ হরফ কোথা থেকে উচ্চারিত হয়?", ["ঠোঁট","গলার মধ্যভাগ","জিহ্বার আগা","নাক"], 1]
+    ],
+    "SSC/HSC": [
+      ["SSC-তে GPA-5 পেতে মোট নম্বর কত লাগে সাধারণত?", ["৭০%","৮০%","৯০%","৬০%"], 1],
+      ["HSC-তে ICT বিষয়ে বাইনারি 1010-এর দশমিক মান কত?", ["৮","১০","১২","৫"], 1],
+      ["বাংলাদেশের জাতীয় সংসদে আসন কয়টি?", ["৩০০","৩৫০","২৫০","৪০০"], 1],
+      ["(a+b)² = কোনটি?", ["a²+b²","a²+2ab+b²","a²−2ab+b²","2a+2b"], 1],
+      ["ইংরেজিতে 'SSC' পূর্ণরূপ কোনটি?", ["Secondary School Certificate","Senior School Course","Secondary Student Certificate","School Secondary Class"], 0],
+      ["পদ্মা সেতুর দৈর্ঘ্য প্রায় কত?", ["৪.৫ কিমি","৬.১৫ কিমি","৮ কিমি","১০ কিমি"], 1],
+      ["কোনটি ভেক্টর রাশি?", ["ভর","বেগ","তাপমাত্রা","শক্তি"], 1],
+      ["‘আমার পথ’ প্রবন্ধের লেখক কে?", ["রবীন্দ্রনাথ","কাজী নজরুল ইসলাম","জসীমউদ্দীন","বেগম রোকেয়া"], 1],
+      ["HSC বাংলা ১ম পত্রে ‘অপরিচিতা’ গল্পের নায়িকার নাম কী?", ["কল্যাণী","মৃণাল","চারুলতা","বিলাসী"], 0],
+      ["পরীক্ষায় সময় ব্যবস্থাপনার সেরা উপায় কোনটি?", ["কঠিন প্রশ্ন আগে","সহজ প্রশ্ন আগে শেষ করা","এক প্রশ্নে সব সময়","খাতা খালি রাখা"], 1]
+    ],
+    "BCS": [
+      ["বাংলাদেশের সংবিধান কার্যকর হয় কবে?", ["১৯৭২ সালের ১৬ ডিসেম্বর","১৯৭১ সালের ১৬ ডিসেম্বর","১৯৭২ সালের ৪ নভেম্বর","১৯৭৩ সালের ৭ মার্চ"], 0],
+      ["বাংলাদেশ ব্যাংকের প্রধান কাজ কোনটি?", ["ঋণ দেওয়া","মুদ্রানীতি প্রণয়ন","কর আদায়","বাজেট তৈরি"], 1],
+      ["জাতিসংঘের সদর দপ্তর কোথায়?", ["জেনেভা","নিউইয়র্ক","লন্ডন","প্যারিস"], 1],
+      ["বাংলাদেশের প্রথম রাষ্ট্রপতি কে ছিলেন?", ["তাজউদ্দীন আহমদ","বঙ্গবন্ধু শেখ মুজিবুর রহমান","জিয়াউর রহমান","আবু সাঈদ চৌধুরী"], 1],
+      ["মুক্তিযুদ্ধে বীরশ্রেষ্ঠ উপাধি পেয়েছেন কয়জন?", ["৫ জন","৭ জন","৯ জন","১১ জন"], 1],
+      ["কোনটি ইনপুট ডিভাইস?", ["মনিটর","প্রিন্টার","কীবোর্ড","স্পিকার"], 2],
+      ["বিশ্বের বৃহত্তম মহাসাগর কোনটি?", ["আটলান্টিক","প্রশান্ত","ভারত","আর্কটিক"], 1],
+      ["বাংলাদেশের জাতীয় ফল কোনটি?", ["আম","কাঁঠাল","লিচু","কলা"], 1],
+      ["Synonym of 'Candid' is—", ["Frank","Deceptive","Shy","Rude"], 0],
+      ["১৫% লাভে ২০০ টাকার জিনিসের বিক্রয়মূল্য কত?", ["২১৫","২২০","২৩০","২৫০"], 2]
+    ],
+    "ফ্রিল্যান্সিং": [
+      ["Fiverr-এ নতুন সেলার সাধারণত কয়টি গিগ রাখতে পারে?", ["৩টি","৫টি","১০টি","সীমাহীন"], 1],
+      ["ক্লায়েন্টের সঙ্গে যোগাযোগ কোথায় রাখা উচিত?", ["ব্যক্তিগত WhatsApp","প্ল্যাটফর্মের ভেতরে","ইমেইলে গোপনে","যোগাযোগই নয়"], 1],
+      ["গিগের থাম্বনেইলে সবচেয়ে জরুরি কোনটি?", ["অনেক লেখা","স্পষ্ট বড় শিরোনাম ও আকর্ষণীয় ছবি","ফাঁকা ছবি","অন্যের ছবি"], 1],
+      ["অর্ডার পাওয়ার পর প্রথম কাজ কোনটি?", ["দেরি করা","প্রয়োজন বুঝে কাজ শুরু ও আপডেট দেওয়া","আগে রিভিউ চাওয়া","দাম বাড়ানো"], 1],
+      ["ভালো প্রোফাইলে কোনটি থাকা উচিত?", ["ভুয়া দক্ষতা","আসল দক্ষতা ও পোর্টফোলিও","অন্যের কাজ","খালি বিবরণ"], 1],
+      ["ক্লায়েন্ট রিভিশন চাইলে কী করবেন?", ["রাগ করা","শুনে ঠিক করে দেওয়া","ব্লক করা","অতিরিক্ত টাকা চাওয়া সবসময়"], 1],
+      ["SEO-তে কিওয়ার্ড কোথায় ব্যবহার হয়?", ["শুধু ছবিতে","শিরোনাম ও বিবরণে স্বাভাবিকভাবে","লুকিয়ে বারবার","কোথাও নয়"], 1],
+      ["পেমেন্ট নিরাপদ রাখতে কোনটি ঠিক?", ["প্ল্যাটফর্মের বাইরে টাকা নেওয়া","Escrow/প্ল্যাটফর্মের মাধ্যমে নেওয়া","আগে কাজ পাঠিয়ে দেওয়া","পাসওয়ার্ড শেয়ার"], 1],
+      ["ডেলিভারির আগে কোনটি যাচাই করবেন?", ["কিছুই নয়","কাজের মান ও ফাইল ঠিক আছে কিনা","শুধু দাম","ক্লায়েন্টের ছবি"], 1],
+      ["আয়ের নিশ্চয়তা সম্পর্কে সঠিক কথা কোনটি?", ["সবার আয় নিশ্চিত","দক্ষতা ও ধৈর্য লাগে, নিশ্চয়তা নেই","এক মাসেই ধনী","কাজ না করলেও আয়"], 1]
+    ],
+    "AI": [
+      ["AI-এর পূর্ণরূপ কোনটি?", ["Artificial Intelligence","Automatic Internet","Advanced Input","Artificial Internet"], 0],
+      ["ChatGPT কোন ধরনের মডেল?", ["ভাষা মডেল (LLM)","ছবি আঁকার যন্ত্র","ডাটাবেস","অপারেটিং সিস্টেম"], 0],
+      ["ভালো প্রম্পটে কোনটি থাকে?", ["অস্পষ্ট নির্দেশ","স্পষ্ট কাজ, প্রসঙ্গ ও ফরম্যাট","শুধু একটি শব্দ","ভুল তথ্য"], 1],
+      ["AI-এর উত্তর যাচাই করা কেন জরুরি?", ["AI সবসময় ঠিক","AI ভুল তথ্য বানাতে পারে","যাচাই লাগে না","শুধু ছবির জন্য"], 1],
+      ["Machine Learning-এ মডেল শেখে কী থেকে?", ["ডেটা থেকে","ঘুম থেকে","বিদ্যুৎ থেকে","কাগজ থেকে"], 0],
+      ["কোনটি AI-এর ব্যবহার?", ["ছবি চেনা","ভাষা অনুবাদ","সুপারিশ ব্যবস্থা","সবগুলো"], 3],
+      ["প্রম্পটে ‘step by step’ বললে কী হয়?", ["উত্তর ধাপে ধাপে আসে","AI বন্ধ হয়","দাম বাড়ে","ছবি আসে"], 0],
+      ["AI দিয়ে অন্যের লেখা নিজের বলে চালানো কেমন?", ["ঠিক","অনৈতিক/প্লেজিয়ারিজম","বাধ্যতামূলক","স্মার্ট কাজ"], 1],
+      ["Neural network অনুপ্রাণিত কোনটি থেকে?", ["গাছ","মানুষের মস্তিষ্ক","নদী","পাহাড়"], 1],
+      ["AI টুলে ব্যক্তিগত পাসওয়ার্ড দেওয়া উচিত?", ["হ্যাঁ","না, কখনোই নয়","মাঝে মাঝে","বন্ধুকে দিয়ে"], 1]
+    ],
+    "ড্রয়িং": [
+      ["প্রাথমিক রঙ কোনগুলো?", ["লাল, নীল, হলুদ","সবুজ, বেগুনি, কমলা","কালো, সাদা, ধূসর","গোলাপি, বাদামি, সোনালি"], 0],
+      ["লাল + হলুদ মেশালে কোন রঙ হয়?", ["সবুজ","কমলা","বেগুনি","বাদামি"], 1],
+      ["ছবিতে গভীরতা বোঝাতে কোনটি ব্যবহৃত হয়?", ["Perspective","শুধু রঙ","ফ্রেম","স্বাক্ষর"], 0],
+      ["স্কেচের জন্য সবচেয়ে উপযোগী কোনটি?", ["HB পেন্সিল","মার্কার","তুলি","চক"], 0],
+      ["আলো-ছায়া বোঝাতে কোনটি জরুরি?", ["Shading","শুধু আউটলাইন","রঙের নাম","কাগজের দাম"], 0],
+      ["মানুষের মুখ আঁকতে অনুপাতের নিয়ম কোনটি?", ["চোখ মুখের মাঝামাঝি","চোখ একদম উপরে","নাক কপালে","কান নেই"], 0],
+      ["Watercolor-এ রঙ হালকা করতে কী মেশানো হয়?", ["তেল","পানি","আঠা","বালি"], 1],
+      ["কোনটি উষ্ণ রঙ?", ["নীল","লাল","সবুজ","বেগুনি"], 1],
+      ["ছবি আঁকার আগে হালকা রেখায় আকৃতি ধরাকে কী বলে?", ["স্কেচ/খসড়া","ফ্রেমিং","মাউন্টিং","প্রিন্টিং"], 0],
+      ["রঙের চাকায় লালের বিপরীত রঙ কোনটি?", ["হলুদ","সবুজ","নীল","কমলা"], 1]
+    ],
+    "স্পোকেন": [
+      ["'How are you?' — সেরা উত্তর কোনটি?", ["I am fine, thank you","Yes","Yesterday","Blue"], 0],
+      ["'I ___ from Bangladesh.'", ["is","am","are","be"], 1],
+      ["দোকানে দাম জিজ্ঞেস করতে কোনটি বলবেন?", ["How much is it?","Where is it?","Who is it?","When is it?"], 0],
+      ["'Thank you very much' উত্তরে কোনটি?", ["You're welcome","Goodbye","Sorry","Please"], 0],
+      ["'I want to ___ English.'", ["learn","learning","learns","learned yesterday"], 0],
+      ["ফোনে নিজের পরিচয় দিতে কোনটি?", ["This is Rahim speaking","I am Rahim speak","Me Rahim","Rahim is speak"], 0],
+      ["'Can you help me?' অর্থ কী?", ["আপনি কি আমাকে সাহায্য করতে পারেন?","আপনি কোথায়?","আপনি কেমন?","আপনি কে?"], 0],
+      ["উচ্চারণ অনুশীলনের সেরা উপায় কোনটি?", ["শুনে জোরে বলা","শুধু পড়া","চুপ থাকা","লেখা মুখস্থ"], 0],
+      ["'See you tomorrow' অর্থ কী?", ["আগামীকাল দেখা হবে","বিদায় চিরদিনের","আজ দেখা হবে","পরে ফোন করো"], 0],
+      ["কথা বলতে ভুল হলে কী করবেন?", ["থেমে যাওয়া","চালিয়ে যাওয়া ও শেখা","লজ্জায় চুপ","অন্য ভাষায় বলা"], 1]
+    ],
+    "কম্পিউটার": [
+      ["CPU-এর পূর্ণরূপ কোনটি?", ["Central Processing Unit","Computer Personal Unit","Central Program Utility","Core Processing Utility"], 0],
+      ["কোনটি ইনপুট ডিভাইস?", ["মনিটর","কীবোর্ড","প্রিন্টার","স্পিকার"], 1],
+      ["1 KB = কত বাইট (প্রচলিত)?", ["১০০","৫১২","১০২৪","১০০০০"], 2],
+      ["ইন্টারনেটে ওয়েবসাইটের ঠিকানাকে কী বলে?", ["URL","CPU","RAM","USB"], 0],
+      ["MS Excel-এ যোগের ফর্মুলা কোনটি?", ["=ADD(A1:A5)","=SUM(A1:A5)","SUM A1","=PLUS(A1)"], 1],
+      ["কোনটি অপারেটিং সিস্টেম?", ["Windows","MS Word","Chrome","Photoshop"], 0],
+      ["শক্তিশালী পাসওয়ার্ড কোনটি?", ["123456","password","Rahim@2026#","rahim"], 2],
+      ["ফাইল কপি করার শর্টকাট কোনটি?", ["Ctrl+C","Ctrl+V","Ctrl+X","Ctrl+Z"], 0],
+      ["RAM-এর কাজ কোনটি?", ["স্থায়ী সংরক্ষণ","চলমান প্রোগ্রামের অস্থায়ী মেমরি","ছবি ছাপানো","ইন্টারনেট সংযোগ"], 1],
+      ["ভাইরাস থেকে বাঁচতে কোনটি জরুরি?", ["অজানা লিংকে ক্লিক","অ্যান্টিভাইরাস ও হালনাগাদ","পাসওয়ার্ড শেয়ার","সব ডাউনলোড"], 1]
+    ]
+  };
+  function skillResults() { return lsJ("ot-skill-tests-" + (user ? user.id : "guest"), {}); }
+  function skillPassed(cat) {
+    var r = skillResults()[cat];
+    return !!(r && r.passed);
+  }
+  function skillBadgeHtml(g) {
+    var sp = g.skill_pass;
+    if (!sp && user && g.teacher_id === user.id) {
+      var r = skillResults()[g.category];
+      if (r && r.passed) sp = { subject: g.category, pct: Math.round(r.score / r.total * 100) };
+    }
+    if (!sp) return "";
+    return ' <span class="gig-ver" title="বিষয় স্কিল টেস্টে পাস">🎓 ' + escHtml(sp.subject || g.category || "") + " স্কিল টেস্ট পাস " + bn(sp.pct || 70) + "%</span>";
+  }
+  function validVideoUrl(v) {
+    v = String(v || "").trim();
+    return /^(https?:\/\/)?(www\.)?(youtube\.com\/(watch\?v=|shorts\/|embed\/)|youtu\.be\/|vimeo\.com\/)\S+$/i.test(v) || /^https?:\/\/\S+\.mp4(\?\S*)?$/i.test(v);
+  }
+  function shuffleArr(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
   function teacherTestPanel(c) {
-    noteBox(c, "শিক্ষক যাচাই পরীক্ষা: ১০টি প্রশ্ন, পাস করতে কমপক্ষে ৮টি সঠিক। পাস করলে ‘যাচাইকৃত’ ব্যাজের অনুরোধ যাবে — চূড়ান্ত অনুমোদন অ্যাডমিন দেবেন, পরিচয় যাচাই ছাড়া ব্যাজ চালু হয় না।");
+    noteBox(c, "🎓 বিষয়ভিত্তিক স্কিল টেস্ট: প্রতি বিষয়ে ১০টি MCQ, পাস করতে কমপক্ষে ৭০% (৭/১০)। " +
+      "যে বিষয়ে পাস করবেন শুধু সেই বিষয়ের গিগ প্রকাশ করা যাবে। Anti-AI ব্যবস্থা: প্রতি প্রশ্নে মাত্র ৩০ সেকেন্ড, প্রশ্ন ও অপশনের ক্রম এলোমেলো, " +
+      "পরীক্ষার সময় ক্যামেরা প্রিভিউ চালু রাখতে হবে (ছবি শুধু আপনার পর্দায় — রেকর্ড বা আপলোড হয় না), ট্যাব বদলালে গণনা হবে। " +
+      "এরপর ৫ মিনিটের লাইভ ডেমো ক্লাসে অ্যাডমিন নিজে পড়ানো দেখে তবেই ‘যাচাইকৃত’ ব্যাজ দেবেন।");
     var form = el("div", "grid"); c.appendChild(form);
-    var nameIn = field(form, "শিক্ষকের নাম", "text", displayName || "");
-    var start = el("button", "btn", "✅ যাচাই পরীক্ষা শুরু করুন"); start.style.marginTop = "10px"; c.appendChild(start);
+    var subjSel = selectField(form, "বিষয় নির্বাচন করুন", Object.keys(SKILL_BANK));
+    if (prof && prof.main_subject && SKILL_BANK[prof.main_subject]) subjSel.value = prof.main_subject;
+    var prevBox = el("div"); c.appendChild(prevBox);
+    function paintPrev() {
+      var all = skillResults(), keys = Object.keys(all);
+      prevBox.innerHTML = keys.length
+        ? "<h3>আমার স্কিল টেস্টের ফল</h3>" + keys.map(function (k) {
+            var r = all[k];
+            return "<p class='note'>" + (r.passed ? "✅" : "❌") + " " + k + ": " + bn(r.score) + "/" + bn(r.total) +
+              " (" + bn(Math.round(r.score / r.total * 100)) + "%) — " + (r.passed ? "পাস, এই বিষয়ে গিগ প্রকাশ করা যাবে" : "পাস হয়নি, আবার চেষ্টা করুন") + "</p>";
+          }).join("")
+        : "<p class='note'>এখনো কোনো স্কিল টেস্ট দেননি।</p>";
+    }
+    paintPrev();
+    var camBox = el("div"); camBox.style.marginTop = "12px"; c.appendChild(camBox);
+    var start = el("button", "btn", "🎓 স্কিল টেস্ট শুরু করুন"); start.style.marginTop = "10px"; c.appendChild(start);
     var box = el("div"); box.style.marginTop = "14px"; c.appendChild(box);
-    var prev = lsGet("ot-teacher-test", null);
-    if (prev) c.appendChild(el("p", "note", "আগের ফল: " + bn(prev.score) + "/" + bn(prev.total) + " — " + (prev.passed ? "পাস ✅ (ব্যাজের অনুরোধ পাঠানো হয়েছে)" : "পাস হয়নি, আবার চেষ্টা করুন")));
-    start.onclick = function () {
-      if (!nameIn.value.trim()) return toast("শিক্ষকের নাম দিন।");
-      mcqRunner(box, TEACHER_TEST, 10, function (score, total, secs, answers) {
-        var passed = score >= 8;
-        var entry = { name: nameIn.value.trim(), score: score, total: total, passed: passed, created_at: new Date().toISOString() };
-        lsSet("ot-teacher-test", entry);
-        if (user) sbInsert("teacher_tests", { teacher_id: user.id, teacher_name: entry.name, score: score, total: total, passed: passed, status: passed ? "badge_requested" : "failed" });
-        resultSheet(box, TEACHER_TEST, answers, score, secs);
-        toast(passed ? "পাস করেছেন ✅ ব্যাজের অনুরোধ গেছে, অ্যাডমিন অনুমোদন দেবেন।" : "পাস হয়নি — আবার চেষ্টা করুন।");
+    start.onclick = async function () {
+      var subject = subjSel.value, bank = SKILL_BANK[subject];
+      if (!bank) return toast("বিষয় নির্বাচন করুন।");
+      start.disabled = true;
+      var stream = null, cameraOn = false;
+      camBox.innerHTML = "<p class='note'>📷 ক্যামেরা চালু করা হচ্ছে — পরীক্ষার সময় নিজের মুখ দেখা যাবে (রেকর্ড/আপলোড হয় না)।</p>";
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        cameraOn = true;
+        camBox.innerHTML = "";
+        var vid = document.createElement("video");
+        vid.autoplay = true; vid.muted = true; vid.playsInline = true; vid.srcObject = stream;
+        vid.style.cssText = "width:180px;border-radius:12px;border:2px solid var(--pr,#0b7a4b)";
+        camBox.appendChild(vid);
+        camBox.appendChild(el("p", "note", "📷 ক্যামেরা চালু আছে — প্রিভিউ শুধু আপনার পর্দায়, কোথাও পাঠানো বা রেকর্ড করা হচ্ছে না।"));
+      } catch (e) {
+        camBox.innerHTML = "<p class='note'>⚠️ ক্যামেরা চালু হয়নি (অনুমতি দেননি বা ক্যামেরা নেই)। পরীক্ষা দেওয়া যাবে, তবে ফলে ‘ক্যামেরা বন্ধ’ লেখা থাকবে এবং ডেমো ক্লাসে অ্যাডমিন যাচাই করবেন।</p>";
+      }
+      var qs = shuffleArr(bank).map(function (q) {
+        var opts = shuffleArr(q[1].map(function (o, i) { return { t: o, ok: i === q[2] }; }));
+        return { q: q[0], o: opts.map(function (x) { return x.t; }), a: opts.findIndex(function (x) { return x.ok; }) };
       });
+      var idx = 0, answers = {}, tabSwitches = 0, finished = false, timerInt = null, t0 = Date.now();
+      function onVis() { if (document.hidden && !finished) { tabSwitches++; } }
+      document.addEventListener("visibilitychange", onVis);
+      function cleanup() {
+        finished = true;
+        if (timerInt) clearInterval(timerInt);
+        document.removeEventListener("visibilitychange", onVis);
+        if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+        start.disabled = false;
+      }
+      function finish() {
+        if (finished) return;
+        var score = 0;
+        qs.forEach(function (q, i) { if (answers[i] === q.a) score++; });
+        var passed = score >= Math.ceil(qs.length * 0.7);
+        var entry = { subject: subject, score: score, total: qs.length, passed: passed,
+          camera_on: cameraOn, tab_switches: tabSwitches, seconds: Math.round((Date.now() - t0) / 1000),
+          created_at: new Date().toISOString() };
+        var all = skillResults();
+        if (!all[subject] || score >= all[subject].score) all[subject] = entry;
+        lsS("ot-skill-tests-" + (user ? user.id : "guest"), all);
+        if (user) {
+          var row = { teacher_id: user.id, teacher_name: displayName, subject: subject, score: score,
+            total: qs.length, passed: passed, status: passed ? "skill_passed" : "failed",
+            camera_on: cameraOn, tab_switches: tabSwitches };
+          sbInsert("teacher_tests", row).then(function (ok) {
+            if (!ok) sbInsert("teacher_tests", { teacher_id: user.id, teacher_name: displayName,
+              score: score, total: qs.length, passed: passed, status: passed ? "skill_passed" : "failed" });
+          });
+        }
+        cleanup();
+        box.innerHTML = "";
+        box.appendChild(el("h3", "", (passed ? "✅ পাস করেছেন" : "❌ পাস হয়নি") + " — " + subject + ": " + bn(score) + "/" + bn(qs.length) +
+          " (" + bn(Math.round(score / qs.length * 100)) + "%)"));
+        box.appendChild(el("p", "note", passed
+          ? "🎓 এই বিষয়ে গিগ প্রকাশের স্কিল শর্ত পূরণ হয়েছে। ID যাচাই ও ভিডিও পরিচিতি থাকলে গিগ প্রকাশ করা যাবে।"
+          : "পাস করতে কমপক্ষে ৭/১০ লাগবে। পড়ে আবার চেষ্টা করুন — প্রশ্নের ক্রম প্রতিবার বদলে যাবে।"));
+        box.appendChild(el("p", "note", "ক্যামেরা: " + (cameraOn ? "চালু ছিল ✅" : "বন্ধ ছিল ⚠️") + " • ট্যাব বদল: " + bn(tabSwitches) + " বার • সময়: " + bn(entry.seconds) + " সেকেন্ড"));
+        resultSheet(box, qs, answers, score, entry.seconds);
+        paintPrev();
+        toast(passed ? "স্কিল টেস্টে পাস ✅" : "পাস হয়নি — আবার চেষ্টা করুন।");
+      }
+      function showQ() {
+        if (idx >= qs.length) return finish();
+        var q = qs[idx], left = 30;
+        box.innerHTML = "";
+        var head = el("p", "", "");
+        head.innerHTML = "<strong>প্রশ্ন " + bn(idx + 1) + "/" + bn(qs.length) + "</strong> • " + subject +
+          " • ⏳ বাকি: <strong id='skillTimer'>" + bn(left) + "</strong> সেকেন্ড" +
+          (tabSwitches ? " • ⚠️ ট্যাব বদল: " + bn(tabSwitches) + " বার" : "");
+        box.appendChild(head);
+        var bar = el("div"); bar.style.cssText = "height:8px;background:var(--bd,#ddd);border-radius:99px;overflow:hidden;margin:8px 0";
+        var fill = el("div"); fill.style.cssText = "height:100%;width:100%;background:var(--pr,#0b7a4b);transition:width 1s linear";
+        bar.appendChild(fill); box.appendChild(bar);
+        box.appendChild(el("p", "", q.q));
+        q.o.forEach(function (opt, j) {
+          var b = el("button", "btn ghost mcq-opt", bn(j + 1) + ") " + opt);
+          b.style.display = "block"; b.style.margin = "6px 0"; b.style.textAlign = "left";
+          b.onclick = function () { answers[idx] = j; idx++; showQ(); };
+          box.appendChild(b);
+        });
+        box.appendChild(el("p", "note", "উত্তরে চাপ দিলেই পরের প্রশ্ন। ৩০ সেকেন্ড শেষ হলে নিজে নিজে পরের প্রশ্নে যাবে (উত্তর না দিলে ভুল ধরা হবে)।"));
+        if (timerInt) clearInterval(timerInt);
+        timerInt = setInterval(function () {
+          left--;
+          var t = box.querySelector("#skillTimer"); if (t) t.textContent = bn(Math.max(0, left));
+          fill.style.width = Math.max(0, left / 30 * 100) + "%";
+          if (left <= 0) { idx++; showQ(); }
+        }, 1000);
+      }
+      showQ();
     };
-    localNote3(c);
+    noteBox(c, "ফল এই ডিভাইসে ও সার্ভারে (teacher_tests) সংরক্ষিত হয়; বিষয়ভিত্তিক ফল সার্ভারে রাখতে new_features15.sql চালান।");
   }
 
   function makeupPanel(c) {
@@ -4284,7 +4954,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     ["audiobook", "🔊 বইয়ের অডিও পাঠ", "শুনে শুনে বই পড়ুন", audioBookPanel],
     ["reportcard", "📄 মাসিক রিপোর্ট কার্ড", "অভিভাবকের জন্য PDF রিপোর্ট", reportCardPanel],
     ["points", "⭐ ব্যাজ ও পয়েন্ট", "পয়েন্ট জমিয়ে ব্যাজ জিতুন", pointsPanel],
-    ["teachertest", "✅ শিক্ষক যাচাই পরীক্ষা", "পাস করলেই যাচাইকৃত ব্যাজের অনুরোধ", teacherTestPanel],
+    ["teachertest", "🎓 বিষয় স্কিল টেস্ট", "বিষয়ভিত্তিক MCQ — ৭০% পাস করলেই ওই বিষয়ে গিগ প্রকাশ", teacherTestPanel],
     ["makeup", "🔁 মেকআপ ক্লাস", "মিস ক্লাস পরে পুষিয়ে নিন", makeupPanel],
     ["sibling", "👨‍👩‍👧‍👦 ভাইবোন ছাড়", "এক পরিবারে ছাড়ের হিসাব", siblingPanel],
     ["seasonal", "🌙 রমজান/ঈদ স্পেশাল", "মৌসুমি স্পেশাল কোর্স", seasonalPanel],
@@ -5642,8 +6312,15 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
         var res = await Promise.all([
           db.from("gigs").select("*").eq("status","active").order("created_at",{ascending:false}).limit(200),
           db.from("profiles").select("id,full_name,role,district,verification_status,profile_photo").eq("role","teacher").limit(200),
-          db.from("reviews").select("*").limit(500)
+          db.from("reviews").select("*").limit(500),
+          db.from("teacher_tests").select("*").eq("passed", true).limit(500)
         ]);
+        var skillBy = {};
+        ((res[3] && res[3].data) || []).forEach(function (t) {
+          if (!t.subject) return;
+          var k = t.teacher_id + "|" + t.subject, pct = t.total ? Math.round(t.score / t.total * 100) : 70;
+          if (!skillBy[k] || pct > skillBy[k].pct) skillBy[k] = { subject: t.subject, pct: pct };
+        });
         (res[1].data||[]).forEach(function(p){ gigTeachers[p.id] = p; });
         try {
           var pr2 = await db.from("profiles").select("id,last_seen,response_time").eq("role","teacher").limit(200);
@@ -5663,6 +6340,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
             r.response_time = r.response_time || t.response_time || "";
             r.district = r.district || t.district || "";
             r.verified = t.verification_status === "verified";
+            r.skill_pass = skillBy[r.teacher_id + "|" + r.category] || null;
             if (pkBy[r.id]) r.packages = pkBy[r.id].sort(function(a,b){return (a.price||0)-(b.price||0);});
             byId[r.id] = gigNorm(r);
           });
@@ -5713,7 +6391,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     d.innerHTML = '<button type="button" class="fav-btn'+(isFav(g)?" on":"")+'" aria-label="প্রিয় শিক্ষক" title="প্রিয় শিক্ষক">'+(isFav(g)?"♥":"♡")+'</button>'+
       (g.video_url?'<span class="vid-badge">▶ ভিডিও পরিচিতি</span>':"") + thumb +
       '<div class="gig-body"><div class="gig-teacher">'+gigAvatar(g,34)+
-      '<div><strong>'+escHtml(g.teacher_name||"শিক্ষক")+(g.verified?' <span class="gig-ver">✔ যাচাইকৃত</span>':"")+'</strong>'+
+      '<div><strong>'+escHtml(g.teacher_name||"শিক্ষক")+(g.verified?' <span class="gig-ver">✔ যাচাইকৃত</span>':"")+skillBadgeHtml(g)+'</strong>'+
       '<small>'+levelBadgeHtml(g)+(g.district?" • "+escHtml(g.district):"")+(g.gender==="female"?" • মহিলা শিক্ষিকা":"")+'</small></div></div>'+
       '<h3 class="gig-title">'+escHtml(g.title||"")+'</h3>'+
       '<p class="gig-meta">'+escHtml(g.category||"")+(g.class_level?" • "+escHtml(g.class_level):"")+" • "+(g.mode==="offline"?"অফলাইন":g.mode==="both"?"অনলাইন+অফলাইন":"অনলাইন")+'</p>'+
@@ -5789,7 +6467,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     var revs = gigReviews.filter(function(r){ return (r.teacher_id&&r.teacher_id===g.teacher_id)||r.teacher===g.teacher_name; });
     var m = gigModal(
       '<div class="gig-cover"></div><div class="gig-profhead">'+gigAvatar(g,84)+
-      "<div><h2>"+escHtml(g.teacher_name||"শিক্ষক")+(g.verified?' <span class="gig-ver">✔ যাচাইকৃত</span>':"")+"</h2>"+
+      "<div><h2>"+escHtml(g.teacher_name||"শিক্ষক")+(g.verified?' <span class="gig-ver">✔ যাচাইকৃত</span>':"")+skillBadgeHtml(g)+"</h2>"+
       '<p class="note">'+levelBadgeHtml(g)+" "+escHtml(gigStars(g))+"<br>"+escHtml(presenceText(g))+'</p></div>'+
       '<button class="btn ghost" id="profFavBtn" style="margin-left:auto">'+(isFav(g)?"♥ প্রিয়":"♡ প্রিয় করুন")+'</button></div>'+shareRow(g)+
       '<div class="kv"><span>সম্পন্ন অর্ডার</span><strong>'+bn(teacherDoneOrders(g))+'</strong></div>'+
@@ -5938,6 +6616,125 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       toast(ok ? "অর্ডার জমা হয়েছে — পেমেন্ট যাচাইয়ের পর শিক্ষক গ্রহণ করবেন।" : "অর্ডার এই ডিভাইসে জমা হয়েছে; সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন।");
     };
   }
+
+  async function demandPanel(c) {
+    c.innerHTML = "<p class='note'>চাহিদা হিসাব করা হচ্ছে...</p>";
+    await gigLoad(false);
+    var gigs = gigCache.filter(function (g) { return g.status === "active"; });
+    var ordersByGig = {}, viewsByGig = {};
+    if (db && gigs.length) {
+      try {
+        var res = await Promise.all([
+          db.from("orders").select("gig_id,status").limit(2000),
+          db.from("gig_views").select("gig_id,type").limit(5000)
+        ]);
+        ((res[0] && res[0].data) || []).forEach(function (o) {
+          if (o.status !== "cancelled") ordersByGig[o.gig_id] = (ordersByGig[o.gig_id] || 0) + 1;
+        });
+        ((res[1] && res[1].data) || []).forEach(function (v) {
+          var x = viewsByGig[v.gig_id] || (viewsByGig[v.gig_id] = { view: 0, click: 0, impression: 0 });
+          if (v.type === "click") x.click++; else if (v.type === "impression") x.impression++; else x.view++;
+        });
+      } catch (e) {}
+    }
+    var byCat = {};
+    gigs.forEach(function (g) {
+      var cat = g.category || "অন্যান্য";
+      var x = byCat[cat] || (byCat[cat] = { cat: cat, gigs: 0, min: 0, orders: 0, views: 0, clicks: 0, impressions: 0 });
+      x.gigs++;
+      var price = gigPrice(g);
+      if (price && (!x.min || price < x.min)) x.min = price;
+      x.orders += ordersByGig[g.id] || 0;
+      var v = viewsByGig[g.id] || { view: 0, click: 0, impression: 0 };
+      var local = gigStatLocal(g);
+      x.views += Math.max(v.view, gigViewCount(g));
+      x.clicks += Math.max(v.click, local.click || 0);
+      x.impressions += Math.max(v.impression, local.imp || 0);
+    });
+    var rows = Object.keys(byCat).map(function (k) {
+      var x = byCat[k];
+      x.score = x.orders * 10 + x.clicks * 2 + x.views + Math.round(x.impressions / 2) + x.gigs;
+      return x;
+    }).sort(function (a, b) { return b.score - a.score || b.gigs - a.gigs; });
+    c.innerHTML = "";
+    var grid = el("div", "gig-grid"); c.appendChild(grid);
+    if (!rows.length) {
+      GIG_CATS.slice(1).forEach(function (cat) {
+        var d = el("div", "card"); d.style.cursor = "pointer";
+        d.innerHTML = "<h3>" + (GIG_ICON[cat] || "📚") + " " + escHtml(cat) + "</h3>" +
+          "<p class='note'>এখনো এই বিষয়ে গিগ প্রকাশ হয়নি</p>" +
+          "<p><strong>দাম শিক্ষক অনুযায়ী</strong></p><p class='note'>শিক্ষক গিগ প্রকাশ করলে আসল শুরুর দাম এখানে দেখাবে।</p>";
+        d.onclick = function () { gigState.cat = cat; var mp = $("homeMarketplace"); if (mp) { marketplacePanel(mp); $("marketplace").scrollIntoView({ behavior: "smooth" }); } };
+        grid.appendChild(d);
+      });
+      c.appendChild(el("p", "note", "এখনো কোনো গিগ প্রকাশ হয়নি বলে দাম দেখানো হচ্ছে না — ভুয়া দাম দেওয়া হয় না। শিক্ষকরা গিগ প্রকাশ করলেই চাহিদা অনুযায়ী সাজানো তালিকা ও আসল শুরুর দাম আসবে।"));
+      return;
+    }
+    rows.slice(0, 8).forEach(function (x, i) {
+      var d = el("div", "card"); d.style.cursor = "pointer";
+      d.innerHTML = "<h3>" + (i === 0 ? "🔥 " : "") + (GIG_ICON[x.cat] || "📚") + " " + escHtml(x.cat) + "</h3>" +
+        "<p><strong>" + (x.min ? "শুরু " + tk(x.min) + "/মাস থেকে" : "দাম শিক্ষক অনুযায়ী") + "</strong></p>" +
+        "<p class='note'>🛍️ গিগ: " + bn(x.gigs) + "টি • 📦 অর্ডার: " + bn(x.orders) + "টি<br>" +
+        "👁️ ভিউ: " + bn(x.views) + " • 🖱️ ক্লিক: " + bn(x.clicks) + "<br>" +
+        "🔥 চাহিদা স্কোর: <strong>" + bn(x.score) + "</strong> <small>(অর্ডার×১০ + ক্লিক×২ + ভিউ + ইমপ্রেশন÷২)</small></p>";
+      d.onclick = function () { gigState.cat = x.cat; var mp = $("homeMarketplace"); if (mp) { marketplacePanel(mp); $("marketplace").scrollIntoView({ behavior: "smooth" }); } };
+      grid.appendChild(d);
+    });
+  }
+  async function wantedPanel(c) {
+    c.innerHTML = "<p class='note'>পোস্ট লোড হচ্ছে...</p>";
+    var posts = [], feed = [];
+    if (db) {
+      try {
+        var res = await Promise.all([
+          db.from("tuition_posts").select("*").eq("status", "published").order("created_at", { ascending: false }).limit(12),
+          db.from("posts").select("*").eq("tag", "শিক্ষক চাই").order("created_at", { ascending: false }).limit(12)
+        ]);
+        posts = (res[0] && res[0].data) || [];
+        feed = (res[1] && res[1].data) || [];
+      } catch (e) {}
+    }
+    c.innerHTML = "";
+    if (!posts.length && !feed.length) {
+      c.appendChild(el("div", "empty", "এখনো কোনো অভিভাবক শিক্ষক চেয়ে পোস্ট করেননি। অভিভাবক পোস্ট করলেই এখানে বিষয়, ক্লাস, বাজেট ও জেলাসহ দেখাবে।"));
+      var cta = el("button", "btn", "অভিভাবক হিসেবে শিক্ষক চেয়ে পোস্ট করুন");
+      cta.style.marginTop = "12px";
+      cta.onclick = function () { if (user && role === "parent") { show("dashboard"); render("newpost"); } else openModal("register", "parent"); };
+      c.appendChild(cta);
+      return;
+    }
+    var grid = el("div", "gig-grid"); c.appendChild(grid);
+    function applyBtn() {
+      var b = el("button", "btn", "✋ শিক্ষক হিসেবে আবেদন করুন"); b.style.marginTop = "10px";
+      b.onclick = function () {
+        if (user && role === "teacher") { show("dashboard"); render("find"); }
+        else if (user) toast("আবেদন করতে শিক্ষক অ্যাকাউন্ট লাগবে।");
+        else openModal("register", "teacher");
+      };
+      return b;
+    }
+    posts.forEach(function (p) {
+      var d = el("div", "card");
+      d.innerHTML = "<h3>📣 " + escHtml(p.title || "শিক্ষক চাই") + "</h3>" +
+        "<p class='note'>📚 বিষয়: " + escHtml((p.subjects && p.subjects.length) ? p.subjects.join(", ") : "উল্লেখ নেই") +
+        "<br>🎓 ক্লাস: " + escHtml(p.class_level || "উল্লেখ নেই") +
+        "<br>💰 বাজেট: <strong>" + (p.monthly_fee ? tk(p.monthly_fee) + "/মাস" : "আলোচনা সাপেক্ষে") + "</strong>" +
+        "<br>📍 জেলা: " + escHtml([p.district, p.upazila, p.area].filter(Boolean).join(", ") || "উল্লেখ নেই") +
+        (p.days_per_week ? "<br>🗓️ সপ্তাহে " + bn(p.days_per_week) + " দিন" : "") +
+        (p.tuition_type ? " • " + (p.tuition_type === "online" ? "অনলাইন" : "সরাসরি (বাসায়)") : "") + "</p>" +
+        (p.description ? "<p class='note'>" + escHtml(String(p.description).slice(0, 180)) + "</p>" : "");
+      d.appendChild(applyBtn());
+      grid.appendChild(d);
+    });
+    feed.forEach(function (p) {
+      var d = el("div", "card");
+      d.innerHTML = "<h3>📣 শিক্ষক চাই</h3><p class='note'>👤 " + escHtml(p.author || "অভিভাবক") + "</p>" +
+        "<p>" + escHtml(String(p.text || "").slice(0, 240)) + "</p>" +
+        "<p class='note'>বিষয়/ক্লাস/বাজেট পোস্টের লেখায় দেখুন।</p>";
+      d.appendChild(applyBtn());
+      grid.appendChild(d);
+    });
+  }
   function marketplacePanel(c, inDash) {
     c.innerHTML = "";
     var wrap = el("div","gig-market"); c.appendChild(wrap);
@@ -6078,7 +6875,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       '<div class="gig-filters"><div><label>জেলা</label><input id="ggDistrict" value="'+escHtml(g.district||(prof&&prof.district)||"")+'"></div>'+
       '<div><label>মাধ্যম</label><select id="ggMode"><option value="online">অনলাইন</option><option value="offline">অফলাইন</option><option value="both">অনলাইন+অফলাইন</option></select></div>'+
       '<div><label>শিক্ষক</label><select id="ggGender"><option value="">বলতে চাই না</option><option value="female">মহিলা শিক্ষিকা</option><option value="male">পুরুষ শিক্ষক</option></select></div></div>'+
-      '<label>ভিডিও পরিচিতির লিংক (YouTube / Vimeo / MP4 — ঐচ্ছিক)</label><input id="ggVideo" type="url" value="'+escHtml(g.video_url||"")+'" placeholder="https://www.youtube.com/watch?v=...">'+
+      '<label>ভিডিও পরিচিতির লিংক (YouTube / Vimeo / MP4 — গিগ প্রকাশে বাধ্যতামূলক)</label><input id="ggVideo" type="url" value="'+escHtml(g.video_url||"")+'" placeholder="https://www.youtube.com/watch?v=...">'+
       '<label>সাধারণত কতক্ষণে সাড়া দেন?</label><select id="ggResp"><option value="">বলতে চাই না</option>'+["১ ঘণ্টার মধ্যে","কয়েক ঘণ্টার মধ্যে","১ দিনের মধ্যে","২-৩ দিনের মধ্যে"].map(function(x){return '<option'+(g.response_time===x?" selected":"")+'>'+x+'</option>';}).join("")+'</select>'+
       '<label>থাম্বনেইল ছবি (সর্বোচ্চ ৭০০KB)</label><input id="ggThumb" type="file" accept="image/*"><div id="ggThumbPrev">'+(g.thumbnail?'<img loading="lazy" decoding="async" class="gig-gallery" src="'+escHtml(g.thumbnail)+'">':"")+"</div>"+
       pkgs.slice(0,3).map(function(p,i){
@@ -6122,6 +6919,13 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
         video_url:c.querySelector("#ggVideo").value.trim(), response_time:c.querySelector("#ggResp").value,
         faq:c.querySelector("#ggFaq").value.split("\n").map(function(l){ var p=l.split("|"); return p.length>1?{q:p[0].trim(),a:p.slice(1).join("|").trim()}:null; }).filter(Boolean),
         status:(edit&&edit.status)||"active", created_at:(edit&&edit.created_at)||new Date().toISOString() };
+      var draftReasons = [];
+      if (gig.status === "active") {
+        if (!(await teacherVerifiedFresh())) draftReasons.push("ID যাচাই সম্পন্ন হয়নি (প্রোফাইল থেকে NID+সেলফি+ঠিকানা প্রমাণ+OTP+ডেমো)");
+        if (!skillPassed(gig.category)) draftReasons.push("“" + gig.category + "” বিষয়ে স্কিল টেস্টে ৭০% পাস হয়নি (🎓 বিষয় স্কিল টেস্ট মেনু)");
+        if (!validVideoUrl(gig.video_url)) draftReasons.push("ভিডিও পরিচিতির সঠিক লিংক নেই (YouTube/Vimeo/MP4)");
+        if (draftReasons.length) gig.status = "paused";
+      }
       if (gig.status === "active") {
         var activeMine = myGigsMerged().filter(function(x){ return x.status==="active" && x.id !== gig.id; });
         var limInfo = mySellerInfo();
@@ -6147,7 +6951,8 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
         }
       }
       gigLoaded = false;
-      toast(ok ? "গিগ প্রকাশিত হয়েছে — সবাই দেখতে পাবেন।" : "গিগ এই ডিভাইসে প্রকাশিত হয়েছে; সার্ভার টেবিল (new_features9.sql) চালালে সব ডিভাইসে দেখাবে।");
+      if (draftReasons.length) toast("গিগ খসড়া (বিরত) হিসেবে সংরক্ষিত হয়েছে — প্রকাশ করা যায়নি: " + draftReasons.join("; ") + "। শর্ত পূরণ করে “আবার প্রকাশ করুন” চাপুন।");
+      else toast(ok ? "গিগ প্রকাশিত হয়েছে — সবাই দেখতে পাবেন।" : "গিগ এই ডিভাইসে প্রকাশিত হয়েছে; সার্ভার টেবিল (new_features9.sql) চালালে সব ডিভাইসে দেখাবে।");
       render("gigs");
     };
   }
@@ -6162,6 +6967,14 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
       '<div id="sellerLevel" class="level-box"></div>'+
       '<div id="sellerStats" class="gig-filters" style="margin:12px 0"></div>';
     paintSellerLevel(c);
+    if (!prof || prof.verification_status !== "verified") {
+      var warn = el("div", "msg er", "🛡️ গিগ প্রকাশের আগে ID যাচাই (NID সামনে-পেছনে, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট, মোবাইল OTP, ৫ মিনিটের লাইভ ডেমো) সম্পন্ন করে অ্যাডমিনের অনুমোদন লাগবে। এছাড়া প্রতি বিষয়ে স্কিল টেস্টে ৭০% পাস ও ভিডিও পরিচিতি বাধ্যতামূলক। শর্ত পূরণ না হলে গিগ খসড়া হিসেবে থাকবে।");
+      c.appendChild(warn);
+      var wb = el("div"); wb.style.margin = "8px 0";
+      var b1 = el("button", "btn ghost", "🛡️ ID যাচাই করুন (প্রোফাইল)"); b1.onclick = function () { render("profile"); };
+      var b2 = el("button", "btn ghost", "🎓 স্কিল টেস্ট দিন"); b2.style.marginLeft = "8px"; b2.onclick = function () { render("skilltest"); };
+      wb.appendChild(b1); wb.appendChild(b2); c.appendChild(wb);
+    }
     var formBox = el("div"); c.appendChild(formBox);
     gigForm(formBox, null);
     var listBox = el("div"); listBox.style.marginTop = "24px"; c.appendChild(listBox);
@@ -6189,6 +7002,13 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
           bEdit.onclick = function(){ gigForm(formBox, gigNorm(JSON.parse(JSON.stringify(g)))); formBox.scrollIntoView({behavior:"smooth"}); };
           var bPause = el("button","btn ghost", g.status==="active"?"বিরত রাখুন":"আবার প্রকাশ করুন");
           bPause.onclick = async function(){
+            if (g.status !== "active") {
+              var reasons = [];
+              if (!(await teacherVerifiedFresh())) reasons.push("ID যাচাই সম্পন্ন হয়নি");
+              if (!skillPassed(g.category)) reasons.push("“" + g.category + "” স্কিল টেস্টে ৭০% পাস হয়নি");
+              if (!validVideoUrl(g.video_url)) reasons.push("ভিডিও পরিচিতির লিংক নেই");
+              if (reasons.length) return toast("গিগ প্রকাশ করা যাবে না: " + reasons.join("; ") + "। প্রোফাইল ও 🎓 বিষয় স্কিল টেস্ট মেনু থেকে পূরণ করুন।");
+            }
             var pInfo = mySellerInfo();
             if (g.status!=="active" && myGigsMerged().filter(function(x){return x.status==="active";}).length >= pInfo.gigLimit)
               return toast("আপনার লেভেল "+pInfo.level.label+" — সর্বোচ্চ "+bn(pInfo.gigLimit)+"টি সক্রিয় গিগ রাখা যায়। আগে একটি গিগ বিরত রাখুন বা লেভেল বাড়ান। এখন "+bn(pInfo.gigLimit)+"/"+bn(pInfo.gigLimit)+"টি সক্রিয়।");
@@ -7933,6 +8753,7 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   LOAD.paysettings = function(c){ paySettingsPanel(c); };
 
   LOAD.market = function(c){ marketplacePanel(c, true); };
+  LOAD.skilltest = function(c){ teacherTestPanel(c); };
   LOAD.gigs = function(c){ gigManagePanel(c); };
   LOAD.orders = function(c){ ordersPanel(c); };
   LOAD.favorites = function(c){ favoritesPanel(c); };
@@ -7946,6 +8767,8 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
   function init() {
     fillSelect("sDistrict", DISTRICTS); fillSelect("sClass", CLASSES);
     lazyPanel("homeMarketplace", function(e){ marketplacePanel(e); });
+    lazyPanel("homeDemand", function(e){ demandPanel(e); });
+    lazyPanel("homeWanted", function(e){ wantedPanel(e); });
     heroSearchInit();
     idle(function(){ bellInit(); presenceInit(); digitalInit(); });
     lazyPanel("homeLibrary", libraryPanel); lazyPanel("homeQuran", quranPanel);
@@ -7973,6 +8796,32 @@ section.blk{content-visibility:auto;contain-intrinsic-size:auto 600px}img{max-wi
     };
     $("fgBtn").onclick = doForgot; $("rsBtn").onclick = doReset;
     $("lBtn").onclick = doLogin; $("rBtn").onclick = doRegister;
+    if ($("rDistrict")) DISTRICTS_ALL.forEach(function (d) { var o = document.createElement("option"); o.value = d; o.textContent = d; $("rDistrict").appendChild(o); });
+    try { var _refIn = localStorage.getItem("ot-ref-incoming"); if (_refIn && $("rReferral")) $("rReferral").value = _refIn; } catch (e) {}
+    function regRoleToggle() {
+      var isT = $("rRole") && $("rRole").value === "teacher";
+      if ($("rParentFields")) $("rParentFields").classList.toggle("hidden", !!isT);
+      if ($("rTeacherFields")) $("rTeacherFields").classList.toggle("hidden", !isT);
+    }
+    if ($("rRole")) { $("rRole").addEventListener("change", regRoleToggle); regRoleToggle(); }
+    if ($("rPhoto")) $("rPhoto").addEventListener("change", async function () {
+      var f = this.files && this.files[0]; regPhotoData = "";
+      if (!f) return;
+      if (f.size > 5 * 1024 * 1024) { msg("rMsg", "ছবি ৫ MB-এর বেশি হতে পারবে না।"); return; }
+      regPhotoData = await resizeImageFile(f, 600, 0.82);
+      $("rPhotoPrev").innerHTML = regPhotoData
+        ? '<img alt="প্রোফাইল ছবি" style="width:84px;height:84px;object-fit:cover;border-radius:50%;margin-top:8px" src="' + regPhotoData + '">'
+        : '<p class="note">ছবি পড়া যায়নি — অন্য ছবি দিন।</p>';
+    });
+    if ($("rOtpSend")) $("rOtpSend").onclick = function () { otpSend($("rPhone").value, $("rOtpNote")); };
+    if ($("rOtpVerify")) $("rOtpVerify").onclick = function () { otpVerify($("rPhone").value, $("rOtp").value, $("rOtpNote")); };
+    [["lGoogle","google","lMsg"],["lFacebook","facebook","lMsg"],["rGoogle","google","rMsg"],["rFacebook","facebook","rMsg"]].forEach(function (x) {
+      if ($(x[0])) $(x[0]).onclick = function () {
+        if (x[0].charAt(0) === "r" && (!$("rTerms") || !$("rTerms").checked))
+          return msg("rMsg", "আগে ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতিতে টিক দিন।");
+        oauthLogin(x[1], x[2]);
+      };
+    });
     if ($("fpBtn")) {
       $("fpBtn").onclick = doFingerprintLogin;
       var _pk = pkStored();
