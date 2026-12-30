@@ -5155,7 +5155,7 @@ body{top:0!important}
   /* ---- Fiverr-স্টাইল শিক্ষক গিগ মার্কেটপ্লেস ---- */
   var GIG_CATS = ["সব","গণিত","ইংরেজি","বিজ্ঞান","বাংলা","আরবি/কুরআন","SSC/HSC","BCS","ফ্রিল্যান্সিং","AI","ড্রয়িং","স্পোকেন","কম্পিউটার"];
   var GIG_ICON = {"গণিত":"➗","ইংরেজি":"🔤","বিজ্ঞান":"🔬","বাংলা":"📖","আরবি/কুরআন":"🕌","SSC/HSC":"🎓","BCS":"🏛️","ফ্রিল্যান্সিং":"💼","AI":"🤖","ড্রয়িং":"🎨","স্পোকেন":"🗣️","কম্পিউটার":"💻"};
-  var gigState = { q:"", cat:"সব", maxPrice:0, minRating:0, cls:"", district:"", mode:"", female:false, sort:"rel" };
+  var gigState = { q:"", cat:"সব", maxPrice:0, minRating:0, cls:"", district:"", mode:"", female:false, verifiedOnly:false, sort:"rel" };
   var gigCache = [], gigReviews = [], gigTeachers = {}, gigLoaded = false;
 
   function gigLocal() { return lsGet("ot-gigs", []); }
@@ -5249,6 +5249,7 @@ body{top:0!important}
     if (s.district && g.district !== s.district) return false;
     if (s.mode && g.mode && g.mode !== s.mode && g.mode !== "both") return false;
     if (s.female && g.gender !== "female") return false;
+    if (s.verifiedOnly && !g.verified) return false;
     if (s.q) {
       var hay = [g.title,g.teacher_name,g.category,g.subcategory,g.class_level,g.description,(g.tags||[]).join(" ")].join(" ").toLowerCase();
       var words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -5507,6 +5508,7 @@ body{top:0!important}
       '<select id="gfDistrict"><option value="">সব জেলা</option>'+districts.map(function(x){return '<option>'+escHtml(x)+"</option>";}).join("")+'</select>'+
       '<select id="gfMode"><option value="">অনলাইন/অফলাইন</option><option value="online">শুধু অনলাইন</option><option value="offline">শুধু অফলাইন</option></select>'+
       '<label class="gig-check"><input type="checkbox" id="gfFemale"> মহিলা শিক্ষিকা</label>'+
+      '<label class="gig-check"><input type="checkbox" id="gfVerified"> ✔ শুধু ভেরিফাইড শিক্ষক</label>'+
       '<select id="gfSort"><option value="rel">প্রাসঙ্গিক</option><option value="rating">রেটিং বেশি</option><option value="priceAsc">দাম কম থেকে বেশি</option><option value="priceDesc">দাম বেশি থেকে কম</option></select>'+
       '</div><p class="note" id="gigCount"></p><div class="gig-grid" id="gigGrid"></div>';
     var bar = wrap.querySelector("#gigCatBar");
@@ -5530,6 +5532,7 @@ body{top:0!important}
       gigState.district = wrap.querySelector("#gfDistrict").value;
       gigState.mode = wrap.querySelector("#gfMode").value;
       gigState.female = wrap.querySelector("#gfFemale").checked;
+      gigState.verifiedOnly = wrap.querySelector("#gfVerified").checked;
       gigState.sort = wrap.querySelector("#gfSort").value;
       draw();
     }
@@ -5540,6 +5543,7 @@ body{top:0!important}
     wrap.querySelector("#gfDistrict").value = gigState.district;
     wrap.querySelector("#gfMode").value = gigState.mode;
     wrap.querySelector("#gfFemale").checked = gigState.female;
+    wrap.querySelector("#gfVerified").checked = gigState.verifiedOnly;
     wrap.querySelector("#gfSort").value = gigState.sort;
     function draw() {
       var grid = wrap.querySelector("#gigGrid"); grid.innerHTML = "";
@@ -5551,7 +5555,7 @@ body{top:0!important}
         var tCount = Object.keys(gigTeachers).length;
         grid.innerHTML = '<div class="empty gig-empty">এই খোঁজে কোনো গিগ নেই।<br>'+
           (gigCache.filter(function(g){return g.status==="active";}).length
-            ? "ফিল্টার বদলে আবার দেখুন।"
+            ? (gigState.verifiedOnly ? "এখনো কোনো ভেরিফাইড শিক্ষকের গিগ নেই — ফিল্টার তুলে সব গিগ দেখুন।" : "ফিল্টার বদলে আবার দেখুন।")
             : "শিক্ষকরা এখনো গিগ প্রকাশ করেননি"+(tCount?" ("+bn(tCount)+" জন শিক্ষক নিবন্ধিত আছেন)":"")+"।")+
           '<br><button class="btn" id="gigCta" style="margin-top:12px">শিক্ষক হিসেবে গিগ প্রকাশ করুন</button></div>';
         var cta = grid.querySelector("#gigCta");
