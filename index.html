@@ -305,12 +305,14 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 </div></section>
 <section class="blk" id="unique"><div class="wrap">
   <h2>✨ আমাদের বিশেষ সুবিধা</h2>
-  <p class="sub">ফ্রি ট্রায়াল, রেকর্ডিং, রেজাল্ট ট্র্যাকার, SSC/HSC ব্যাচ, হিফজ ট্র্যাকার, সন্দেহ সমাধান, ভয়েস হোমওয়ার্ক, নোটিফিকেশন, গ্রুপ ব্যাচ, লাইভ রিভিশন, স্পোকেন ও ফ্রিল্যান্সিং কোর্স, স্টাডি প্ল্যানার, পরীক্ষা হল, ডেমো ক্লাস, অডিও পাঠ, রিপোর্ট কার্ড, ব্যাজ-পয়েন্ট, BCS/ব্যাংক প্রস্তুতিসহ ৩০টি বিশেষ সুবিধা — সব এক জায়গায়।</p>
+  <p class="sub">ফ্রি ট্রায়াল, রেকর্ডিং, রেজাল্ট ট্র্যাকার, SSC/HSC ব্যাচ, হিফজ ট্র্যাকার, সন্দেহ সমাধান, ভয়েস হোমওয়ার্ক, নোটিফিকেশন, গ্রুপ ব্যাচ, লাইভ রিভিশন, স্পোকেন ও ফ্রিল্যান্সিং কোর্স, স্টাডি প্ল্যানার, পরীক্ষা হল, ডেমো ক্লাস, অডিও পাঠ, রিপোর্ট কার্ড, ব্যাজ-পয়েন্ট, BCS/ব্যাংক প্রস্তুতি, লাইভ কুইজ, শিক্ষকের ক্যালেন্ডার, প্রশিক্ষণ ও বয়স্কদের কুরআন ব্যাচসহ ৩৪টি বিশেষ সুবিধা — সব এক জায়গায়।</p>
   <div id="homeUnique"></div>
   <h3 style="margin-top:26px">🚀 আরও সুবিধা</h3>
   <div id="homeMore"></div>
   <h3 style="margin-top:26px">🌟 আরও নতুন সুবিধা</h3>
   <div id="homeExtra"></div>
+  <h3 style="margin-top:26px">🎯 নতুন সুবিধা</h3>
+  <div id="homeNew3"></div>
 </div></section>
 <footer><div class="wrap">
   <div class="foot">
@@ -390,9 +392,9 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
   var CLASSES = ["ক্লাস ১–৫","ক্লাস ৬–৮","ক্লাস ৯–১০","একাদশ–দ্বাদশ","ভর্তি প্রস্তুতি","ইংরেজি মাধ্যম"];
 
   var MENUS = {
-    parent: [["overview","ড্যাশবোর্ড"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
+    parent: [["overview","ড্যাশবোর্ড"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
     admin: [["overview","ড্যাশবোর্ড"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
-    teacher: [["overview","ড্যাশবোর্ড"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
+    teacher: [["overview","ড্যাশবোর্ড"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
   };
   var EMPTY = {
     newpost: "টিউশন পোস্ট করার ফর্ম ডাটাবেস সংযোগের পর চালু হবে।",
@@ -3484,6 +3486,334 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 
 
 
+
+  /* ---- নতুন ৩টি ফিচার ---- */
+  function localNote4(c) { noteBox(c, "তথ্য এই ডিভাইসে সংরক্ষিত হচ্ছে। সবার ডিভাইসে একই তথ্য দেখাতে Supabase-এ new_features4.sql চালাতে হবে।"); }
+
+  /* ১. লাইভ কুইজ প্রতিযোগিতা */
+  function liveQuizPanel(c) {
+    noteBox(c, "সবাই একসঙ্গে লাইভ কুইজ খেলুন — নাম দিয়ে যোগ দিন, একে একে ১০টি প্রশ্ন, প্রতি প্রশ্নে ২০ সেকেন্ড। স্কোরবোর্ড লাইভ হালনাগাদ হয়; শেষে বিজয়ী ঘোষণা হবে। লিডারবোর্ডে শুধু আসল স্কোরই থাকে।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var nameIn = field(form, "আপনার নাম", "text", displayName || "");
+    var roomIn = field(form, "রুম কোড (ঐচ্ছিক)", "text", "যেমন: friday-quiz");
+    var start = el("button", "btn", "🎮 লাইভ কুইজে যোগ দিন ও শুরু করুন"); start.style.marginTop = "10px"; c.appendChild(start);
+    var box = el("div"); box.style.marginTop = "14px"; c.appendChild(box);
+    var board = el("div"); board.style.marginTop = "16px"; c.appendChild(board);
+    var scores = lsGet("ot-live-quiz", []);
+    function todayRows() {
+      var day = new Date().toISOString().slice(0, 10);
+      return scores.filter(function (x) { return String(x.created_at || "").slice(0, 10) === day; })
+        .sort(function (a, b) { return b.score - a.score || a.seconds - b.seconds; }).slice(0, 10);
+    }
+    function drawBoard() {
+      board.innerHTML = ""; board.appendChild(el("h3", "", "🔴 লাইভ স্কোরবোর্ড (আজ)"));
+      var rows = todayRows();
+      if (!rows.length) { board.appendChild(el("div", "empty", "আজ এখনো কেউ খেলেননি — প্রথম হয়ে স্কোরবোর্ডে নাম তুলুন!")); return; }
+      rows.forEach(function (x, i) {
+        board.appendChild(el("p", "note", (["🥇", "🥈", "🥉"][i] || bn(i + 1) + "।") + " " + x.name + " — " + bn(x.score) + "/" + bn(x.total) + " (" + bn(x.seconds) + " সেকেন্ড)" + (x.room ? " • রুম: " + x.room : "")));
+      });
+      board.appendChild(el("p", "note", "🏆 এখন পর্যন্ত এগিয়ে: " + rows[0].name));
+    }
+    function refreshRemote() {
+      sbSelect("quiz_scores", "created_at").then(function (rows) {
+        if (rows && rows.length) {
+          var seen = {};
+          scores.forEach(function (x) { seen[x.name + x.score + x.created_at] = 1; });
+          rows.forEach(function (r) { if (!seen[r.name + r.score + r.created_at]) scores.push(r); });
+          lsSet("ot-live-quiz", scores); drawBoard();
+        }
+      });
+    }
+    drawBoard(); refreshRemote();
+    var poll = setInterval(function () { if (!board.isConnected) { clearInterval(poll); return; } refreshRemote(); }, 8000);
+    try {
+      if (db && db.channel) {
+        var ch = db.channel("live-quiz-scores").on("postgres_changes", { event: "INSERT", schema: "public", table: "quiz_scores" }, function () { refreshRemote(); }).subscribe();
+        var chk = setInterval(function () { if (!board.isConnected) { clearInterval(chk); try { db.removeChannel(ch); } catch (e) {} } }, 10000);
+      }
+    } catch (e) {}
+    start.onclick = function () {
+      if (!nameIn.value.trim()) return toast("আগে আপনার নাম দিন।");
+      var pool = [];
+      Object.keys(MCQ).forEach(function (k) { MCQ[k].forEach(function (q) { pool.push(q); }); });
+      pool.sort(function () { return Math.random() - 0.5; });
+      var qs = pool.slice(0, 10), idx = 0, score = 0, t0 = Date.now(), timer = null;
+      function finish() {
+        if (timer) clearInterval(timer);
+        var secs = Math.floor((Date.now() - t0) / 1000);
+        var entry = { id: uid(), owner_id: user ? user.id : null, name: nameIn.value.trim(), room: roomIn.value.trim(), score: score, total: qs.length, seconds: secs, created_at: new Date().toISOString() };
+        scores.push(entry); lsSet("ot-live-quiz", scores);
+        if (user) sbInsert("quiz_scores", { owner_id: user.id, name: entry.name, score: score, total: qs.length, seconds: secs }).then(function () { refreshRemote(); });
+        var rows = todayRows();
+        box.innerHTML = "";
+        var res = el("div", "card");
+        res.appendChild(el("h3", "", "🎉 খেলা শেষ! আপনার স্কোর: " + bn(score) + " / " + bn(qs.length) + " (" + bn(secs) + " সেকেন্ড)"));
+        res.appendChild(el("p", "", rows.length && rows[0].name === entry.name ? "🏆 অভিনন্দন! এখন পর্যন্ত আপনিই বিজয়ী!" : "🏆 এখন পর্যন্ত বিজয়ী: " + (rows.length ? rows[0].name + " (" + bn(rows[0].score) + "/" + bn(rows[0].total) + ")" : "—")));
+        res.appendChild(el("p", "note", user ? "স্কোর সার্ভারে পাঠানো হয়েছে — অন্যরাও স্কোরবোর্ডে দেখতে পাবেন।" : "লগইন না থাকায় স্কোর শুধু এই ডিভাইসে আছে। সবার স্কোরবোর্ডে নাম তুলতে লগইন করে খেলুন।"));
+        box.appendChild(res); drawBoard(); res.scrollIntoView({ behavior: "smooth" });
+      }
+      function showQ() {
+        if (idx >= qs.length) return finish();
+        var q = qs[idx], left = 20;
+        box.innerHTML = "";
+        box.appendChild(el("p", "timer", "প্রশ্ন " + bn(idx + 1) + "/" + bn(qs.length) + " • স্কোর: " + bn(score) + " • ⏳ " + bn(left) + " সেকেন্ড"));
+        var d = el("div", "ayah"); d.appendChild(el("p", "", q.q)); box.appendChild(d);
+        var answered = false;
+        function next(correct) {
+          if (answered) return; answered = true; clearInterval(timer);
+          if (correct) score++;
+          d.appendChild(el("p", "note", correct ? "✅ সঠিক!" : "❌ সঠিক উত্তর: " + q.o[q.a] + " — " + q.e));
+          idx++; setTimeout(showQ, 1200);
+        }
+        q.o.forEach(function (opt, j) {
+          var b = el("button", "btn ghost mcq-opt", bn(j + 1) + ") " + opt);
+          b.onclick = function () { next(j === q.a); };
+          d.appendChild(b);
+        });
+        timer = setInterval(function () {
+          left--;
+          var t = box.querySelector(".timer");
+          if (t) t.textContent = "প্রশ্ন " + bn(idx + 1) + "/" + bn(qs.length) + " • স্কোর: " + bn(score) + " • ⏳ " + bn(Math.max(0, left)) + " সেকেন্ড";
+          if (left <= 0) next(false);
+        }, 1000);
+      }
+      showQ();
+    };
+    localNote4(c);
+  }
+
+  /* ২. শিক্ষকের সময়সূচি ক্যালেন্ডার */
+  function calendarPanel(c) {
+    noteBox(c, "শিক্ষক সাপ্তাহিক ফাঁকা সময় (স্লট) দিন, অভিভাবক ক্যালেন্ডার দেখে স্লট বুক করুন। বুকিংয়ের অবস্থা এখানেই দেখা যাবে।");
+    var DAYS = ["শনিবার", "রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার"];
+    var slots = lsGet("ot-teacher-slots", []);
+    var bookings = lsGet("ot-slot-bookings", []);
+    c.appendChild(el("h3", "", "👩‍🏫 শিক্ষক: ফাঁকা স্লট যোগ করুন"));
+    var form = el("div", "grid"); c.appendChild(form);
+    var tName = field(form, "শিক্ষকের নাম", "text", displayName || "");
+    var daySel = selectField(form, "বার", DAYS);
+    var startT = field(form, "শুরুর সময়", "time");
+    var endT = field(form, "শেষের সময়", "time");
+    var subj = field(form, "বিষয়", "text", "যেমন: গণিত, ক্লাস ৮");
+    var addBtn = el("button", "btn", "➕ স্লট যোগ করুন"); addBtn.style.marginTop = "10px"; c.appendChild(addBtn);
+    var cal = el("div"); cal.style.marginTop = "16px"; c.appendChild(cal);
+    var bookList = el("div"); bookList.style.marginTop = "16px"; c.appendChild(bookList);
+    function slotBooked(id) { return bookings.some(function (b) { return b.slot_id === id && b.status !== "cancelled"; }); }
+    function draw() {
+      cal.innerHTML = ""; cal.appendChild(el("h3", "", "📅 সাপ্তাহিক ক্যালেন্ডার"));
+      if (!slots.length) cal.appendChild(el("div", "empty", "এখনো কোনো স্লট দেওয়া হয়নি। শিক্ষক উপরে ফাঁকা সময় যোগ করুন।"));
+      DAYS.forEach(function (day) {
+        var daySlots = slots.filter(function (x) { return x.day === day; });
+        if (!daySlots.length) return;
+        cal.appendChild(el("h4", "", day));
+        daySlots.forEach(function (slot) {
+          var d = el("div", "ayah");
+          var booked = slotBooked(slot.id);
+          d.appendChild(el("p", "", "🕐 " + slot.start_time + " – " + slot.end_time + " • " + (slot.teacher_name || "") + " • " + (slot.subject || "") + (booked ? " • ❌ বুক হয়ে গেছে" : " • ✅ ফাঁকা")));
+          var row = el("div", "chip-row");
+          if (!booked) {
+            var bk = el("button", "btn", "📌 এই স্লট বুক করুন");
+            bk.onclick = function () {
+              var parent = prompt("অভিভাবকের নাম লিখুন:");
+              if (!parent) return;
+              var student = prompt("শিক্ষার্থীর নাম লিখুন:") || "";
+              var it = { id: uid(), slot_id: slot.id, parent_id: user ? user.id : null, parent_name: parent, student: student, teacher_name: slot.teacher_name, day: slot.day, start_time: slot.start_time, status: "pending", created_at: new Date().toISOString() };
+              bookings.unshift(it); lsSet("ot-slot-bookings", bookings); draw();
+              if (user) sbInsert("slot_bookings", { slot_id: String(slot.id), parent_id: user.id, parent_name: parent, student: student, status: "pending" });
+              toast("বুকিং অনুরোধ পাঠানো হয়েছে ✅ শিক্ষক নিশ্চিত করবেন।");
+            };
+            row.appendChild(bk);
+          }
+          var del = el("button", "btn ghost", "স্লট মুছুন");
+          del.onclick = function () { slots = slots.filter(function (x) { return x.id !== slot.id; }); lsSet("ot-teacher-slots", slots); draw(); };
+          row.appendChild(del); d.appendChild(row); cal.appendChild(d);
+        });
+      });
+      bookList.innerHTML = ""; bookList.appendChild(el("h3", "", "📌 বুকিংয়ের তালিকা"));
+      if (!bookings.length) bookList.appendChild(el("div", "empty", "এখনো কোনো বুকিং নেই।"));
+      bookings.forEach(function (b) {
+        var d = el("div", "ayah");
+        d.appendChild(el("p", "", (b.day || "") + " " + (b.start_time || "") + " • শিক্ষক: " + (b.teacher_name || "—") + " • অভিভাবক: " + (b.parent_name || "—") + (b.student ? " • শিক্ষার্থী: " + b.student : "")));
+        d.appendChild(el("p", "note", "অবস্থা: " + ({ pending: "⏳ অপেক্ষমাণ", confirmed: "✅ নিশ্চিত", cancelled: "❌ বাতিল" }[b.status] || b.status)));
+        if (b.status === "pending") {
+          var row = el("div", "chip-row");
+          [["confirmed", "✅ নিশ্চিত করুন"], ["cancelled", "❌ বাতিল করুন"]].forEach(function (x) {
+            var btn = el("button", "btn" + (x[0] === "confirmed" ? "" : " ghost"), x[1]);
+            btn.onclick = function () {
+              b.status = x[0]; lsSet("ot-slot-bookings", bookings); draw();
+              if (db && b.id && b.id.length > 20) db.from("slot_bookings").update({ status: x[0] }).eq("id", b.id).then(function () {});
+              toast("বুকিংয়ের অবস্থা হালনাগাদ হয়েছে।");
+            };
+            row.appendChild(btn);
+          });
+          d.appendChild(row);
+        }
+        bookList.appendChild(d);
+      });
+    }
+    addBtn.onclick = function () {
+      if (!tName.value.trim() || !startT.value || !endT.value) return toast("শিক্ষকের নাম ও সময় দিন।");
+      if (endT.value <= startT.value) return toast("শেষের সময় শুরুর সময়ের পরে হতে হবে।");
+      var slot = { id: uid(), teacher_id: user ? user.id : null, teacher_name: tName.value.trim(), day: daySel.value, start_time: startT.value, end_time: endT.value, subject: subj.value.trim(), created_at: new Date().toISOString() };
+      slots.push(slot); lsSet("ot-teacher-slots", slots); draw();
+      if (user) sbInsert("teacher_slots", { teacher_id: user.id, teacher_name: slot.teacher_name, day: slot.day, start_time: slot.start_time, end_time: slot.end_time, subject: slot.subject })
+        .then(function (ok) { toast(ok ? "স্লট যোগ হয়েছে ✅" : "স্লট এই ডিভাইসে সংরক্ষিত হয়েছে (সার্ভার টেবিল চালু হলে সবাই দেখতে পাবেন)।"); });
+      else toast("স্লট এই ডিভাইসে সংরক্ষিত হয়েছে। সবার কাছে দেখাতে লগইন করুন।");
+    };
+    draw();
+    sbSelect("teacher_slots", "created_at").then(function (rows) { if (rows && rows.length) { slots = rows; lsSet("ot-teacher-slots", slots); draw(); } });
+    sbSelect("slot_bookings", "created_at").then(function (rows) { if (rows && rows.length) { bookings = rows; lsSet("ot-slot-bookings", bookings); draw(); } });
+    localNote4(c);
+  }
+
+  /* ৯. শিক্ষক প্রশিক্ষণ কোর্স */
+  function trainingPanel(c) {
+    noteBox(c, "শিক্ষকদের জন্য প্রশিক্ষণ — অনলাইনে ভালো পড়ানো, হোয়াইটবোর্ডের ব্যবহার ও ছাত্র ব্যবস্থাপনা। প্রতিটি পাঠ শেষে টিক দিন; সব শেষ হলে সার্টিফিকেট বানান।");
+    var MODULES = [
+      ["🎥 মডিউল ১: অনলাইনে ভালো পড়ানো", ["ক্যামেরা ও আলো ঠিক করা", "প্রথম ৩ মিনিটে ছাত্রের মনোযোগ ধরা", "প্রশ্ন করে করে পড়ানো (ইন্টার‌্যাক্টিভ ক্লাস)", "সময় ব্যবস্থাপনা ও পাঠ পরিকল্পনা"]],
+      ["✏️ মডিউল ২: হোয়াইটবোর্ডের ব্যবহার", ["কলম, আকার ও রঙের ব্যবহার", "ই-বুক খুলে পাশাপাশি পড়ানো", "ক্লাস নোট সংরক্ষণ ও রেকর্ডিং", "মোবাইলে পরিষ্কার লেখার কৌশল"]],
+      ["👥 মডিউল ৩: ছাত্র ব্যবস্থাপনা", ["উপস্থিতি ও হোমওয়ার্ক ট্র্যাক করা", "দুর্বল ছাত্রকে সাহায্য করা", "অভিভাবকের সঙ্গে যোগাযোগ", "রেজাল্ট দেখে পরবর্তী পরিকল্পনা"]]
+    ];
+    var done = lsGet("ot-training-progress", {});
+    var barWrap = el("div"); c.appendChild(barWrap);
+    var list = el("div"); c.appendChild(list);
+    var total = 0; MODULES.forEach(function (m) { total += m[1].length; });
+    function drawBar() {
+      var n = Object.keys(done).filter(function (k) { return done[k]; }).length;
+      var pct = total ? Math.round(n * 100 / total) : 0;
+      barWrap.innerHTML = "";
+      barWrap.appendChild(el("p", "", "অগ্রগতি: " + bn(n) + "/" + bn(total) + " পাঠ (" + bn(pct) + "%)"));
+      var outer = el("div"); outer.style.cssText = "height:14px;border:1px solid var(--bd);border-radius:99px;overflow:hidden;background:var(--pr2)";
+      var inner = el("div"); inner.style.cssText = "height:100%;width:" + pct + "%;background:var(--pr);transition:width .3s";
+      outer.appendChild(inner); barWrap.appendChild(outer);
+      return pct;
+    }
+    MODULES.forEach(function (m, mi) {
+      list.appendChild(el("h3", "", m[0]));
+      m[1].forEach(function (lesson, li) {
+        var key = mi + "-" + li;
+        var d = el("div", "ayah");
+        var cb = el("input"); cb.type = "checkbox"; cb.checked = !!done[key]; cb.style.width = "auto"; cb.style.marginRight = "8px";
+        cb.onchange = function () {
+          done[key] = cb.checked; lsSet("ot-training-progress", done);
+          var pct = drawBar();
+          if (user) sbInsert("training_progress", { teacher_id: user.id, teacher_name: displayName, module: m[0], lesson: lesson, done: cb.checked });
+          if (pct === 100) toast("🎉 সব পাঠ শেষ! এখন সার্টিফিকেট বানান।");
+        };
+        d.appendChild(cb); d.appendChild(el("span", "", lesson)); list.appendChild(d);
+      });
+    });
+    drawBar();
+    var certBtn = el("button", "btn", "🏅 প্রশিক্ষণ শেষে সার্টিফিকেট বানান"); certBtn.style.marginTop = "14px"; c.appendChild(certBtn);
+    var certHost = el("div"); certHost.style.marginTop = "14px"; c.appendChild(certHost);
+    certBtn.onclick = function () {
+      var pct = drawBar();
+      if (pct < 100 && !confirm("এখনো সব পাঠ শেষ হয়নি (" + bn(pct) + "%)। তবু সার্টিফিকেট বানাবেন?")) return;
+      certHost.innerHTML = "";
+      var card = el("div", "card"); card.appendChild(el("h3", "", "🏅 সার্টিফিকেট")); certHost.appendChild(card);
+      var inner = el("div"); card.appendChild(inner); certificatePanel(inner);
+      var inputs = inner.querySelectorAll("input");
+      if (inputs[0] && displayName) inputs[0].value = displayName;
+      if (inputs[1]) inputs[1].value = "শিক্ষক প্রশিক্ষণ কোর্স";
+      if (inputs[2]) inputs[2].value = "অনলাইন টিউশন বাংলাদেশ";
+      card.scrollIntoView({ behavior: "smooth" });
+    };
+    noteBox(c, "সার্টিফিকেটটি প্ল্যাটফর্মের নিজস্ব স্বীকৃতি — সরকারি/প্রাতিষ্ঠানিক সনদ নয়।");
+    localNote4(c);
+  }
+
+
+  /* বয়স্কদের কুরআন শেখার ব্যাচ */
+  function quranBatchPanel(c) {
+    c.style.fontSize = "19px";
+    noteBox(c, "বয়স্কদের জন্য ধীরে ধীরে, সম্মানের সঙ্গে কুরআন শেখা — একদম শুরু (কায়দা) থেকে সহীহ তিলাওয়াত পর্যন্ত। বড় হরফে, মোবাইলেই লাইভ ক্লাস। লজ্জার কিছু নেই, যেকোনো বয়সেই শেখা যায়।");
+    var LEVELS = [
+      ["🌱 স্তর ১: একদম শুরু", "আরবি হরফ চেনা ও কায়দা", ["আরবি ২৯ হরফ চেনা", "হরকত (যবর, যের, পেশ) শেখা", "কায়দা শেষ করা"]],
+      ["📗 স্তর ২: এসো আরবি শিখি", "শব্দ ও বাক্য পড়া শেখা", ["এসো আরবি শিখি ১ম খণ্ড", "এসো আরবি শিখি ২য় খণ্ড", "ছোট সূরা মুখস্থ (ফাতিহা, ইখলাস, ফালাক, নাস)"]],
+      ["📖 স্তর ৩: সহীহ তিলাওয়াত", "তাজভিদসহ শুদ্ধ করে কুরআন পড়া", ["তাজভিদের মূল নিয়ম (মাখরাজ, গুন্নাহ, মাদ)", "আমপারা শেষ করা", "প্রতিদিন তিলাওয়াতের অভ্যাস"]]
+    ];
+    var done = lsGet("ot-quran-batch-progress", {});
+    var total = 0; LEVELS.forEach(function (l) { total += l[2].length; });
+    var barWrap = el("div"); c.appendChild(barWrap);
+    function drawBar() {
+      var n = Object.keys(done).filter(function (k) { return done[k]; }).length;
+      var pct = total ? Math.round(n * 100 / total) : 0;
+      barWrap.innerHTML = "";
+      barWrap.appendChild(el("p", "", "আমার অগ্রগতি: " + bn(n) + "/" + bn(total) + " ধাপ (" + bn(pct) + "%)"));
+      var outer = el("div"); outer.style.cssText = "height:16px;border:1px solid var(--bd);border-radius:99px;overflow:hidden;background:var(--pr2)";
+      var inner = el("div"); inner.style.cssText = "height:100%;width:" + pct + "%;background:var(--pr);transition:width .3s";
+      outer.appendChild(inner); barWrap.appendChild(outer);
+    }
+    LEVELS.forEach(function (lvl, li) {
+      var d = el("div", "card"); d.style.marginTop = "12px";
+      d.appendChild(el("h3", "", lvl[0]));
+      d.appendChild(el("p", "", lvl[1]));
+      lvl[2].forEach(function (lesson, i) {
+        var key = li + "-" + i;
+        var row = el("div", "ayah");
+        var cb = el("input"); cb.type = "checkbox"; cb.checked = !!done[key];
+        cb.style.cssText = "width:26px;height:26px;margin-right:10px;vertical-align:middle";
+        cb.onchange = function () {
+          done[key] = cb.checked; lsSet("ot-quran-batch-progress", done); drawBar();
+          if (user) sbInsert("quran_batch_progress", { owner_id: user.id, name: displayName, level: lvl[0], lesson: lesson, done: cb.checked });
+          if (cb.checked) toast("মাশাআল্লাহ! একটি ধাপ শেষ হলো ✅");
+        };
+        row.appendChild(cb); row.appendChild(el("span", "", lesson)); d.appendChild(row);
+      });
+      c.appendChild(d);
+    });
+    drawBar();
+    c.appendChild(el("h3", "", "🗓 ব্যাচের সময়"));
+    noteBox(c, "ব্যাচের নির্দিষ্ট সময় শিক্ষক ঠিক করে জানাবেন। আগ্রহ জানালে ব্যাচ শুরুর খবর পাবেন। পছন্দের সময় লিখে দিন — সকাল, বিকাল নাকি রাত।");
+    var form = el("div", "grid"); c.appendChild(form);
+    var nameIn = field(form, "আপনার নাম", "text", displayName || "");
+    var levelSel = selectField(form, "আপনার স্তর", LEVELS.map(function (l) { return l[0]; }));
+    var timeSel = selectField(form, "পছন্দের সময়", ["সকাল", "দুপুর", "বিকাল", "রাত"]);
+    var btn = el("button", "btn", "✋ ব্যাচে যোগ দিতে আগ্রহ জানান"); btn.style.cssText = "margin-top:12px;font-size:19px;padding:14px 22px"; c.appendChild(btn);
+    var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
+    var items = lsGet("ot-quran-batch-interest", []);
+    function draw() {
+      list.innerHTML = ""; list.appendChild(el("h3", "", "আমার আগ্রহ"));
+      if (!items.length) list.appendChild(el("div", "empty", "এখনো আগ্রহ জানানো হয়নি।"));
+      items.forEach(function (it) { list.appendChild(el("p", "note", it.name + " — " + it.course + " (" + new Date(it.created_at).toLocaleDateString("bn-BD") + ")")); });
+    }
+    btn.onclick = function () {
+      if (!nameIn.value.trim()) return toast("আপনার নাম দিন।");
+      var course = "বয়স্কদের কুরআন ব্যাচ — " + levelSel.value + " — " + timeSel.value;
+      var it = { id: uid(), owner_id: user ? user.id : null, name: nameIn.value.trim(), course: course, created_at: new Date().toISOString() };
+      items.unshift(it); lsSet("ot-quran-batch-interest", items); draw();
+      if (user) sbInsert("course_interests", { owner_id: user.id, name: it.name, course: course });
+      toast("আগ্রহ নথিভুক্ত হয়েছে ✅ ব্যাচ শুরু হলে জানানো হবে।");
+    };
+    draw();
+    var join = el("a", "btn", "🎥 লাইভ ক্লাসে যোগ দিন");
+    join.href = "https://meet.jit.si/online-tuition-quran-batch"; join.target = "_blank"; join.rel = "noopener";
+    join.style.cssText = "margin-top:14px;font-size:19px;padding:14px 22px;display:inline-block";
+    c.appendChild(join);
+    noteBox(c, "ক্লাসের সময় শিক্ষক জানালে এই বাটনে চাপ দিলেই লাইভ ক্লাসে ঢুকতে পারবেন। বইয়ের জন্য উপরের ই-বুক লাইব্রেরিতে এসো আরবি শিখি ও কুরআন মাজিদ আছে।");
+    localNote4(c);
+  }
+
+  var NEW3_FEATURES = [
+    ["livequiz", "🎮 লাইভ কুইজ প্রতিযোগিতা", "সবাই একসঙ্গে, লাইভ স্কোরবোর্ড", liveQuizPanel],
+    ["calendar", "📅 শিক্ষকের সময়সূচি ক্যালেন্ডার", "ফাঁকা স্লট দেখে বুকিং", calendarPanel],
+    ["training", "🎓 শিক্ষক প্রশিক্ষণ কোর্স", "ভালো পড়ানোর প্রশিক্ষণ ও সার্টিফিকেট", trainingPanel],
+    ["quranbatch", "🕌 বয়স্কদের কুরআন ব্যাচ", "কায়দা থেকে সহীহ তিলাওয়াত, বড় হরফে", quranBatchPanel]
+  ];
+  function new3Panel(c) {
+    c.innerHTML = "";
+    c.appendChild(el("p", "note", "নতুন সুবিধাগুলো — যেকোনোটিতে চাপ দিলেই খুলবে।"));
+    var grid = el("div", "grid"); c.appendChild(grid);
+    var body = el("div"); body.style.marginTop = "16px"; c.appendChild(body);
+    NEW3_FEATURES.forEach(function (f) {
+      var d = el("div", "card"); d.style.cursor = "pointer";
+      d.appendChild(el("h3", "", f[1])); d.appendChild(el("p", "", f[2]));
+      d.onclick = function () { body.innerHTML = ""; var card = el("div", "card"); card.appendChild(el("h3", "", f[1])); var inner = el("div"); card.appendChild(inner); body.appendChild(card); f[3](inner); card.scrollIntoView({ behavior: "smooth" }); };
+      grid.appendChild(d);
+    });
+  }
+  LOAD.new3 = function (c) { new3Panel(c); };
+
   /* ---- শুরু ---- */
   function fillSelect(id, arr) {
     arr.forEach(function (t) { var o = document.createElement("option"); o.value = t; o.textContent = t; $(id).appendChild(o); });
@@ -3499,6 +3829,7 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
     if ($("homeUnique")) uniquePanel($("homeUnique"));
     if ($("homeMore")) morePanel($("homeMore"));
     if ($("homeExtra")) extraPanel($("homeExtra"));
+    if ($("homeNew3")) new3Panel($("homeNew3"));
     try { var refCode = new URLSearchParams(location.search).get("ref"); if (refCode) localStorage.setItem("ot-ref-incoming", refCode); } catch (e) {}
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 
