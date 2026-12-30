@@ -467,7 +467,7 @@ body{top:0!important}
   <div class="pay-grid">
     <div class="pay-card"><div class="brand bk">bKash</div><p>বিকাশে Send Money / Payment</p></div>
     <div class="pay-card"><div class="brand ng">Nagad</div><p>নগদে Send Money</p></div>
-    <div class="pay-card"><div class="brand bnk">Bank Transfer</div><p>ব্যাংক অ্যাকাউন্টে ট্রান্সফার</p></div>
+    <div class="pay-card"><div class="brand bnk">Islami Bank</div><p>Islami Bank Bangladesh<br>অ্যাকাউন্টের নাম: <strong>Didar Alam</strong><br>অ্যাকাউন্ট নং: <strong>20507770231990578</strong><br>শাখা: Bhujpur (ভুজপুর শাখা)</p><button class="btn ghost" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('20507770231990578');this.textContent='✅ কপি হয়েছে'">📋 অ্যাকাউন্ট নম্বর কপি করুন</button></div>
     <div class="pay-card"><div class="brand crd">Card</div><p>SSLCommerz কার্ড পেমেন্ট — শীঘ্রই আসছে</p></div>
     <div class="pay-card"><div class="brand" style="color:#26a17b">USDT ₮</div><p>Crypto USDT (TRC20 / BEP20) — অ্যাডমিন ওয়ালেট ঠিকানা শীঘ্রই। ⚠️ ভুল নেটওয়ার্কে পাঠালে টাকা হারিয়ে যাবে; নিজের দেশের আইন যাচাই করুন।</p></div>
   </div>
@@ -618,7 +618,7 @@ body{top:0!important}
   var SUPABASE_KEY = "sb_publishable_9wZJcHgeGZgVAmyZ6Z5-Pw_5RpPNmPK";
   /* TODO (মালিক): পেমেন্ট নম্বরগুলো এখানে বসান — খালি থাকলে সাইটে "নম্বর যোগ হয়নি" দেখাবে।
      bkash/nagad: মোবাইল নম্বর, bank: ব্যাংক নাম + অ্যাকাউন্ট নম্বর, cardGateway: SSLCommerz চালু হলে "sslcommerz" */
-  var PAYMENT_CONFIG = { bkash: "01890841967", nagad: "01890841967", bank: "", cardGateway: "" };
+  var PAYMENT_CONFIG = { bkash: "01890841967", nagad: "01890841967", bank: "Islami Bank Bangladesh — অ্যাকাউন্টের নাম: Didar Alam, অ্যাকাউন্ট নং: 20507770231990578, শাখা: Bhujpur (ভুজপুর শাখা)", bankAccountNo: "20507770231990578", cardGateway: "" };
   var db = null;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -1327,9 +1327,12 @@ body{top:0!important}
     PAY_METHODS.forEach(function (m) { sel.appendChild(new Option(m[1], m[0])); });
     var lab = el("label", "", "পেমেন্ট মাধ্যম"); w.appendChild(lab); w.appendChild(sel);
     var info = el("p", "note"); w.appendChild(info);
+    var copyBtn = el("button", "btn ghost", "📋 অ্যাকাউন্ট নম্বর কপি করুন"); copyBtn.type = "button"; copyBtn.style.display = "none"; w.appendChild(copyBtn);
+    copyBtn.onclick = function () { if (navigator.clipboard) navigator.clipboard.writeText(PAYMENT_CONFIG.bankAccountNo); copyBtn.textContent = "✅ কপি হয়েছে"; };
     w.insertAdjacentHTML("beforeend", '<label>যে নম্বর থেকে পাঠিয়েছেন</label><input class="pSender" type="tel" placeholder="01XXXXXXXXX"><label>Transaction ID (TrxID)</label><input class="pTrx" placeholder="যেমন: 9HX7K2LMNP"><div class="pOut"></div>');
     var btn = el("button", "btn", "পেমেন্ট তথ্য জমা দিন"); btn.style.marginTop = "12px"; w.appendChild(btn);
     function drawInfo() {
+      copyBtn.style.display = "none";
       var m = PAY_METHODS.filter(function (x) { return x[0] === sel.value; })[0];
       var target = PAYMENT_CONFIG[sel.value] || "";
       if (sel.value === "card" && !PAYMENT_CONFIG.cardGateway) {
@@ -1351,8 +1354,9 @@ body{top:0!important}
         return;
       }
       btn.disabled = false;
+      copyBtn.style.display = sel.value === "bank" ? "" : "none";
       var snd2 = w.querySelector(".pSender");
-      if (snd2) snd2.placeholder = "01XXXXXXXXX";
+      if (snd2) snd2.placeholder = sel.value === "bank" ? "যে অ্যাকাউন্ট থেকে পাঠিয়েছেন" : "01XXXXXXXXX";
       info.textContent = target ? (m[2] + target + " — পরিমাণ: " + tk(inv.total_amount) + "। পেমেন্টের পর নিচে প্রেরকের নম্বর ও TrxID দিন।")
         : "এই মাধ্যমের নম্বর এখনো যোগ করা হয়নি। অ্যাডমিনের সঙ্গে যোগাযোগ করে নম্বর নিন, তারপর পেমেন্ট করে TrxID জমা দিন।";
     }
@@ -5393,7 +5397,7 @@ body{top:0!important}
       '<p class="note" id="goCouponMsg"></p>'+
       '<div class="kv"><span>ছাড়ের পর পরিশোধযোগ্য</span><strong id="goTotal">'+(pkg.price?tk(pkg.price):"আলোচনা")+'</strong></div>'+
       '<label>পেমেন্ট মাধ্যম</label><select id="goMethod"><option value="bkash">বিকাশ — '+escHtml(PAYMENT_CONFIG.bkash)+'</option><option value="nagad">নগদ — '+escHtml(PAYMENT_CONFIG.nagad)+'</option><option value="usdt-trc20">Crypto USDT — TRC20 (Tron)</option><option value="usdt-bep20">Crypto USDT — BEP20 (BSC)</option></select>'+
-      '<p class="note" id="goPayNote">উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
+      '<button class="btn ghost" id="goCopyBank" type="button" style="display:none">📋 অ্যাকাউন্ট নম্বর কপি করুন</button>'+'<p class="note" id="goPayNote">উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
       '<label id="goSenderLab">যে নম্বর থেকে পাঠিয়েছেন</label><input id="goSender" type="tel" placeholder="01XXXXXXXXX">'+
       '<label id="goTrxLab">Transaction ID (TrxID)</label><input id="goTrx" placeholder="যেমন: 9HX7K2LMNP">'+
       '<button class="btn full" id="goSubmit" style="margin-top:14px">অর্ডার জমা দিন</button>', true);
@@ -5402,6 +5406,7 @@ body{top:0!important}
       var sLab = m.querySelector("#goSenderLab"), tLab = m.querySelector("#goTrxLab");
       var sIn = m.querySelector("#goSender"), submit = m.querySelector("#goSubmit");
       if (v.indexOf("usdt") === 0) {
+        m.querySelector("#goCopyBank").style.display = "none";
         var net = v === "usdt-bep20" ? "bep20" : "trc20";
         var addr = usdtAddr(net);
         sLab.textContent = "আপনার নিজের ওয়ালেট ঠিকানা"; sIn.placeholder = "যে ওয়ালেট থেকে পাঠিয়েছেন";
@@ -5414,13 +5419,21 @@ body{top:0!important}
             " — ফি-র সমমূল্যের USDT। টাকা escrow-তে জমা থাকবে; TxHash যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন। " + USDT_WARN;
           submit.disabled = false;
         }
+      } else if (v === "bank") {
+        sLab.textContent = "যে অ্যাকাউন্ট থেকে পাঠিয়েছেন"; sIn.placeholder = "আপনার ব্যাংক অ্যাকাউন্ট নম্বর";
+        tLab.textContent = "Transaction ID / রেফারেন্স";
+        note.textContent = "ট্রান্সফার করুন: " + PAYMENT_CONFIG.bank + "। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।";
+        m.querySelector("#goCopyBank").style.display = "";
+        submit.disabled = false;
       } else {
+        m.querySelector("#goCopyBank").style.display = "none";
         sLab.textContent = "যে নম্বর থেকে পাঠিয়েছেন"; sIn.placeholder = "01XXXXXXXXX";
         tLab.textContent = "Transaction ID (TrxID)";
         note.textContent = "উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।";
         submit.disabled = false;
       }
     };
+    m.querySelector("#goCopyBank").onclick = function(){ if (navigator.clipboard) navigator.clipboard.writeText(PAYMENT_CONFIG.bankAccountNo); this.textContent = "✅ কপি হয়েছে"; };
     var appliedCoupon = null;
     m.querySelector("#goCouponBtn").onclick = async function(){
       var code = m.querySelector("#goCoupon").value.trim().toUpperCase();
@@ -6868,7 +6881,7 @@ body{top:0!important}
     },
     {
       keys: ["পেমেন্ট", "বিকাশ", "নগদ", "bkash", "nagad", "escrow", "টাকা পাঠ", "trx", "trxid"],
-      html: "<p>পেমেন্ট <strong>বিকাশ/নগদ: 01890841967</strong> নম্বরে আগাম পাঠাতে হয়।</p><p>টাকা অ্যাপে <strong>escrow</strong> হিসেবে জমা থাকে, যাতে অভিভাবক ও শিক্ষক দুজনেই নিরাপদ থাকেন। পাঠানোর পর সঠিক <strong>TrxID</strong> জমা দিন; যাচাইয়ের পর অর্ডার এগোবে।</p>",
+      html: "<p>পেমেন্ট <strong>বিকাশ/নগদ: 01890841967</strong> অথবা <strong>Islami Bank Bangladesh — Didar Alam, অ্যাকাউন্ট নং 20507770231990578, ভুজপুর শাখা</strong>-তে আগাম পাঠাতে হয়।</p><p>টাকা অ্যাপে <strong>escrow</strong> হিসেবে জমা থাকে, যাতে অভিভাবক ও শিক্ষক দুজনেই নিরাপদ থাকেন। পাঠানোর পর সঠিক <strong>TrxID</strong> জমা দিন; যাচাইয়ের পর অর্ডার এগোবে।</p>",
       links: [["💳 পেমেন্ট দেখুন", "payment", "payments"]]
     },
     {
