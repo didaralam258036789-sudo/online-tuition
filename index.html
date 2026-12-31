@@ -149,6 +149,15 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 .ref-banner p{color:#fff7ed;font-size:15px}
 .ref-banner .btn{background:#fff;color:#c2410c;border-color:#fff;font-size:16px;padding:11px 22px;white-space:nowrap}
 @media(max-width:560px){.ref-banner-in{flex-direction:column;text-align:center}.ref-banner .btn{width:100%}}
+.ny-banner{background:linear-gradient(120deg,#082f49,#0b7a4b 55%,#b45309);color:#fff;padding:16px 0;box-shadow:0 8px 24px rgba(8,47,73,.30)}
+.ny-banner-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ny-banner h2{font-size:clamp(19px,3.4vw,27px);line-height:1.35}
+.ny-banner p{color:#ecfdf5;font-size:15px}
+.ny-banner .btn{background:#facc15;color:#422006;border-color:#facc15;font-size:16px;padding:11px 22px;white-space:nowrap}
+.ny-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.ny-step{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
+.ny-step strong{display:block;font-size:17px;margin-bottom:6px}
+@media(max-width:560px){.ny-banner-in{flex-direction:column;text-align:center}.ny-banner .btn{width:100%}}
 @media(max-width:760px){.book-frame{height:62vh}.ar-text{font-size:26px}}
 .allfeat{background:linear-gradient(180deg,var(--pr2),var(--bg));padding:64px 0 40px}
 .allfeat+.wrap .stats{margin-top:6px}
@@ -323,6 +332,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   <button class="btn" id="refBannerBtn" type="button">🎁 রেফারেল অফার নিন</button>
 </div></div>
 
+<div class="ny-banner" id="new-year-booking"><div class="wrap ny-banner-in">
+  <div>
+    <h2>🎉 নতুন বছরের অগ্রিম বুকিংয়ে ১০% ছাড় — জানুয়ারির শিক্ষক স্লট এখনই বুক করুন!</h2>
+    <p>অভিভাবক দেবেন ফির ৯০% • <strong>১০% ছাড় প্ল্যাটফর্মের কমিশন থেকে</strong> (মালিকের পকেট থেকে নয়) • শিক্ষক পাবেন আগের মতোই মূল ফির ৮৫% • প্ল্যাটফর্ম রাখবে মাত্র ৫% • অগ্রিম টাকা নিরাপদ escrow-তে</p>
+  </div>
+  <button class="btn" id="nyBannerBtn" type="button">📅 ১০% ছাড়ে স্লট বুক করুন</button>
+</div></div>
+
 <div class="hero"><div class="wrap">
   <h1>সারা বাংলাদেশে সেরা টিউটর খুঁজে নিন</h1>
   <p>অভিভাবকরা টিউশনের প্রয়োজন প্রকাশ করুন, শিক্ষকরা বিনামূল্যে নিবন্ধন করে আবেদন করুন। মোবাইল থেকেই লাইভ ক্লাস ও হোয়াইটবোর্ডে পড়ান।</p>
@@ -353,6 +370,18 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   <h2>পছন্দের শিক্ষক বেছে অর্ডার করুন</h2>
   <p class="sub" style="text-align:center;color:var(--mu)">প্রতিটি গিগে শিক্ষকের প্রোফাইল, রেটিং ও বেসিক/স্ট্যান্ডার্ড/প্রিমিয়াম প্যাকেজ।</p>
   <div id="homeMarketplace"></div>
+</div></section>
+
+<section class="blk" id="new-year-how"><div class="wrap">
+  <p class="kicker" style="text-align:center;color:var(--pr);font-weight:700">🎉 নতুন বছর বুকিং</p>
+  <h2>জানুয়ারির স্লট আগেভাগে ধরে রাখুন — অগ্রিম বুকিংয়ে ১০% ছাড়</h2>
+  <p class="sub" style="text-align:center;color:var(--mu)">নতুন বছরে ভালো শিক্ষকের সময় দ্রুত ভরে যায় — এখনই বুক করে নিশ্চিন্ত থাকুন।</p>
+  <div class="ny-steps">
+    <div class="ny-step"><strong>১. শিক্ষক ও প্যাকেজ বাছুন</strong><p class="note">শিক্ষকের গিগ খুলে “নতুন বছর — জানুয়ারির স্লট বুক করুন” চাপুন, অথবা উপরের ব্যানার থেকে শিক্ষক খুঁজুন।</p></div>
+    <div class="ny-step"><strong>২. জানুয়ারির তারিখ ও সময় দিন</strong><p class="note">প্রথম ক্লাসের তারিখ জানুয়ারির মধ্যে হতে হবে। সাপ্তাহিক দিন ও সময়ও লিখে দিন।</p></div>
+    <div class="ny-step"><strong>৩. ১০% ছাড়ে অগ্রিম escrow পেমেন্ট</strong><p class="note">যেমন ফি ৳২,০০০ হলে অভিভাবক দেবেন ৳১,৮০০, শিক্ষক পাবেন ৳১,৭০০ (মূল ফির ৮৫%), প্ল্যাটফর্ম রাখবে ৳১০০ (৫%)। ছাড়ের ৳২০০ প্ল্যাটফর্মের ১৫% কমিশন থেকে যাবে — মালিকের পকেট থেকে নয়, শিক্ষকের টাকা থেকেও নয়। বিকাশ/নগদে আগাম পাঠিয়ে TrxID দিন; টাকা escrow-তে জমা থাকবে।</p></div>
+  </div>
+  <p style="text-align:center;margin-top:18px"><button class="btn" id="nyHowBtn" type="button">📅 ১০% ছাড়ে শিক্ষক বেছে স্লট বুক করুন</button></p>
 </div></section>
 
 <div class="wrap"><div class="ad-slot" data-ad-slot="home" aria-label="বিজ্ঞাপন"><strong>📣 বিজ্ঞাপনের জায়গা</strong><small>AdSense চালু হলে এখানে বিজ্ঞাপন দেখাবে।</small></div></div>
@@ -412,6 +441,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     <a class="feat-item" href="#quran" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ আল-কুরআন — ১১৪ সূরা, অনুবাদ ও তিলাওয়াত</a>
     <a class="feat-item" href="#hadith" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ সিহাহ সিত্তাহ হাদিস (বাংলা)</a>
     <a class="feat-item" href="#unique" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ বইয়ের অডিও পাঠ</a>
+    <a class="feat-item" href="#new-year-booking" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ 🎉 নতুন বছর — জানুয়ারির স্লট অগ্রিম বুকিংয়ে ১০% ছাড় (কমিশন থেকে)</a>
     <a class="feat-item" href="#payment" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ আগাম বিল, টাকা অ্যাপে জমা (Escrow)</a>
     <a class="feat-item" href="#payment" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ বিকাশ ও নগদে পেমেন্ট</a>
     <a class="feat-item" href="#payment" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ TrxID জমা ও যাচাই</a>
@@ -1794,7 +1824,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       var orders = res[0] || [], stats = [], note = "";
       if (role === "teacher") {
         var earned = orders.filter(function(o){ return o.teacher_id===user.id && ["accepted","active","completed"].indexOf(o.status)>=0; })
-          .reduce(function(a,o){ return a + Math.round((Number(o.amount)||0)*0.85); }, 0);
+          .reduce(function(a,o){ return a + Math.round(teacherPayoutBase(o)*0.85); }, 0);
         var taken = (res[1]||[]).filter(function(x){ return ["pending","approved","paid"].indexOf(x.status)>=0; })
           .reduce(function(a,x){ return a + (Number(x.amount)||0); }, 0);
         var saved = Math.max((res[2]||[]).reduce(function(a,x){
@@ -6980,6 +7010,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       '<p class="note">'+(pkgs.length>1 ? bn(pkgs.length)+'টি প্যাকেজ — বেসিক থেকে প্রিমিয়াম পর্যন্ত দাম।' : 'একটি প্যাকেজের মাসিক ফি।')+
       ' অগ্রিম টাকা escrow-তে জমা থাকবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
       '<button class="btn full" id="gigStickyOrder">📦 অর্ডার করুন — শুরু '+(range.min?tk(range.min):"আলোচনা")+'</button>'+
+      '<button class="btn full" id="gigNyOrder" style="margin-top:8px;background:#b45309;border-color:#b45309">🎉 নতুন বছর — ১০% ছাড়ে জানুয়ারির স্লট বুক করুন</button>'+
       '<button class="btn ghost full" id="gigAskBtn" style="margin-top:8px">❓ অর্ডারের আগে প্রশ্ন করুন</button>'+
       '<button class="btn ghost full" id="gigContactBtn" style="margin-top:8px">💬 শিক্ষককে বার্তা পাঠান</button>'+
       '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="gigFavBtn" style="flex:1">'+(isFav(g)?"♥ প্রিয়":"♡ প্রিয় করুন")+'</button>'+
@@ -7033,6 +7064,10 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     m.querySelector("#gigStickyOrder").onclick = function(){
       var cheapest = pkgs.slice().sort(function(a,b){ return (Number(a.price)||1e12)-(Number(b.price)||1e12); })[0];
       gigOrder(g, cheapest);
+    };
+    m.querySelector("#gigNyOrder").onclick = function(){
+      var cheapest = pkgs.slice().sort(function(a,b){ return (Number(a.price)||1e12)-(Number(b.price)||1e12); })[0];
+      gigOrder(g, cheapest, { newYear:true });
     };
     m.querySelectorAll(".gig-order").forEach(function(b){
       b.onclick = function(){ gigOrder(g, gigPkgs(g)[Number(b.getAttribute("data-i"))]); };
@@ -7088,27 +7123,45 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       toast(ok ? "বার্তা পাঠানো হয়েছে।" : "বার্তা এই ডিভাইসে সংরক্ষিত হয়েছে; সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন।");
     };
   }
-  function gigOrder(g, pkg) {
-    if (gigNeedLogin("অর্ডার করতে")) return;
+  var nyBookingMode = false;
+  var NY_DISCOUNT_PERCENT = 10; // funded from platform commission (15% -> 5%), never owner pocket, teacher still 85% of original fee
+  function nyJanYear() { var n = new Date(); return n.getMonth() === 0 ? n.getFullYear() : n.getFullYear() + 1; }
+  function nyPayable(price) { return Math.round((Number(price)||0) * (100 - NY_DISCOUNT_PERCENT) / 100); }
+  function teacherPayoutBase(o) {
+    var orig = Number(o && o.original_amount) || 0;
+    if (o && (o.booking_type === "new_year" || o.discount_funded_by === "platform_commission") && orig) return orig;
+    return Number(o && o.amount) || 0;
+  }
+  function gigOrder(g, pkg, opts) {
+    var ny = !!(opts && opts.newYear) || nyBookingMode;
+    var nyYear = nyJanYear();
+    if (gigNeedLogin(ny ? "জানুয়ারির স্লট বুক করতে" : "অর্ডার করতে")) return;
     pkg = pkg || gigPkgs(g)[0] || {};
-    var m = gigModal("<h2>অর্ডার: "+escHtml(g.title||"")+"</h2>"+
+    var m = gigModal((ny ? "<h2>🎉 নতুন বছর বুকিং: " : "<h2>অর্ডার: ")+escHtml(g.title||"")+"</h2>"+
+      (ny ? '<div class="kv"><span>বুকিংয়ের মাস</span><strong>জানুয়ারি '+bn(nyYear)+'</strong></div>'+
+            '<p class="note">📅 জানুয়ারির প্রথম ক্লাসের তারিখ ও সময় বেছে স্লট ধরে রাখুন। অগ্রিম টাকা নিরাপদ escrow-তে জমা থাকবে — পেমেন্ট যাচাইয়ের পর শিক্ষক বুকিং গ্রহণ করবেন, ক্লাস ঠিকমতো হলে মাস শেষে শিক্ষক ৮৫% পাবেন।</p>' : "")+
       '<div class="kv"><span>প্যাকেজ</span><strong>'+escHtml(pkg.name||"বেসিক")+'</strong></div>'+
       '<div class="kv"><span>মাসিক ফি</span><strong>'+(pkg.price?tk(pkg.price):"আলোচনা")+'</strong></div>'+
+      (ny && pkg.price ? '<div class="kv"><span>🎉 অগ্রিম বুকিং ছাড় (১০%, প্ল্যাটফর্মের কমিশন থেকে)</span><strong>−'+tk((Number(pkg.price)||0)-nyPayable(pkg.price))+'</strong></div>'+
+        '<div class="kv"><span>আপনি দেবেন (৯০%)</span><strong>'+tk(nyPayable(pkg.price))+'</strong></div>'+
+        '<div class="kv"><span>শিক্ষক পাবেন (মূল ফির ৮৫%, ছাড়ে কমবে না)</span><strong>'+tk(Math.round((Number(pkg.price)||0)*0.85))+'</strong></div>'+
+        '<div class="kv"><span>প্ল্যাটফর্ম রাখবে (১৫%-এর বদলে ৫%)</span><strong>'+tk(nyPayable(pkg.price)-Math.round((Number(pkg.price)||0)*0.85))+'</strong></div>'+
+        '<p class="note">✅ ছাড়ের টাকা প্ল্যাটফর্মের কমিশন থেকে যাবে — মালিকের পকেট থেকে নয়, শিক্ষকের প্রাপ্য থেকেও নয়। অন্য কুপন এই ছাড়ের সঙ্গে একসাথে চলবে না।</p>' : "")+
       '<div class="kv"><span>সপ্তাহে ক্লাস</span><strong>'+(pkg.classes?bn(pkg.classes)+"টি":"—")+'</strong></div>'+
       '<label>শিক্ষার্থীর নাম</label><input id="goStudent" placeholder="নাম">'+
       '<label>ক্লাস/স্তর</label><input id="goClass" value="'+escHtml(g.class_level||"")+'" placeholder="যেমন: ক্লাস ৮">'+
-      '<label>পছন্দের দিন ও সময় (ডেলিভারি = ক্লাসের সময়সূচি)</label><input id="goSched" placeholder="যেমন: শনি-সোম-বুধ, সন্ধ্যা ৭টা">'+
-      '<label>প্রথম ক্লাসের তারিখ ও সময়</label><input id="goFirst" type="datetime-local">'+
+      '<label>'+(ny?"জানুয়ারির সাপ্তাহিক দিন ও সময়":"পছন্দের দিন ও সময় (ডেলিভারি = ক্লাসের সময়সূচি)")+'</label><input id="goSched" placeholder="যেমন: শনি-সোম-বুধ, সন্ধ্যা ৭টা">'+
+      '<label>'+(ny?"জানুয়ারির প্রথম ক্লাসের তারিখ ও সময় (স্লট)":"প্রথম ক্লাসের তারিখ ও সময়")+'</label><input id="goFirst" type="datetime-local"'+(ny?' min="'+nyYear+'-01-01T00:00" max="'+nyYear+'-01-31T23:59" value="'+nyYear+'-01-01T19:00"':"")+'>'+
       '<label>কুপন/ছাড় কোড (থাকলে)</label><div style="display:flex;gap:8px"><input id="goCoupon" placeholder="যেমন: EID10" style="text-transform:uppercase"><button class="btn ghost" id="goCouponBtn" type="button">কোড প্রয়োগ</button></div>'+
       '<p class="note" id="goCouponMsg"></p>'+
-      '<div class="kv"><span>ছাড়ের পর পরিশোধযোগ্য</span><strong id="goTotal">'+(pkg.price?tk(pkg.price):"আলোচনা")+'</strong></div>'+
+      '<div class="kv"><span>ছাড়ের পর পরিশোধযোগ্য</span><strong id="goTotal">'+(pkg.price?tk(ny?nyPayable(pkg.price):pkg.price):"আলোচনা")+'</strong></div>'+
       '<label>পেমেন্ট মাধ্যম</label><select id="goMethod"><option value="bkash">বিকাশ — '+escHtml(PAYMENT_CONFIG.bkash)+'</option><option value="nagad">নগদ — '+escHtml(PAYMENT_CONFIG.nagad)+'</option><option value="usdt-trc20">Crypto USDT — TRC20 (Tron)</option><option value="usdt-bep20">Crypto USDT — BEP20 (BSC)</option></select>'+
       '<button class="btn ghost" id="goCopyBank" type="button" style="display:none">📋 অ্যাকাউন্ট নম্বর কপি করুন</button>'+'<p class="note" id="goPayNote">উপরের নম্বরে Send Money করে TrxID দিন। টাকা অ্যাপে escrow জমা থাকবে; যাচাইয়ের পর অর্ডার চালু হবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
       '<label id="goSenderLab">যে নম্বর থেকে পাঠিয়েছেন</label><input id="goSender" type="tel" placeholder="01XXXXXXXXX">'+
-      '<label>কত টাকা পাঠিয়েছেন (টাকা)</label><input id="goAmt" type="number" min="1" value="'+(Number(pkg.price)||0)+'">'+
+      '<label>কত টাকা পাঠিয়েছেন (টাকা)</label><input id="goAmt" type="number" min="1" value="'+(ny?nyPayable(pkg.price):(Number(pkg.price)||0))+'">'+
       '<label id="goTrxLab">Transaction ID (TrxID)</label><input id="goTrx" placeholder="যেমন: 9HX7K2LMNP">'+
       '<p class="note">⚠️ TrxID একবারই ব্যবহার করা যাবে। পাঠানো টাকা প্যাকেজের দামের সঙ্গে মিলতে হবে।</p>'+
-      '<button class="btn full" id="goSubmit" style="margin-top:14px">অর্ডার জমা দিন</button>', true);
+      '<button class="btn full" id="goSubmit" style="margin-top:14px">'+(ny?"🎉 ১০% ছাড়ে জানুয়ারির স্লট বুক করুন (অগ্রিম escrow)":"অর্ডার জমা দিন")+'</button>', true);
     m.querySelector("#goMethod").onchange = function(){
       var v = this.value, note = m.querySelector("#goPayNote");
       var sLab = m.querySelector("#goSenderLab"), tLab = m.querySelector("#goTrxLab");
@@ -7144,6 +7197,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     m.querySelector("#goCopyBank").onclick = function(){ if (navigator.clipboard) navigator.clipboard.writeText(PAYMENT_CONFIG.bankAccountNo); this.textContent = "✅ কপি হয়েছে"; };
     var appliedCoupon = null;
     m.querySelector("#goCouponBtn").onclick = async function(){
+      if (ny) { appliedCoupon = null; m.querySelector("#goCouponMsg").textContent = "🎉 অগ্রিম বুকিংয়ের ১০% ছাড় (কমিশন থেকে) ইতিমধ্যে দেওয়া হয়েছে — অন্য কুপন একসাথে চলবে না।"; return; }
       var code = m.querySelector("#goCoupon").value.trim().toUpperCase();
       var msgEl = m.querySelector("#goCouponMsg");
       if (!code) { appliedCoupon = null; m.querySelector("#goTotal").textContent = pkg.price?tk(pkg.price):"আলোচনা"; msgEl.textContent=""; return; }
@@ -7159,19 +7213,35 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       var student = m.querySelector("#goStudent").value.trim();
       var trx = m.querySelector("#goTrx").value.trim().toUpperCase();
       if (!student) return toast("শিক্ষার্থীর নাম দিন।");
+      if (ny) {
+        if (!m.querySelector("#goSched").value.trim()) return toast("জানুয়ারির সাপ্তাহিক দিন ও সময় লিখুন।");
+        var fv = m.querySelector("#goFirst").value;
+        if (!fv) return toast("জানুয়ারির প্রথম ক্লাসের তারিখ ও সময় বেছে নিন।");
+        var fd = new Date(fv);
+        if (isNaN(fd.getTime()) || fd.getFullYear() !== nyYear || fd.getMonth() !== 0)
+          return toast("স্লটের তারিখ জানুয়ারি "+bn(nyYear)+" এর মধ্যে হতে হবে।");
+      }
       if (!trx) return toast(m.querySelector("#goMethod").value.indexOf("usdt")===0 ? "পেমেন্টের TxID/TxHash দিন।" : "পেমেন্টের TrxID দিন।");
-      var dueAmt = appliedCoupon ? Math.round((Number(pkg.price)||0)*(100-Number(appliedCoupon.percent))/100) : (Number(pkg.price)||0);
+      var dueAmt = ny ? nyPayable(pkg.price) : (appliedCoupon ? Math.round((Number(pkg.price)||0)*(100-Number(appliedCoupon.percent))/100) : (Number(pkg.price)||0));
       var tc2 = trxCheck(m.querySelector("#goMethod").value, trx, m.querySelector("#goSender").value.trim(),
         m.querySelector("#goMethod").value.indexOf("usdt")===0 ? dueAmt : Number(m.querySelector("#goAmt").value), dueAmt);
       if (tc2) return toast(tc2);
       if (await trxDuplicate(trx)) return toast("এই TrxID আগেই ব্যবহার করা হয়েছে। এক TrxID দিয়ে দুইবার অর্ডার হবে না।");
       var order = { id:uid(), gig_id:String(g.id), gig_title:g.title, teacher_id:g.teacher_id||"", teacher_name:g.teacher_name,
-        buyer_id:user.id, buyer_name:displayName, package_name:pkg.name||"বেসিক",
+        buyer_id:user.id, buyer_name:displayName,
+        booking_type:ny?"new_year":"regular", booking_month:ny?(nyYear+"-01"):"",
+        slot_at:ny&&m.querySelector("#goFirst").value?new Date(m.querySelector("#goFirst").value).toISOString():"",
+        package_name:(ny?"🎉 নতুন বছর জানুয়ারি "+nyYear+" বুকিং — ":"")+(pkg.name||"বেসিক"),
         original_amount:Number(pkg.price)||0,
-        coupon_code:appliedCoupon?appliedCoupon.code:"", discount_percent:appliedCoupon?Number(appliedCoupon.percent):0,
-        amount:appliedCoupon?Math.round((Number(pkg.price)||0)*(100-Number(appliedCoupon.percent))/100):(Number(pkg.price)||0),
+        coupon_code:ny?"NEWYEAR10":(appliedCoupon?appliedCoupon.code:""),
+        discount_percent:ny?NY_DISCOUNT_PERCENT:(appliedCoupon?Number(appliedCoupon.percent):0),
+        discount_funded_by:ny?"platform_commission":"",
+        teacher_amount:ny?Math.round((Number(pkg.price)||0)*0.85):Math.round(dueAmt*0.85),
+        platform_amount:dueAmt-(ny?Math.round((Number(pkg.price)||0)*0.85):Math.round(dueAmt*0.85)),
+        amount:dueAmt,
         first_class_at:m.querySelector("#goFirst").value?new Date(m.querySelector("#goFirst").value).toISOString():"",
-        student:student, class_level:m.querySelector("#goClass").value.trim(), schedule:m.querySelector("#goSched").value.trim(),
+        student:student, class_level:m.querySelector("#goClass").value.trim(),
+        schedule:(ny?"[নতুন বছর জানুয়ারি "+nyYear+" বুকিং] ":"")+m.querySelector("#goSched").value.trim(),
         method:m.querySelector("#goMethod").value, sender:m.querySelector("#goSender").value.trim(), trx_id:trx,
         status:"pending", created_at:new Date().toISOString() };
       var list = lsGet("ot-orders", []); list.unshift(order); lsSet("ot-orders", list);
@@ -7181,15 +7251,18 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           package_name:order.package_name, amount:order.amount, original_amount:order.original_amount,
           coupon_code:order.coupon_code||null, discount_percent:order.discount_percent,
           first_class_at:order.first_class_at||null, student:student, class_level:order.class_level,
-          schedule:order.schedule, method:order.method, sender:order.sender, trx_id:trx, status:"pending" };
+          schedule:order.schedule, method:order.method, sender:order.sender, trx_id:trx, status:"pending",
+          booking_type:order.booking_type, booking_month:order.booking_month||null, slot_at:order.slot_at||null,
+          discount_funded_by:order.discount_funded_by||null, teacher_amount:order.teacher_amount, platform_amount:order.platform_amount };
         ok = await tryInsert("orders", rowNew);
-        if (!ok) { var rowOld = Object.assign({}, rowNew); delete rowOld.original_amount; delete rowOld.coupon_code; delete rowOld.discount_percent; delete rowOld.first_class_at; ok = await tryInsert("orders", rowOld); }
+        if (!ok) { var rowOld = Object.assign({}, rowNew); delete rowOld.original_amount; delete rowOld.coupon_code; delete rowOld.discount_percent; delete rowOld.first_class_at; delete rowOld.booking_type; delete rowOld.booking_month; delete rowOld.slot_at; delete rowOld.discount_funded_by; delete rowOld.teacher_amount; delete rowOld.platform_amount; ok = await tryInsert("orders", rowOld); }
         if (appliedCoupon) bumpCoupon(appliedCoupon);
-        await tryInsert("payment_submissions", { user_id:user.id, method:order.method, sender:order.sender, trx_id:trx, amount:order.amount, note:"গিগ অর্ডার: "+g.title });
+        await tryInsert("payment_submissions", { user_id:user.id, method:order.method, sender:order.sender, trx_id:trx, amount:order.amount, note:(ny?"🎉 নতুন বছর জানুয়ারি "+nyYear+" স্লট বুকিং, ১০% ছাড় প্ল্যাটফর্মের কমিশন থেকে (শিক্ষক মূল ফির ৮৫%, প্ল্যাটফর্ম ৫%), অগ্রিম escrow: ":"গিগ অর্ডার: ")+g.title });
       }
       trxRemember(trx);
       m.remove();
-      toast(ok ? "অর্ডার জমা হয়েছে — পেমেন্ট যাচাইয়ের পর শিক্ষক গ্রহণ করবেন।" : "অর্ডার এই ডিভাইসে জমা হয়েছে; সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন।");
+      nyBookingMode = false;
+      toast(ok ? (ny?"🎉 ১০% ছাড়ে জানুয়ারির স্লট বুকিং জমা হয়েছে — ছাড় কমিশন থেকে, অগ্রিম টাকা escrow-তে, পেমেন্ট যাচাইয়ের পর শিক্ষক গ্রহণ করবেন।":"অর্ডার জমা হয়েছে — পেমেন্ট যাচাইয়ের পর শিক্ষক গ্রহণ করবেন।") : "বুকিং এই ডিভাইসে জমা হয়েছে; সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন।");
     };
   }
 
@@ -7707,7 +7780,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var headEl = c.querySelector("#myGigHead");
     if (headEl) headEl.textContent = "আমার গিগ ("+bn(activeNow)+"/"+bn(lvlInfo.gigLimit)+"টি সক্রিয়, মোট "+bn(mine.length)+"টি, খসড়া "+bn(mine.filter(function(g){return g.status==="draft";}).length)+"টি)";
     var earn = orders.filter(function(o){ return ["accepted","active","completed"].indexOf(o.status)>=0; })
-      .reduce(function(a,o){ return a+(Number(o.amount)||0)*0.85; },0);
+      .reduce(function(a,o){ return a+teacherPayoutBase(o)*0.85; },0);
     var conv = clk ? (orders.filter(function(o){return o.status!=="cancelled";}).length/clk*100).toFixed(1)+"%" : "—";
     box.innerHTML = [["👀 মোট Impressions",bn(imp)],["🖱️ মোট Clicks",bn(clk)],
       ["📦 মোট অর্ডার",bn(orders.length)],["🎯 Conversion",bn(conv)],["💰 আয় (৮৫%)",tk(earn)]]
@@ -7749,6 +7822,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           ["শিক্ষক: "+(o.teacher_name||"")+" • প্যাকেজ: "+(o.package_name||"")+" • "+tk(o.amount)+"/মাস",
            "শিক্ষার্থী: "+(o.student||"")+" ("+(o.class_level||"")+") • সময়সূচি: "+(o.schedule||"ঠিক হয়নি"),
            "পেমেন্ট: "+(o.method||"")+" • TrxID: "+(o.trx_id||"")+" • "+dt(o.created_at),
+           (o.booking_type==="new_year" || String(o.package_name||"").indexOf("নতুন বছর")>=0) ? "🎉 নতুন বছর বুকিং — জানুয়ারির স্লট"+(o.slot_at?" • স্লট: "+new Date(o.slot_at).toLocaleString("bn-BD"):"")+" • অগ্রিম টাকা escrow-তে • ১০% ছাড় প্ল্যাটফর্মের কমিশন থেকে (শিক্ষক মূল ফির ৮৫%, প্ল্যাটফর্ম ৫%)" : "",
            o.coupon_code ? "🎟️ কুপন "+o.coupon_code+" — "+bn(o.discount_percent||0)+"% ছাড় (আগের দাম "+tk(o.original_amount||o.amount)+")" : "",
            o.first_class_at ? "প্রথম ক্লাস: "+new Date(o.first_class_at).toLocaleString("bn-BD") : "প্রথম ক্লাসের সময় এখনো ঠিক হয়নি"]);
         var rowB = el("div","gig-btnrow");
@@ -8087,7 +8161,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         source = "গৃহীত/চলমান/সম্পন্ন অর্ডারের ৮৫% থেকে (আনুমানিক)";
         orders.filter(function(o){ return ["accepted","active","completed"].indexOf(o.status) >= 0; }).forEach(function(o){
           var k = String(o.created_at || "").slice(0,7); if (!k) return;
-          byMonth[k] = (byMonth[k]||0) + Math.round((Number(o.amount)||0)*0.85);
+          byMonth[k] = (byMonth[k]||0) + Math.round(teacherPayoutBase(o)*0.85);
         });
       }
       var months = [];
@@ -8466,7 +8540,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       c.innerHTML = "";
       if (role==="teacher") {
         var earned = orders.filter(function(o){ return o.teacher_id===user.id && ["accepted","active","completed"].indexOf(o.status)>=0; })
-          .reduce(function(a,o){ return a + Math.round((Number(o.amount)||0)*0.85); }, 0);
+          .reduce(function(a,o){ return a + Math.round(teacherPayoutBase(o)*0.85); }, 0);
         var taken = list.filter(function(x){ return ["pending","approved","paid"].indexOf(x.status)>=0; })
           .reduce(function(a,x){ return a + (Number(x.amount)||0); }, 0);
         var savedBal = Math.max(savings.reduce(function(a,x){
@@ -9943,7 +10017,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       noteBox(b,"শেষ ৮ সপ্তাহের আয় (গৃহীত/চলমান/সম্পন্ন অর্ডারের ৮৫%)। অর্ডার না থাকলে গ্রাফ খালি দেখাবে — ভুয়া আয় নয়।");
       var orders=lsGet("ot-orders",[]).filter(function(o){return ["accepted","active","completed"].indexOf(o.status)>-1;});
       var weeks=[0,0,0,0,0,0,0,0],now=Date.now();
-      orders.forEach(function(o){ var t=new Date(o.created_at||o.first_class_at||0).getTime(); var i=7-Math.floor((now-t)/(7*864e5)); if(i>=0&&i<8)weeks[i]+=Math.round((Number(o.amount)||0)*0.85); });
+      orders.forEach(function(o){ var t=new Date(o.created_at||o.first_class_at||0).getTime(); var i=7-Math.floor((now-t)/(7*864e5)); if(i>=0&&i<8)weeks[i]+=Math.round(teacherPayoutBase(o)*0.85); });
       var max=Math.max.apply(null,weeks.concat([1]));
       var svg='<svg viewBox="0 0 320 170" style="width:100%;max-width:520px;display:block">';
       weeks.forEach(function(v,i){ var h=Math.round(v/max*110); svg+='<rect x="'+(18+i*38)+'" y="'+(135-h)+'" width="26" height="'+h+'" rx="4" fill="#0b7a4b"></rect><text x="'+(31+i*38)+'" y="152" text-anchor="middle" font-size="10">স'+bn(i+1)+'</text><text x="'+(31+i*38)+'" y="'+(128-h)+'" text-anchor="middle" font-size="9">৳'+bn(v)+'</text>'; });
@@ -10335,6 +10409,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         else if (++tries > 30) clearInterval(iv);
       }, 200);
     };
+    function nyGo() {
+      nyBookingMode = true;
+      var mp = $("marketplace"); if (mp) mp.scrollIntoView({ behavior: "smooth" });
+      toast("🎉 শিক্ষক বেছে প্যাকেজে অর্ডার করুন — অগ্রিম বুকিংয়ে ১০% ছাড় (কমিশন থেকে) চালু আছে।");
+    }
+    if ($("nyBannerBtn")) $("nyBannerBtn").onclick = nyGo;
+    if ($("nyHowBtn")) $("nyHowBtn").onclick = nyGo;
     if ($("homeClassBtn")) $("homeClassBtn").onclick = function () {
       var box = $("homeClassBox");
       if (box.hasChildNodes()) { box.innerHTML = ""; return; }
