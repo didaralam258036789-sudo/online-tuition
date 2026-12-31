@@ -139,6 +139,10 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 .feed-comments{margin-top:10px;border-top:1px solid var(--bd);padding-top:8px}
 .feed-comment{background:var(--pr2);border-radius:8px;padding:7px 10px;margin:6px 0;font-size:14px}
 .feed-crow{display:flex;gap:8px;margin-top:8px}.feed-crow input{flex:1}
+.ad-slot{margin:18px auto;max-width:970px;min-height:100px;border:1.5px dashed var(--bd);border-radius:14px;background:var(--card);color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:18px 14px;overflow:hidden}
+.ad-slot strong{color:var(--tx);font-size:16px}.ad-slot small{font-size:13px}
+.ad-slot ins.adsbygoogle{display:block;width:100%}
+.ad-slot.ad-live{border-style:solid;padding:8px}
 @media(max-width:760px){.book-frame{height:62vh}.ar-text{font-size:26px}}
 .allfeat{background:linear-gradient(180deg,var(--pr2),var(--bg));padding:64px 0 40px}
 .allfeat+.wrap .stats{margin-top:6px}
@@ -336,6 +340,8 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   <p class="sub" style="text-align:center;color:var(--mu)">প্রতিটি গিগে শিক্ষকের প্রোফাইল, রেটিং ও বেসিক/স্ট্যান্ডার্ড/প্রিমিয়াম প্যাকেজ — Fiverr-এর মতোই।</p>
   <div id="homeMarketplace"></div>
 </div></section>
+
+<div class="wrap"><div class="ad-slot" data-ad-slot="home" aria-label="বিজ্ঞাপন"><strong>📣 বিজ্ঞাপনের জায়গা</strong><small>AdSense চালু হলে এখানে বিজ্ঞাপন দেখাবে।</small></div></div>
 
 <section class="blk" id="high-demand"><div class="wrap">
   <p class="kicker" style="text-align:center;color:var(--pr);font-weight:700">🔥 বেশি চাহিদার টিউশন</p>
@@ -761,7 +767,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
 
   var MENUS = {
     parent: [["overview","ড্যাশবোর্ড"],["demand","🔥 বেশি চাহিদার টিউশন"],["market","🛍️ শিক্ষক গিগ খুঁজুন"],["orders","📦 আমার অর্ডার"],["favorites","❤️ প্রিয় শিক্ষক"],["wallet","👛 আমার ওয়ালেট"],["questions","❓ শিক্ষককে প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
-    admin: [["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["analytics","📊 অ্যানালিটিক্স"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["asecurity","🛡️ নিরাপত্তা / সন্দেহজনক অ্যাকাউন্ট"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
+    admin: [["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["adsettings","📣 বিজ্ঞাপন সেটিংস (AdSense)"],["analytics","📊 অ্যানালিটিক্স"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["asecurity","🛡️ নিরাপত্তা / সন্দেহজনক অ্যাকাউন্ট"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
     teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["skilltest","🎓 বিষয় স্কিল টেস্ট"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["withdrawals","💸 টাকা উত্তোলন"],["gigviews","👁️ গিগ ভিউ"],["questions","❓ অভিভাবকের প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
   };
   var EMPTY = {
@@ -3172,6 +3178,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       composer.appendChild(lb);
     }
     c.appendChild(composer);
+    c.appendChild(adSlotEl("feed"));
     var list = el("div"); list.style.marginTop = "14px"; c.appendChild(list);
 
     function allPosts() {
@@ -3259,7 +3266,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       });
       if (_all.length > feedShown) { var mb = el("button","btn ghost full","আরও পোস্ট দেখুন ("+bn(_all.length-feedShown)+"টি বাকি)"); mb.onclick=function(){feedShown+=10;drawFeed();}; list.appendChild(mb); }
     }
-    drawFeed();
+    drawFeed(); renderAdSlots(c);
     if (db) {
       db.from("posts").select("*").order("created_at", { ascending: false }).limit(50).then(function (r) {
         if (r.error || !r.data || !r.data.length) return;
@@ -7311,7 +7318,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       '<label class="gig-check"><input type="checkbox" id="gfFemale"> মহিলা শিক্ষিকা</label>'+
       '<label class="gig-check"><input type="checkbox" id="gfVerified"> ✔ শুধু ভেরিফাইড শিক্ষক</label>'+
       '<select id="gfSort"><option value="rel">প্রাসঙ্গিক</option><option value="rating">রেটিং বেশি</option><option value="priceAsc">দাম কম থেকে বেশি</option><option value="priceDesc">দাম বেশি থেকে কম</option></select>'+
-      '</div><p class="note" id="gigCount"></p><div class="gig-grid" id="gigGrid"></div>';
+      '</div><p class="note" id="gigCount"></p><div class="ad-slot" data-ad-slot="gig" aria-label="বিজ্ঞাপন"><strong>📣 বিজ্ঞাপনের জায়গা</strong><small>AdSense চালু হলে এখানে বিজ্ঞাপন দেখাবে।</small></div><div class="gig-grid" id="gigGrid"></div>';
     var bar = wrap.querySelector("#gigCatBar");
     GIG_CATS.forEach(function(cat){
       var b = el("button","gig-chip"+(gigState.cat===cat?" on":""), (GIG_ICON[cat]?GIG_ICON[cat]+" ":"")+cat);
@@ -7369,7 +7376,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       }
       var shown=0;function more(){var frag=document.createDocumentFragment();list.slice(shown,shown+12).forEach(function(g){frag.appendChild(gigCard(g));});grid.appendChild(frag);shown+=12;var old=grid.querySelector(".gig-more");if(old)old.remove();if(shown<list.length){var mb=el("button","btn ghost gig-more","আরও গিগ দেখুন ("+bn(list.length-shown)+"টি বাকি)");mb.style.gridColumn="1/-1";mb.onclick=more;grid.appendChild(mb);}}more();
     }
-    draw(); renderStrips(); renderMonthTeacher();
+    draw(); renderStrips(); renderMonthTeacher(); renderAdSlots(wrap);
     if (!gigLoaded || !db) {
       var tries = 0;
       (function retry(){
@@ -8667,6 +8674,95 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     catch (e) { return ""; }
   }
   var USDT_WARN = "⚠️ সতর্কতা: ক্রিপ্টোর দাম ওঠানামা করে — পাঠানোর মুহূর্তের USDT মূল্যেই হিসাব হবে। ভুল নেটওয়ার্কে (TRC20-এর বদলে BEP20 বা উল্টো) পাঠালে টাকা চিরতরে হারিয়ে যেতে পারে, ফেরত পাওয়া যাবে না। নিজের দেশের আইনে ক্রিপ্টো লেনদেন বৈধ কিনা আগে যাচাই করুন। টাকা escrow-তে জমা থাকবে; TxID/TxHash যাচাইয়ের পরই অর্ডার চালু হবে।";
+
+  /* ---- AdSense বিজ্ঞাপন: Publisher ID না থাকলে স্ক্রিপ্ট লোড হয় না ---- */
+  function adsenseCfg() {
+    try { return JSON.parse(localStorage.getItem("ot-adsense") || "{}") || {}; } catch (e) { return {}; }
+  }
+  function adsensePublisher() {
+    var id = String(adsenseCfg().publisher || "").trim();
+    if (/^pub-\d+$/.test(id)) id = "ca-" + id;
+    return /^ca-pub-\d+$/.test(id) ? id : "";
+  }
+  var adsenseScriptLoaded = false;
+  function loadAdSense() {
+    var pub = adsensePublisher();
+    if (!pub || adsenseScriptLoaded) return !!pub;
+    adsenseScriptLoaded = true;
+    var sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(pub);
+    sc.crossOrigin = "anonymous";
+    document.head.appendChild(sc);
+    return true;
+  }
+  function adSlotEl(name) {
+    var d = el("div", "ad-slot");
+    d.setAttribute("data-ad-slot", name);
+    d.setAttribute("aria-label", "বিজ্ঞাপন");
+    d.innerHTML = "<strong>📣 বিজ্ঞাপনের জায়গা</strong><small>AdSense চালু হলে এখানে বিজ্ঞাপন দেখাবে।</small>";
+    return d;
+  }
+  function renderAdSlots(root) {
+    var pub = adsensePublisher();
+    var slots = (adsenseCfg().slots || {});
+    (root || document).querySelectorAll(".ad-slot:not([data-ad-done])").forEach(function (box) {
+      var name = box.getAttribute("data-ad-slot") || "";
+      var slotId = String(slots[name] || "").trim();
+      if (!pub) {
+        box.innerHTML = "<strong>📣 বিজ্ঞাপনের জায়গা</strong><small>AdSense চালু হলে এখানে বিজ্ঞাপন দেখাবে।</small>";
+        return;
+      }
+      loadAdSense();
+      box.setAttribute("data-ad-done", "1");
+      if (/^\d+$/.test(slotId)) {
+        box.classList.add("ad-live");
+        box.innerHTML = "";
+        var ins = document.createElement("ins");
+        ins.className = "adsbygoogle";
+        ins.style.display = "block";
+        ins.setAttribute("data-ad-client", pub);
+        ins.setAttribute("data-ad-slot", slotId);
+        ins.setAttribute("data-ad-format", "auto");
+        ins.setAttribute("data-full-width-responsive", "true");
+        box.appendChild(ins);
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+      } else {
+        box.innerHTML = "<strong>📣 বিজ্ঞাপনের জায়গা</strong><small>AdSense চালু আছে — এই জায়গার Slot ID বসালে এখানে বিজ্ঞাপন দেখাবে (Auto ads চালু থাকলে Google নিজে জায়গা বেছে নিতে পারে)।</small>";
+      }
+    });
+  }
+  function adSettingsPanel(c) {
+    c.innerHTML = "";
+    var cfg = adsenseCfg(), slots = cfg.slots || {};
+    var card = el("div", "card");
+    card.innerHTML = "<h3>📣 বিজ্ঞাপন সেটিংস — Google AdSense</h3>" +
+      '<p class="note">নিজের AdSense <strong>Publisher ID</strong> (ca-pub-…) বসালে তবেই বিজ্ঞাপনের স্ক্রিপ্ট লোড হবে; ID না থাকলে হোমপেজ, ফিড ও গিগ তালিকায় শুধু “বিজ্ঞাপনের জায়গা” লেখা থাকবে, কোনো বিজ্ঞাপন চলবে না। প্রতিটি জায়গার জন্য AdSense থেকে তৈরি Ad unit-এর <strong>Slot ID</strong> বসালে সেই জায়গায় বিজ্ঞাপন দেখাবে।</p>' +
+      '<p class="note">⚠️ সৎ কথা: <strong>বিজ্ঞাপন থেকে আয়ের কোনো নিশ্চয়তা নেই।</strong> আয় নির্ভর করে আসল ভিজিটর, তাদের দেশ ও বিজ্ঞাপনে ক্লিকের ওপর; ভিজিটর কম হলে আয় প্রায় শূন্য হতে পারে। আগে Google-এর AdSense অনুমোদন লাগবে। নিজের সাইটের বিজ্ঞাপনে নিজে ক্লিক করবেন না বা অন্যকে ক্লিক করতে বলবেন না — এতে AdSense অ্যাকাউন্ট বন্ধ হয়ে যেতে পারে।</p>' +
+      '<p class="note">সেটিংস আপাতত এই ডিভাইসেই সংরক্ষিত থাকে; সব ভিজিটরের কাছে বিজ্ঞাপন দেখাতে Publisher ID সার্ভার সেটিংসে/সাইটের কোডে বসাতে হবে।</p>';
+    var pub = field(card, "AdSense Publisher ID", "text", "ca-pub-1234567890123456");
+    pub.value = cfg.publisher || "";
+    var home = field(card, "হোমপেজ Slot ID (ঐচ্ছিক)", "text", "শুধু সংখ্যা");
+    home.value = slots.home || "";
+    var feed = field(card, "ফিড Slot ID (ঐচ্ছিক)", "text", "শুধু সংখ্যা");
+    feed.value = slots.feed || "";
+    var gig = field(card, "গিগ তালিকা Slot ID (ঐচ্ছিক)", "text", "শুধু সংখ্যা");
+    gig.value = slots.gig || "";
+    var b = el("button", "btn", "সংরক্ষণ করুন"); b.style.marginTop = "12px";
+    b.onclick = function () {
+      var id = pub.value.trim();
+      if (/^pub-\d+$/.test(id)) id = "ca-" + id;
+      if (id && !/^ca-pub-\d+$/.test(id)) return toast("Publisher ID ঠিক মনে হচ্ছে না (ca-pub- দিয়ে শুরু, তারপর সংখ্যা)।");
+      var vals = { home: home.value.trim(), feed: feed.value.trim(), gig: gig.value.trim() };
+      for (var k in vals) if (vals[k] && !/^\d+$/.test(vals[k])) return toast("Slot ID শুধু সংখ্যা হতে হবে।");
+      try { localStorage.setItem("ot-adsense", JSON.stringify({ publisher: id, slots: vals })); } catch (err) {}
+      document.querySelectorAll(".ad-slot").forEach(function (x) { x.removeAttribute("data-ad-done"); x.classList.remove("ad-live"); });
+      renderAdSlots(document);
+      toast(id ? "AdSense Publisher ID সংরক্ষিত হয়েছে — বিজ্ঞাপন চালু।" : "Publisher ID খালি রাখা হয়েছে — বিজ্ঞাপন বন্ধ থাকবে।");
+    };
+    card.appendChild(b); c.appendChild(card);
+  }
+
   function paySettingsPanel(c) {
     c.innerHTML = "";
     var card = el("div","card");
@@ -9917,6 +10013,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   LOAD.questions = function(c){ questionsPanel(c); };
   LOAD.gigviews = function(c){ gigViewsPanel(c); };
   LOAD.paysettings = function(c){ paySettingsPanel(c); };
+  LOAD.adsettings = function(c){ adSettingsPanel(c); };
 
   LOAD.market = function(c){ marketplacePanel(c, true); };
   LOAD.demand = function(c){ return demandPanel(c); };
@@ -9932,6 +10029,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     arr.forEach(function (t) { var o = document.createElement("option"); o.value = t; o.textContent = t; $(id).appendChild(o); });
   }
   function init() {
+    renderAdSlots(document);
     fillSelect("sDistrict", DISTRICTS); fillSelect("sClass", CLASSES);
     lazyPanel("homeMarketplace", function(e){ marketplacePanel(e); });
     if ($("homeDemand")) skeleton($("homeDemand"));
