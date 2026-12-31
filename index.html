@@ -6691,7 +6691,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     if (db) {
       try {
         var res = await Promise.all([
-          db.from("gigs").select("*").eq("status","active").order("created_at",{ascending:false}).limit(200),
+          (user ? db.from("gigs").select("*").or("status.eq.active,teacher_id.eq."+user.id) : db.from("gigs").select("*").eq("status","active")).order("created_at",{ascending:false}).limit(200),
           db.from("profiles").select("id,full_name,role,district,verification_status,profile_photo").eq("role","teacher").limit(200),
           db.from("reviews").select("*").limit(500),
           db.from("teacher_tests").select("*").eq("passed", true).limit(500)
@@ -6723,6 +6723,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
             r.verified = t.verification_status === "verified";
             r.skill_pass = skillBy[r.teacher_id + "|" + r.category] || null;
             if (pkBy[r.id]) r.packages = pkBy[r.id].sort(function(a,b){return (a.price||0)-(b.price||0);});
+            if (byId[r.id] && byId[r.id].status === "draft" && r.status === "paused") r.status = "draft";
             byId[r.id] = gigNorm(r);
           });
         }
@@ -7346,7 +7347,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var activeCount = myGigsMerged().filter(function(x){return x.status==="active";}).length;
     var myInfo = mySellerInfo(), myLimit = myInfo.gigLimit;
     c.innerHTML = "<h3>"+(edit?"গিগ সম্পাদনা":"নতুন গিগ তৈরি করুন")+"</h3>"+
-      '<p class="note" id="gigLimitNote">🛍️ সক্রিয় গিগ: <strong>'+bn(activeCount)+'/'+bn(myLimit)+'টি</strong> — আপনার লেভেল '+escHtml(myInfo.level.label)+', সর্বোচ্চ '+bn(myLimit)+'টি সক্রিয় গিগ রাখা যায়। লেভেল বাড়লে গিগের সীমাও বাড়বে। বিরত (paused) গিগ এই সীমায় ধরা হয় না।</p>'+
+      '<p class="note" id="gigLimitNote">🛍️ সক্রিয় গিগ: <strong>'+bn(activeCount)+'/'+bn(myLimit)+'টি</strong> — আপনার লেভেল '+escHtml(myInfo.level.label)+', সর্বোচ্চ '+bn(myLimit)+'টি সক্রিয় গিগ রাখা যায়। লেভেল বাড়লে গিগের সীমাও বাড়বে। বিরত (paused) ও খসড়া (draft) গিগ এই সীমায় ধরা হয় না।</p>'+
       '<label>গিগের শিরোনাম</label><input id="ggTitle" placeholder="আমি ক্লাস ৮-১০ গণিত সহজে শেখাবো" value="'+escHtml(g.title||"")+'">'+
       '<label>ক্যাটাগরি</label><select id="ggCat">'+GIG_CATS.slice(1).map(function(x){return "<option"+(g.category===x?" selected":"")+">"+escHtml(x)+"</option>";}).join("")+"</select>"+
       '<label>সাব-ক্যাটাগরি / বিষয়</label><input id="ggSub" value="'+escHtml(g.subcategory||"")+'" placeholder="যেমন: উচ্চতর গণিত">'+
@@ -7368,7 +7369,10 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       }).join("")+
       '<label>FAQ (প্রতি লাইনে: প্রশ্ন | উত্তর)</label><textarea id="ggFaq" rows="3" placeholder="ফ্রি ট্রায়াল আছে? | হ্যাঁ, প্রথম ক্লাস ফ্রি">'+
       escHtml((g.faq||[]).map(function(f){return f.q+" | "+f.a;}).join("\n"))+"</textarea>"+
-      '<button class="btn full" id="ggSave" style="margin-top:14px">গিগ প্রকাশ করুন</button>';
+      '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">'+
+      '<button class="btn ghost" id="ggDraft" type="button" style="flex:1;min-width:160px">💾 খসড়া সংরক্ষণ করুন (Save draft)</button>'+
+      '<button class="btn" id="ggSave" type="button" style="flex:1;min-width:160px">'+(edit&&edit.status==="draft"?"প্রকাশ করুন":"গিগ প্রকাশ করুন")+'</button></div>'+
+      '<p class="note">খসড়া হিসেবে রাখলে গিগ প্রকাশিত হবে না — পরে খসড়া তালিকা থেকে সম্পাদনা করে প্রকাশ করতে পারবেন। শিরোনাম/দাম ছাড়াও খসড়া রাখা যায়।</p>';
     c.querySelector("#ggMode").value = g.mode || "online";
     c.querySelector("#ggGender").value = g.gender || "";
     var thumbData = g.thumbnail || "";
@@ -7379,9 +7383,10 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       r.onload = function(){ thumbData = r.result; c.querySelector("#ggThumbPrev").innerHTML = '<img loading="lazy" decoding="async" class="gig-gallery" src="'+thumbData+'">'; };
       r.readAsDataURL(f);
     };
-    c.querySelector("#ggSave").onclick = async function(){
+    async function saveGig(asDraft){
       var title = c.querySelector("#ggTitle").value.trim();
-      if (!title) return toast("গিগের শিরোনাম দিন।");
+      if (!title && !asDraft) return toast("গিগের শিরোনাম দিন।");
+      if (!title) title = "শিরোনামহীন খসড়া গিগ";
       var prices = c.querySelectorAll(".ggPrice"), classes = c.querySelectorAll(".ggClasses"),
           durs = c.querySelectorAll(".ggDur"), feats = c.querySelectorAll(".ggFeat");
       var packages = [0,1,2].map(function(i){
@@ -7389,7 +7394,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           classes:Number(classes[i].value)||0, duration:durs[i].value.trim()||"১ মাস",
           features:feats[i].value.split("\n").map(function(s){return s.trim();}).filter(Boolean) };
       }).filter(function(p){ return p.price > 0; });
-      if (!packages.length) return toast("অন্তত বেসিক প্যাকেজের ফি দিন।");
+      if (!packages.length && !asDraft) return toast("অন্তত বেসিক প্যাকেজের ফি দিন।");
       var gig = { id:(edit&&edit.id)||uid(), teacher_id:user.id, teacher_name:displayName,
         teacher_photo:(prof&&prof.profile_photo)||"", title:title,
         category:c.querySelector("#ggCat").value, subcategory:c.querySelector("#ggSub").value.trim(),
@@ -7399,13 +7404,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         gender:c.querySelector("#ggGender").value, thumbnail:thumbData, packages:packages,
         video_url:c.querySelector("#ggVideo").value.trim(), response_time:c.querySelector("#ggResp").value,
         faq:c.querySelector("#ggFaq").value.split("\n").map(function(l){ var p=l.split("|"); return p.length>1?{q:p[0].trim(),a:p.slice(1).join("|").trim()}:null; }).filter(Boolean),
-        status:(edit&&edit.status)||"active", created_at:(edit&&edit.created_at)||new Date().toISOString() };
+        status: asDraft ? "draft" : "active", created_at:(edit&&edit.created_at)||new Date().toISOString(), updated_at:new Date().toISOString() };
       var draftReasons = [];
       if (gig.status === "active") {
         if (!(await teacherVerifiedFresh())) draftReasons.push("ID যাচাই সম্পন্ন হয়নি (প্রোফাইল থেকে সরকারি ID+সেলফি+ঠিকানা প্রমাণ+OTP+ডেমো)");
         if (!skillPassed(gig.category)) draftReasons.push("“" + gig.category + "” বিষয়ে স্কিল টেস্টে ৭০% পাস হয়নি (🎓 বিষয় স্কিল টেস্ট মেনু)");
         if (!validVideoUrl(gig.video_url)) draftReasons.push("ভিডিও পরিচিতির সঠিক লিংক নেই (YouTube/Vimeo/MP4)");
-        if (draftReasons.length) gig.status = "paused";
+        if (draftReasons.length) gig.status = "draft";
       }
       if (gig.status === "active") {
         var activeMine = myGigsMerged().filter(function(x){ return x.status==="active" && x.id !== gig.id; });
@@ -7423,8 +7428,9 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           thumbnail:gig.thumbnail && gig.thumbnail.length < 900000 ? gig.thumbnail : "", faq:gig.faq, status:gig.status };
         var r = await db.from("gigs").upsert(grow);
         if (r.error) { delete grow.video_url; delete grow.response_time; r = await db.from("gigs").upsert(grow); }
+        if (r.error && gig.status === "draft") { grow.status = "paused"; r = await db.from("gigs").upsert(grow); }
         ok = !r.error;
-        if (ok) {
+        if (ok && packages.length) {
           await db.from("gig_packages").delete().eq("gig_id", gig.id);
           await db.from("gig_packages").insert(packages.map(function(p){
             return { id:uid(), gig_id:gig.id, name:p.name, price:p.price, classes:p.classes, duration:p.duration, features:p.features };
@@ -7432,10 +7438,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         }
       }
       gigLoaded = false;
-      if (draftReasons.length) toast("গিগ খসড়া (বিরত) হিসেবে সংরক্ষিত হয়েছে — প্রকাশ করা যায়নি: " + draftReasons.join("; ") + "। শর্ত পূরণ করে “আবার প্রকাশ করুন” চাপুন।");
+      if (asDraft) toast(ok ? "খসড়া সংরক্ষিত হয়েছে 📝 — নিচের খসড়া তালিকা থেকে সম্পাদনা/প্রকাশ/মুছে ফেলতে পারবেন।" : "খসড়া এই ডিভাইসে সংরক্ষিত হয়েছে 📝 সার্ভারেও রাখতে new_features19.sql চালান।");
+      else if (draftReasons.length) toast("গিগ খসড়া হিসেবে সংরক্ষিত হয়েছে — প্রকাশ করা যায়নি: " + draftReasons.join("; ") + "। শর্ত পূরণ করে খসড়া তালিকা থেকে “প্রকাশ করুন” চাপুন।");
       else toast(ok ? "গিগ প্রকাশিত হয়েছে — সবাই দেখতে পাবেন।" : "গিগ এই ডিভাইসে প্রকাশিত হয়েছে; সার্ভার টেবিল (new_features9.sql) চালালে সব ডিভাইসে দেখাবে।");
       render("gigs");
-    };
+    }
+    c.querySelector("#ggSave").onclick = function(){ saveGig(false); };
+    c.querySelector("#ggDraft").onclick = function(){ saveGig(true); };
   }
   function myGigsMerged() {
     var mine = gigLocal().filter(function(g){ return user && g.teacher_id === user.id; });
@@ -7461,14 +7470,16 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var listBox = el("div"); listBox.style.marginTop = "24px"; c.appendChild(listBox);
     function draw() {
       var mine = myGigsMerged();
+      var drafts = mine.filter(function(g){return g.status==="draft";});
+      var listed = mine.filter(function(g){return g.status!=="draft";});
       var active = mine.filter(function(g){return g.status==="active";}).length;
-      listBox.innerHTML = '<h3 id="myGigHead">আমার গিগ ('+bn(active)+"/"+bn(myGigLimit())+"টি সক্রিয়, মোট "+bn(mine.length)+"টি)</h3>";
-      if (!mine.length) { listBox.appendChild(el("div","empty","এখনো কোনো গিগ তৈরি করেননি। উপরের ফর্মে প্রথম গিগ প্রকাশ করুন (আপনার লেভেলে সর্বোচ্চ "+bn(myGigLimit())+"টি সক্রিয়)।")); }
+      listBox.innerHTML = '<h3 id="myGigHead">আমার গিগ ('+bn(active)+"/"+bn(myGigLimit())+"টি সক্রিয়, মোট "+bn(mine.length)+"টি, খসড়া "+bn(drafts.length)+"টি)</h3>";
+      if (!listed.length) { listBox.appendChild(el("div","empty", drafts.length ? "প্রকাশিত/বিরত গিগ নেই — নিচের খসড়া তালিকা থেকে প্রকাশ করুন।" : "এখনো কোনো গিগ তৈরি করেননি। উপরের ফর্মে প্রথম গিগ প্রকাশ করুন, অথবা খসড়া হিসেবে রাখুন (আপনার লেভেলে সর্বোচ্চ "+bn(myGigLimit())+"টি সক্রিয়)।")); }
       else {
         var wrap = el("div","gig-tblwrap");
         var tbl = el("table","gig-tbl");
         tbl.innerHTML = "<tr><th>গিগ</th><th>Impressions<br>(কার্ড দেখা)</th><th>Clicks<br>(খুলে দেখা)</th><th>অর্ডার</th><th>Conversion</th><th>ভিউ</th><th>অবস্থা</th><th>কাজ</th></tr>";
-        mine.forEach(function(g){
+        listed.forEach(function(g){
           var st = gigStatLocal(g);
           var tr = el("tr");
           tr.innerHTML = "<td><strong>"+escHtml(g.title)+"</strong><br><small>"+escHtml(g.category||"")+" • "+escHtml(g.class_level||"")+" • শুরু "+tk(gigPrice(g))+"/মাস<br>"+escHtml(gigStars(g))+"</small></td>"+
@@ -7513,6 +7524,53 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         wrap.appendChild(tbl); listBox.appendChild(wrap);
         listBox.appendChild(el("p","note","Impression = গিগ কার্ড স্ক্রিনে দেখা, Click = কার্ড খুলে বিস্তারিত দেখা, Conversion = অর্ডার ÷ Click। সংখ্যা এই ডিভাইস + সার্ভার (gig_views) মিলিয়ে; সার্ভারে type কলাম চালু করতে new_features13.sql চালান।"));
       }
+      var draftBox = el("div"); draftBox.style.marginTop = "24px";
+      draftBox.innerHTML = "<h3>📝 খসড়া গিগ ("+bn(drafts.length)+"টি)</h3>";
+      if (!drafts.length) draftBox.appendChild(el("div","empty","কোনো খসড়া গিগ নেই। গিগ ফর্মে “💾 খসড়া সংরক্ষণ করুন” চাপলে খসড়া এখানে থাকবে।"));
+      drafts.forEach(function(g){
+        var card = el("div","card"); card.style.marginTop = "10px";
+        var price = gigPrice(g);
+        card.innerHTML = "<strong>"+escHtml(g.title||"শিরোনামহীন খসড়া গিগ")+"</strong> <span class='note'>📝 খসড়া</span><br><small>"+
+          escHtml(g.category||"")+(g.class_level?" • "+escHtml(g.class_level):"")+" • "+(price?"শুরু "+tk(price)+"/মাস":"দাম দেওয়া হয়নি")+
+          ((g.updated_at||g.created_at)?"<br>সর্বশেষ সংরক্ষণ: "+escHtml(String(g.updated_at||g.created_at).slice(0,10)):"")+"</small>";
+        var rowB = el("div","gig-btnrow");
+        var bEdit = el("button","btn ghost","✏️ সম্পাদনা");
+        bEdit.onclick = function(){ gigForm(formBox, gigNorm(JSON.parse(JSON.stringify(g)))); formBox.scrollIntoView({behavior:"smooth"}); };
+        var bPub = el("button","btn","🚀 প্রকাশ করুন");
+        bPub.onclick = async function(){
+          var pkgs = gigPkgs(g).filter(function(x){ return Number(x.price) > 0; });
+          if (!g.title || g.title === "শিরোনামহীন খসড়া গিগ" || !pkgs.length)
+            return toast("প্রকাশের আগে সম্পাদনা করে শিরোনাম ও অন্তত বেসিক প্যাকেজের ফি দিন।");
+          var reasons = [];
+          if (!(await teacherVerifiedFresh())) reasons.push("ID যাচাই সম্পন্ন হয়নি");
+          if (!skillPassed(g.category)) reasons.push("“" + g.category + "” স্কিল টেস্টে ৭০% পাস হয়নি");
+          if (!validVideoUrl(g.video_url)) reasons.push("ভিডিও পরিচিতির লিংক নেই");
+          if (reasons.length) return toast("গিগ প্রকাশ করা যাবে না: " + reasons.join("; ") + "। প্রোফাইল ও 🎓 বিষয় স্কিল টেস্ট মেনু থেকে পূরণ করুন।");
+          var pInfo = mySellerInfo();
+          if (myGigsMerged().filter(function(x){return x.status==="active";}).length >= pInfo.gigLimit)
+            return toast("আপনার লেভেল "+pInfo.level.label+" — সর্বোচ্চ "+bn(pInfo.gigLimit)+"টি সক্রিয় গিগ রাখা যায়। আগে একটি গিগ বিরত রাখুন বা লেভেল বাড়ান।");
+          g.status = "active"; g.updated_at = new Date().toISOString();
+          var list = gigLocal(); var i = list.findIndex(function(x){return x.id===g.id;});
+          if (i>=0) list[i] = g; else list.unshift(g);
+          gigSaveLocal(list);
+          var pubOk = true;
+          if (db) { var r = await db.from("gigs").update({status:"active"}).eq("id", g.id); pubOk = !r.error; }
+          gigLoaded = false;
+          toast(pubOk ? "খসড়া গিগ প্রকাশিত হয়েছে ✅ — সবাই দেখতে পাবেন।" : "গিগ এই ডিভাইসে প্রকাশিত হয়েছে; সার্ভারে প্রকাশ করতে new_features19.sql চালান।");
+          gigForm(formBox, null); draw();
+        };
+        var bDel = el("button","btn ghost","🗑️ মুছে ফেলুন");
+        bDel.onclick = async function(){
+          if (!(await confirmModal("খসড়া মুছবেন?", "“"+(g.title||"শিরোনামহীন খসড়া গিগ")+"” খসড়া গিগটি স্থায়ীভাবে মুছে যাবে।", "হ্যাঁ, মুছে ফেলুন"))) return;
+          gigSaveLocal(gigLocal().filter(function(x){return x.id!==g.id;}));
+          if (db) await db.from("gigs").delete().eq("id", g.id);
+          gigLoaded = false; toast("খসড়া গিগ মুছে ফেলা হয়েছে।");
+          gigForm(formBox, null); draw();
+        };
+        rowB.appendChild(bEdit); rowB.appendChild(bPub); rowB.appendChild(bDel);
+        card.appendChild(rowB); draftBox.appendChild(card);
+      });
+      listBox.appendChild(draftBox);
       paintSellerLevel(c);
       sellerStatsPaint(c, mine);
     }
@@ -7551,9 +7609,9 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     paintSellerLevel(c, lvlInfo);
     var activeNow = mine.filter(function(g){ return g.status==="active"; }).length;
     var noteEl = c.querySelector("#gigLimitNote");
-    if (noteEl) noteEl.innerHTML = "🛍️ সক্রিয় গিগ: <strong>"+bn(activeNow)+"/"+bn(lvlInfo.gigLimit)+"টি</strong> — আপনার লেভেল "+escHtml(lvlInfo.level.label)+", সর্বোচ্চ "+bn(lvlInfo.gigLimit)+"টি সক্রিয় গিগ রাখা যায়। লেভেল বাড়লে গিগের সীমাও বাড়বে। বিরত (paused) গিগ এই সীমায় ধরা হয় না।";
+    if (noteEl) noteEl.innerHTML = "🛍️ সক্রিয় গিগ: <strong>"+bn(activeNow)+"/"+bn(lvlInfo.gigLimit)+"টি</strong> — আপনার লেভেল "+escHtml(lvlInfo.level.label)+", সর্বোচ্চ "+bn(lvlInfo.gigLimit)+"টি সক্রিয় গিগ রাখা যায়। লেভেল বাড়লে গিগের সীমাও বাড়বে। বিরত (paused) ও খসড়া (draft) গিগ এই সীমায় ধরা হয় না।";
     var headEl = c.querySelector("#myGigHead");
-    if (headEl) headEl.textContent = "আমার গিগ ("+bn(activeNow)+"/"+bn(lvlInfo.gigLimit)+"টি সক্রিয়, মোট "+bn(mine.length)+"টি)";
+    if (headEl) headEl.textContent = "আমার গিগ ("+bn(activeNow)+"/"+bn(lvlInfo.gigLimit)+"টি সক্রিয়, মোট "+bn(mine.length)+"টি, খসড়া "+bn(mine.filter(function(g){return g.status==="draft";}).length)+"টি)";
     var earn = orders.filter(function(o){ return ["accepted","active","completed"].indexOf(o.status)>=0; })
       .reduce(function(a,o){ return a+(Number(o.amount)||0)*0.85; },0);
     var conv = clk ? (orders.filter(function(o){return o.status!=="cancelled";}).length/clk*100).toFixed(1)+"%" : "—";
@@ -8120,7 +8178,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         var n = Math.max(gigViewCount(g), serverCounts[g.id]||0); total += n;
         var st = gigStatLocal(g);
         item(c, g.title, "👁️ "+bn(n)+" ভিউ",
-          [g.category+" • "+(g.class_level||"")+" • "+(g.status==="active"?"প্রকাশিত":"বিরত"),
+          [g.category+" • "+(g.class_level||"")+" • "+(g.status==="active"?"প্রকাশিত":g.status==="draft"?"খসড়া":"বিরত"),
            "👀 Impressions: "+bn(st.imp)+" • 🖱️ Clicks: "+bn(st.click)]);
       });
       c.appendChild(el("p","note","মোট ভিউ: "+bn(total)+" বার। ভিউ বেশি কিন্তু অর্ডার কম হলে গিগের শিরোনাম, ছবি ও প্যাকেজের দাম আকর্ষণীয় করুন।"));
