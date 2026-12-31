@@ -752,7 +752,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   </div>
   <div id="regForm" class="hidden">
     <h2>নিবন্ধন</h2>
-    <p class="note">⚡ মাত্র ১ মিনিটে অ্যাকাউন্ট খুলুন — শুধু নাম, ইমেইল/মোবাইল, পাসওয়ার্ড আর ভূমিকা। ছবি, জেলা, বিষয়সহ বাকি সব পরে প্রোফাইলে দিলেই হবে।</p>
+    <p class="note">⚡ মাত্র ১ মিনিটে অ্যাকাউন্ট খুলুন — শুধু নাম, ইমেইল/মোবাইল, পাসওয়ার্ড আর ভূমিকা। ছবি, জেলা, বিষয়সহ বাকি সব পরে প্রোফাইলে দিলেই হবে। <strong>অ্যাকাউন্ট খুলতে কোনো ID যাচাই লাগবে না</strong> — শিক্ষকের প্রথম অর্ডার এলেই সিস্টেম ID যাচাই চাইবে।</p>
     <label for="rName">পূর্ণ নাম</label><input id="rName" type="text" autocomplete="name" placeholder="আপনার পূর্ণ নাম">
     <label for="rEmail">ইমেইল</label><input id="rEmail" type="email" autocomplete="email" placeholder="আপনার ইমেইল লিখুন">
     <label for="rRole">আমি একজন</label>
@@ -777,7 +777,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     <div id="rTeacherFields" class="hidden">
       <label for="rMainSubject">আপনার প্রধান বিষয় (এই বিষয়ে স্কিল টেস্ট দিতে হবে)</label>
       <select id="rMainSubject"><option value="">বিষয় নির্বাচন করুন</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>বাংলা</option><option>আরবি/কুরআন</option><option>SSC/HSC</option><option>BCS</option><option>ফ্রিল্যান্সিং</option><option>AI</option><option>ড্রয়িং</option><option>স্পোকেন</option><option>কম্পিউটার</option></select>
-      <p class="note">শিক্ষক হিসেবে গিগ প্রকাশের আগে লাগবে: ID যাচাই (সরকারি ID+সেলফি+ঠিকানা প্রমাণ), বিষয়ভিত্তিক স্কিল টেস্টে কমপক্ষে ৭০% পাস, ভিডিও পরিচিতি ও ৫ মিনিটের লাইভ ডেমো ক্লাস।</p>
+      <p class="note">শিক্ষক হিসেবে অ্যাকাউন্ট ও গিগ প্রকাশে ID যাচাই লাগবে না (স্কিল টেস্ট ৭০% ও ভিডিও পরিচিতি লাগবে)। <strong>প্রথম অর্ডার এলেই</strong> সিস্টেম ID যাচাই (সরকারি ID+সেলফি+ঠিকানা প্রমাণ) চাইবে — ID জমা না দিলে অর্ডার গ্রহণ করা যাবে না, আর যাচাই সম্পন্ন না হলে টাকা উত্তোলন/পেআউট হবে না।</p>
     </div>
     </div>
     <label for="rReferral">রেফারেল কোড (থাকলে)</label><input id="rReferral" type="text" placeholder="বন্ধুর রেফারেল কোড" style="text-transform:uppercase">
@@ -1421,6 +1421,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     } catch (e) {}
     return !!(prof && prof.verification_status === "verified");
   }
+  /* First-order ID gate: signup/gig publish need no ID; first order prompts ID.
+     Accept requires ID submitted (pending/verified); payout requires verified. */
+  function idSubmitted() {
+    if (prof && (prof.verification_status === "pending" || prof.verification_status === "verified")) return true;
+    var st = idState(prof || {});
+    return !!(st.steps[0][1] && st.steps[1][1] && st.steps[2][1]);
+  }
+  function idVerified() { return !!(prof && prof.verification_status === "verified"); }
 
   var ST = { pending_review: "পর্যালোচনাধীন", published: "প্রকাশিত", assigned: "শিক্ষক নির্ধারিত", in_progress: "চলমান", completed: "সম্পন্ন", cancelled: "বাতিল", rejected: "প্রত্যাখ্যাত", pending: "অপেক্ষমাণ", shortlisted: "বাছাইকৃত", interview_scheduled: "ইন্টারভিউ নির্ধারিত", interview_completed: "ইন্টারভিউ সম্পন্ন", selected: "নির্বাচিত", active: "সক্রিয়", paused: "স্থগিত", unpaid: "অপরিশোধিত", payment_pending: "পেমেন্ট অপেক্ষমাণ", paid: "অ্যাপে জমা (Escrow)", processing: "প্রক্রিয়াধীন", partially_refunded: "আংশিক ফেরত", refunded: "ফেরত দেওয়া হয়েছে" };
   function st(s) { return ST[s] || s || ""; }
@@ -1722,7 +1730,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       var statusTxt = p.verification_status === "verified" ? "✅ যাচাইকৃত (ID Verified)"
         : p.verification_status === "rejected" ? "❌ প্রত্যাখ্যাত" + (p.verification_reject_reason ? " — কারণ: " + p.verification_reject_reason : "")
         : "⏳ যাচাই অপেক্ষমাণ (Pending)";
-      doc.innerHTML = "<h3>🛡️ ID যাচাই (গিগ প্রকাশের আগে বাধ্যতামূলক)</h3>" +
+      doc.innerHTML = "<h3>🛡️ ID যাচাই (প্রথম অর্ডার এলে বাধ্যতামূলক)</h3>" +
         "<p class='note'><strong>অবস্থা: " + statusTxt + "</strong></p>" + idProgressHtml(p) +
         "<p class='note'>🔒 <strong>গোপনীয়তা:</strong> আপনার সরকারি ID, সেলফি, ঠিকানার প্রমাণ ও সার্টিফিকেট শুধু অ্যাডমিন দেখবেন — অভিভাবক বা অন্য শিক্ষক কেউ দেখতে পাবেন না, পাবলিক প্রোফাইলেও যাবে না। " +
         "সার্ভারে নিরাপদে (private storage) রাখতে অ্যাডমিনকে Supabase-এ private bucket ও new_features15.sql চালু করতে হবে; ততদিন ছবির কপি এই ডিভাইসে থাকে এবং ফাইলের নাম সার্ভারে জমা হয় — অ্যাডমিন অন্য ডিভাইস থেকে ছবি দেখতে পারবেন না। ভুয়া নথি দিলে অ্যাকাউন্ট স্থায়ী বন্ধ হবে।</p>" +
@@ -2040,7 +2048,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var r = await db.from("profiles").update(upd).eq("id", u.id);
     if (r.error) { r = await db.from("profiles").update({ verification_status: s }).eq("id", u.id); }
     if (r.error) throw r.error;
-    notify(u.id, "ID যাচাইয়ের অবস্থা", s === "verified" ? "অভিনন্দন! আপনার ID যাচাই সম্পন্ন হয়েছে — এখন গিগ প্রকাশ করতে পারবেন।"
+    notify(u.id, "ID যাচাইয়ের অবস্থা", s === "verified" ? "অভিনন্দন! আপনার ID যাচাই সম্পন্ন হয়েছে — এখন অর্ডার গ্রহণ ও টাকা উত্তোলন করতে পারবেন।"
       : s === "rejected" ? "আপনার ID যাচাই প্রত্যাখ্যাত হয়েছে।" + (extra && extra.verification_reject_reason ? " কারণ: " + extra.verification_reject_reason : "")
       : "আপনার ID যাচাইয়ের অবস্থা হালনাগাদ হয়েছে।");
     toast("সম্পন্ন হয়েছে।"); render("ausers");
@@ -5233,7 +5241,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         box.appendChild(el("h3", "", (passed ? "✅ পাস করেছেন" : "❌ পাস হয়নি") + " — " + subject + ": " + bn(score) + "/" + bn(qs.length) +
           " (" + bn(Math.round(score / qs.length * 100)) + "%)"));
         box.appendChild(el("p", "note", passed
-          ? "🎓 এই বিষয়ে গিগ প্রকাশের স্কিল শর্ত পূরণ হয়েছে। ID যাচাই ও ভিডিও পরিচিতি থাকলে গিগ প্রকাশ করা যাবে।"
+          ? "🎓 এই বিষয়ে গিগ প্রকাশের স্কিল শর্ত পূরণ হয়েছে। ভিডিও পরিচিতি থাকলে গিগ প্রকাশ করা যাবে; ID যাচাই প্রথম অর্ডার এলে লাগবে।"
           : "পাস করতে কমপক্ষে ৭/১০ লাগবে। পড়ে আবার চেষ্টা করুন — প্রশ্নের ক্রম প্রতিবার বদলে যাবে।"));
         box.appendChild(el("p", "note", "ক্যামেরা: " + (cameraOn ? "চালু ছিল ✅" : "বন্ধ ছিল ⚠️") + " • ট্যাব বদল: " + bn(tabSwitches) + " বার • সময়: " + bn(entry.seconds) + " সেকেন্ড"));
         resultSheet(box, qs, answers, score, entry.seconds);
@@ -7665,7 +7673,6 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         status: asDraft ? "draft" : "active", created_at:(edit&&edit.created_at)||new Date().toISOString(), updated_at:new Date().toISOString() };
       var draftReasons = [];
       if (gig.status === "active") {
-        if (!(await teacherVerifiedFresh())) draftReasons.push("ID যাচাই সম্পন্ন হয়নি (প্রোফাইল থেকে সরকারি ID+সেলফি+ঠিকানা প্রমাণ+OTP+ডেমো)");
         if (!skillPassed(gig.category)) draftReasons.push("“" + gig.category + "” বিষয়ে স্কিল টেস্টে ৭০% পাস হয়নি (🎓 বিষয় স্কিল টেস্ট মেনু)");
         if (!validVideoUrl(gig.video_url)) draftReasons.push("ভিডিও পরিচিতির সঠিক লিংক নেই (YouTube/Vimeo/MP4)");
         if (draftReasons.length) gig.status = "draft";
@@ -7716,7 +7723,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       '<div id="sellerStats" class="gig-filters" style="margin:12px 0"></div>';
     paintSellerLevel(c);
     if (!prof || prof.verification_status !== "verified") {
-      var warn = el("div", "msg er", "🛡️ গিগ প্রকাশের আগে ID যাচাই (সরকারি ID সামনে-পেছনে, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট, মোবাইল OTP, ৫ মিনিটের লাইভ ডেমো) সম্পন্ন করে অ্যাডমিনের অনুমোদন লাগবে। এছাড়া প্রতি বিষয়ে স্কিল টেস্টে ৭০% পাস ও ভিডিও পরিচিতি বাধ্যতামূলক। শর্ত পূরণ না হলে গিগ খসড়া হিসেবে থাকবে।");
+      var warn = el("div", "msg er", "🛡️ অ্যাকাউন্ট/গিগ প্রকাশে ID যাচাই লাগবে না। তবে প্রথম অর্ডার এলেই ID যাচাই (সরকারি ID, সেলফি, ঠিকানার প্রমাণ, সার্টিফিকেট, OTP, ডেমো) জমা দিতে হবে — জমা না দিলে অর্ডার গ্রহণ করা যাবে না, যাচাই সম্পন্ন না হলে টাকা উত্তোলন হবে না। গিগ প্রকাশে প্রতি বিষয়ে স্কিল টেস্ট ৭০% ও ভিডিও পরিচিতি বাধ্যতামূলক।");
       c.appendChild(warn);
       var wb = el("div"); wb.style.margin = "8px 0";
       var b1 = el("button", "btn ghost", "🛡️ ID যাচাই করুন (প্রোফাইল)"); b1.onclick = function () { render("profile"); };
@@ -7754,7 +7761,6 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           bPause.onclick = async function(){
             if (g.status !== "active") {
               var reasons = [];
-              if (!(await teacherVerifiedFresh())) reasons.push("ID যাচাই সম্পন্ন হয়নি");
               if (!skillPassed(g.category)) reasons.push("“" + g.category + "” স্কিল টেস্টে ৭০% পাস হয়নি");
               if (!validVideoUrl(g.video_url)) reasons.push("ভিডিও পরিচিতির লিংক নেই");
               if (reasons.length) return toast("গিগ প্রকাশ করা যাবে না: " + reasons.join("; ") + "। প্রোফাইল ও 🎓 বিষয় স্কিল টেস্ট মেনু থেকে পূরণ করুন।");
@@ -7800,7 +7806,6 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           if (!g.title || g.title === "শিরোনামহীন খসড়া গিগ" || !pkgs.length)
             return toast("প্রকাশের আগে সম্পাদনা করে শিরোনাম ও অন্তত বেসিক প্যাকেজের ফি দিন।");
           var reasons = [];
-          if (!(await teacherVerifiedFresh())) reasons.push("ID যাচাই সম্পন্ন হয়নি");
           if (!skillPassed(g.category)) reasons.push("“" + g.category + "” স্কিল টেস্টে ৭০% পাস হয়নি");
           if (!validVideoUrl(g.video_url)) reasons.push("ভিডিও পরিচিতির লিংক নেই");
           if (reasons.length) return toast("গিগ প্রকাশ করা যাবে না: " + reasons.join("; ") + "। প্রোফাইল ও 🎓 বিষয় স্কিল টেস্ট মেনু থেকে পূরণ করুন।");
@@ -7953,6 +7958,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     c.innerHTML = '<div class="empty">লোড হচ্ছে...</div>';
     ordersLoad().then(function(list){
       c.innerHTML = "";
+      if (role === "teacher" && list.some(function(o){ return o.status === "pending"; }) && !idVerified()) {
+        var idGate = el("div", "msg er", idSubmitted()
+          ? "🪪 আপনার ID যাচাই জমা হয়েছে, অ্যাডমিনের অনুমোদনের অপেক্ষায়। অর্ডার গ্রহণ করতে পারবেন, তবে যাচাই সম্পন্ন না হলে টাকা উত্তোলন/পেআউট হবে না।"
+          : "🎉 প্রথম অর্ডার এসেছে! অর্ডার গ্রহণের আগে এখন ID যাচাই জমা দিন (সরকারি ID + সেলফি + ঠিকানার প্রমাণ)। ID জমা না দিলে অর্ডার গ্রহণ করা যাবে না; যাচাই সম্পন্ন না হলে টাকা উত্তোলন/পেআউট হবে না। অ্যাকাউন্ট খোলার সময় কোনো যাচাই লাগেনি — এটাই প্রথম ধাপ।");
+        c.appendChild(idGate);
+        if (!idSubmitted()) { var gb = el("button", "btn", "🪪 এখনই ID যাচাই জমা দিন"); gb.style.margin = "8px 0"; gb.onclick = function(){ render("profile"); }; c.appendChild(gb); }
+      }
       trialRequestsBox(c);
       if (!list.length) { c.appendChild(el("div","empty", role==="teacher" ? "এখনো কোনো অর্ডার আসেনি। গিগ প্রকাশ করলে অভিভাবক অর্ডার করতে পারবেন।" : "এখনো কোনো অর্ডার করেননি। শিক্ষকের গিগ থেকে প্যাকেজ বেছে অর্ডার করুন, অথবা ফ্রি ট্রায়াল ক্লাস বুক করুন।")); return; }
       list.forEach(function(o){
@@ -7967,6 +7979,10 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         function act(label, status) {
           var b = el("button","btn ghost",label);
           b.onclick = async function(){
+            if (status === "accepted" && role === "teacher" && !idSubmitted()) {
+              toast("🪪 প্রথম অর্ডার গ্রহণের আগে ID যাচাই জমা দিন — প্রোফাইলে নিয়ে যাচ্ছি।");
+              return render("profile");
+            }
             o.status = status; cacheClear();
             var local = lsGet("ot-orders", []);
             var i = local.findIndex(function(x){return x.id===o.id;});
@@ -8751,7 +8767,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         c.appendChild(sc);
         var f = el("div","card"); f.style.marginTop = "14px";
         f.innerHTML = "<h3>উত্তোলনের অনুরোধ</h3>"+
-          '<p class="note">উত্তোলনযোগ্য '+tk(avail)+' + জমা '+tk(savedBal)+' = মোট '+tk(avail+savedBal)+' পর্যন্ত যেকোনো সময় অনুরোধ দিতে পারবেন। জমা থেকে তুললে জমা ব্যালেন্স থেকে কাটা হবে।</p>';
+          '<p class="note">উত্তোলনযোগ্য '+tk(avail)+' + জমা '+tk(savedBal)+' = মোট '+tk(avail+savedBal)+' পর্যন্ত যেকোনো সময় অনুরোধ দিতে পারবেন। জমা থেকে তুললে জমা ব্যালেন্স থেকে কাটা হবে।</p>' + (idVerified() ? "" : '<p class="note"><strong>🪪 ID যাচাই সম্পন্ন না হলে উত্তোলন/পেআউট হবে না</strong> — প্রোফাইল থেকে ID জমা দিয়ে অ্যাডমিনের অনুমোদন নিন।</p>');
         var amtIn = field(f, "পরিমাণ (৳)", "number", "যেমন: 2000");
         var mLab = el("label","","মাধ্যম"); f.appendChild(mLab);
         var mSel = el("select");
@@ -8760,6 +8776,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         var numIn = field(f, "আপনার বিকাশ/নগদ নম্বর", "tel", "01XXXXXXXXX");
         var b = el("button","btn","অনুরোধ পাঠান"); b.style.marginTop = "12px";
         b.onclick = async function(){
+          if (!idVerified()) { toast("🪪 টাকা উত্তোলনের আগে ID যাচাই সম্পন্ন করুন — প্রোফাইলে নিয়ে যাচ্ছি।"); return render("profile"); }
           var amt = Number(amtIn.value)||0, num = numIn.value.trim();
           if (amt<=0) return toast("সঠিক পরিমাণ দিন।");
           if (amt>avail+savedBal) return toast("মোট ব্যালেন্সের (উত্তোলনযোগ্য + জমা = "+tk(avail+savedBal)+") বেশি চাওয়া যাবে না।");
