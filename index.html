@@ -24,7 +24,7 @@ body{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset
 .hidden{display:none!important}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 header{background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:20}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:8px;flex-wrap:wrap}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:8px;flex-wrap:nowrap;min-width:0}.logo{flex:0 1 auto;min-width:0;white-space:nowrap}.nav-links{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav-links::-webkit-scrollbar{display:none}.nav-links>*{flex:0 0 auto}.nav-links select{width:auto;max-width:118px}.test-badge{display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;white-space:nowrap}html,body{max-width:100%;overflow-x:hidden}
 .logo{font-weight:700;font-size:20px;color:var(--pr)}
 .nav-links{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .nav-links a{color:var(--tx);text-decoration:none;font-size:15px}
@@ -67,7 +67,7 @@ footer{background:var(--card);border-top:1px solid var(--bd);padding:26px 0;text
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:99;font-size:14px}
 .item{border-bottom:1px solid var(--bd);padding:12px 0}.ih{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.badge{background:var(--pr2);color:var(--pr);padding:2px 10px;border-radius:99px;font-size:13px;white-space:nowrap}.item .note{margin-top:2px}
 .bw{display:flex;flex-direction:column;align-items:flex-start;margin:6px 0}.bw.me{align-items:flex-end}.bub{max-width:80%;padding:8px 12px;border-radius:12px;background:var(--pr2);white-space:pre-wrap;word-break:break-word}.bub.me{background:var(--pr);color:#fff}.bub.fl{background:rgba(192,57,43,.12);color:var(--er)}.bt{font-size:12px;color:var(--mu)}
-@media(max-width:760px){.dash{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px}.side button{white-space:nowrap;width:auto}.nav-links a.hl{display:none}}
+@media(max-width:760px){.dash{grid-template-columns:1fr}.side{display:flex;overflow-x:auto;gap:4px}.side button{white-space:nowrap;width:auto}.nav-links a.hl{display:none}.nav{gap:6px}.logo{font-size:17px}.logo-mark{width:32px;height:32px}.nav-links{gap:8px}.nav-links .btn{padding:8px 11px}.nav-links select{max-width:82px;padding:8px 6px}}
 
 html{scroll-behavior:smooth}
 header{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--card) 82%,transparent);box-shadow:0 4px 24px rgba(0,0,0,.06)}
@@ -454,7 +454,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
 <section class="blk allfeat" id="all-features"><div class="wrap">
   <p class="kicker">✨ এক প্ল্যাটফর্মেই সবকিছু</p>
   <h2>সব সুবিধা একসাথে</h2>
-  <p class="sub">শিক্ষক খোঁজা থেকে লাইভ ক্লাস, বই, পরীক্ষা, ব্যাচ, ড্রয়িং, AI ও ফ্রিল্যান্সিং — ৬০টির বেশি বিশেষ সুবিধা। যেকোনো সুবিধায় চাপ দিলেই সরাসরি সেখানে পৌঁছে যাবেন।</p>
+  <p class="sub">শিক্ষক খোঁজা থেকে লাইভ ক্লাস, বই, পরীক্ষা, ব্যাচ, ড্রয়িং, AI ও ফ্রিল্যান্সিং — বিশেষ সুবিধা। যেকোনো সুবিধায় চাপ দিলেই সরাসরি সেখানে পৌঁছে যাবেন।</p>
   <div class="feat-flat" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">
     <a class="feat-item" href="#categories" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ শিক্ষকদের ফ্রি নিবন্ধন</a>
     <a class="feat-item" href="#categories" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ টিউশন পোস্ট ও আবেদন</a>
@@ -557,7 +557,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
 <div class="wrap"><div class="stats">
   <div class="stat"><b>ফ্রি নিবন্ধন</b>শিক্ষকদের কোনো ফি নেই</div>
   <div class="stat"><b>স্বচ্ছ ১৫%</b>কমিশন, শিক্ষক পান ৮৫%</div>
-  <div class="stat"><b>সারা দেশ</b>সব জেলায় পোস্ট ও আবেদন</div>
+  <div class="stat"><b>নতুন প্ল্যাটফর্ম</b>আসল শিক্ষক যোগ হলেই তালিকা বাড়বে</div>
   <div class="stat"><b>মোবাইল ক্লাস</b>ভিডিও + হোয়াইটবোর্ড</div>
 </div></div>
 
@@ -706,7 +706,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
 </div></section>
 <section class="blk" id="unique"><div class="wrap">
   <h2>✨ আমাদের বিশেষ সুবিধা</h2>
-  <p class="sub">ফ্রি ট্রায়াল, রেকর্ডিং, রেজাল্ট ট্র্যাকার, SSC/HSC ব্যাচ, হিফজ ট্র্যাকার, সন্দেহ সমাধান, ভয়েস হোমওয়ার্ক, নোটিফিকেশন, গ্রুপ ব্যাচ, লাইভ রিভিশন, স্পোকেন ও ফ্রিল্যান্সিং কোর্স, স্টাডি প্ল্যানার, পরীক্ষা হল, ডেমো ক্লাস, অডিও পাঠ, রিপোর্ট কার্ড, ব্যাজ-পয়েন্ট, BCS/ব্যাংক প্রস্তুতি, লাইভ কুইজ, শিক্ষকের ক্যালেন্ডার, প্রশিক্ষণ, বয়স্কদের কুরআন ব্যাচ, মহিলাদের ব্যাচ, প্রবাসী ব্যাচ, নামাজ ও আরবি কোর্স, হাতের লেখা, ভেদিক ম্যাথ, বিজ্ঞান প্রজেক্ট, লালন-পালন ক্লাস, আয় রিপোর্ট, জরুরি বুকিং, অভিযোগ বাক্স, সেরা ছাত্র পুরস্কার, বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি, ড্রয়িং ক্লাস, তিলাওয়াত প্রতিযোগিতা, AI শেখার ব্যাচ ও ফ্রিল্যান্সিংয়ের ১০টি কোর্সসহ ৬০টি বিশেষ সুবিধা — সব এক জায়গায়।</p>
+  <p class="sub">ফ্রি ট্রায়াল, রেকর্ডিং, রেজাল্ট ট্র্যাকার, SSC/HSC ব্যাচ, হিফজ ট্র্যাকার, সন্দেহ সমাধান, ভয়েস হোমওয়ার্ক, নোটিফিকেশন, গ্রুপ ব্যাচ, লাইভ রিভিশন, স্পোকেন ও ফ্রিল্যান্সিং কোর্স, স্টাডি প্ল্যানার, পরীক্ষা হল, ডেমো ক্লাস, অডিও পাঠ, রিপোর্ট কার্ড, ব্যাজ-পয়েন্ট, BCS/ব্যাংক প্রস্তুতি, লাইভ কুইজ, শিক্ষকের ক্যালেন্ডার, প্রশিক্ষণ, বয়স্কদের কুরআন ব্যাচ, মহিলাদের ব্যাচ, প্রবাসী ব্যাচ, নামাজ ও আরবি কোর্স, হাতের লেখা, ভেদিক ম্যাথ, বিজ্ঞান প্রজেক্ট, লালন-পালন ক্লাস, আয় রিপোর্ট, জরুরি বুকিং, অভিযোগ বাক্স, সেরা ছাত্র পুরস্কার, বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি, ড্রয়িং ক্লাস, তিলাওয়াত প্রতিযোগিতা, AI শেখার ব্যাচ ও ফ্রিল্যান্সিংয়ের ১০টি কোর্সসহ বিশেষ সুবিধা — সব এক জায়গায়।</p>
   <div id="homeUnique"></div>
   <h3 style="margin-top:26px">🚀 আরও সুবিধা</h3>
   <div id="homeMore"></div>
@@ -744,7 +744,6 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       <button class="btn ghost full" id="lGoogle" type="button">🔵 Google দিয়ে লগইন</button>
       <button class="btn ghost full" id="lFacebook" type="button">📘 Facebook দিয়ে লগইন</button>
     </div>
-    <p class="note" style="text-align:center;margin-top:6px">Google/Facebook লগইন চালু করতে Supabase Dashboard → Authentication → Providers-এ Google ও Facebook enable করে এই সাইটের ঠিকানা redirect URL-এ যোগ করতে হবে। সেটআপ না হলে বাটনে চাপ দিলে কারণ দেখাবে।</p>
     <button class="btn ghost full" id="fpBtn" type="button" style="margin-top:10px">👆 ফিঙ্গারপ্রিন্ট দিয়ে ঢুকুন</button>
     <p class="note" id="fpNote" style="text-align:center;margin-top:8px">প্রথমবার পাসওয়ার্ডে ঢুকে ড্যাশবোর্ড থেকে ফিঙ্গারপ্রিন্ট চালু করতে হবে।</p>
     <div class="sw"><a data-open="forgot">পাসওয়ার্ড ভুলে গেছেন?</a></div>
@@ -781,7 +780,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     </div>
     </div>
     <label for="rReferral">রেফারেল কোড (থাকলে)</label><input id="rReferral" type="text" placeholder="বন্ধুর রেফারেল কোড" style="text-transform:uppercase">
-    <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="শক্ত পাসওয়ার্ড দিন">
+    <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর, অক্ষর+সংখ্যা)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="শক্ত পাসওয়ার্ড দিন">
     <div id="rPassMeter" class="note" aria-live="polite"></div>
     <label style="display:block;margin-top:12px"><input type="checkbox" id="rTerms" style="width:auto;margin-right:8px">আমি <a href="#terms" target="_blank" rel="noopener">ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতি</a> পড়েছি এবং মেনে নিচ্ছি (বাধ্যতামূলক)</label>
     <div id="rMsg"></div>
@@ -790,7 +789,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       <button class="btn ghost full" id="rGoogle" type="button">🔵 Google দিয়ে খুলুন</button>
       <button class="btn ghost full" id="rFacebook" type="button">📘 Facebook দিয়ে খুলুন</button>
     </div>
-    <p class="note" style="text-align:center;margin-top:6px">Google/Facebook দিয়ে খুললে উপরের ভূমিকা (অভিভাবক/শিক্ষক) অনুযায়ী অ্যাকাউন্ট হবে; শর্তাবলিতে টিক দেওয়া বাধ্যতামূলক। Supabase-এ provider চালু না থাকলে কারণ দেখাবে।</p>
+    <p class="note" style="text-align:center;margin-top:6px">Google/Facebook দিয়ে খুললে উপরের ভূমিকা (অভিভাবক/শিক্ষক) অনুযায়ী অ্যাকাউন্ট হবে; শর্তাবলিতে টিক দেওয়া বাধ্যতামূলক।</p>
     <div class="sw">আগে থেকেই অ্যাকাউন্ট আছে? <a data-open="login">লগইন করুন</a></div>
   </div>
   <div id="fgForm" class="hidden">
@@ -1177,7 +1176,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var referral = $("rReferral") ? $("rReferral").value.trim().toUpperCase() : "";
     if (referral && !/^[A-Z0-9-]{4,24}$/.test(referral)) return msg("rMsg", "রেফারেল কোড সঠিক নয়।");
     if (!$("rTerms") || !$("rTerms").checked) return msg("rMsg", "ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতিতে টিক দেওয়া বাধ্যতামূলক।");
-    if (pass.length < 6) return msg("rMsg", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।");
+    if (pass.length < 8 || !/[A-Za-z]/.test(pass) || !/\d/.test(pass)) return msg("rMsg", "পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের, অক্ষর ও সংখ্যা মেশানো হতে হবে।");
     var rr = regRateCheck(); if (rr) return msg("rMsg", rr);
     var dr = regDuplicateRisk(email, phone); if (dr) return msg("rMsg", dr);
     $("rBtn").disabled = true; msg("rMsg", "অপেক্ষা করুন...", true);
@@ -1215,7 +1214,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   }
   async function doReset() {
     var a = $("rsPass").value, b = $("rsPass2").value;
-    if (a.length < 8 || passScore(a) < 2) return msg("rsMsg", "শক্ত পাসওয়ার্ড দিন: কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মেশানো।");
+    if (a.length < 8 || !/[A-Za-z]/.test(a) || !/\d/.test(a)) return msg("rsMsg", "শক্ত পাসওয়ার্ড দিন: কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মেশানো।");
     if (a !== b) return msg("rsMsg", "দুটি পাসওয়ার্ড মিলছে না।");
     $("rsBtn").disabled = true; msg("rsMsg", "অপেক্ষা করুন...", true);
     var res = await db.auth.updateUser({ password: a });
@@ -1321,7 +1320,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     try { localStorage.setItem("ot-oauth-role", ($("rRole") && $("rRole").value) || "parent"); } catch (e) {}
     msg(msgId, (provider === "google" ? "Google" : "Facebook") + "-এ নিয়ে যাওয়া হচ্ছে...", true);
     var res = await db.auth.signInWithOAuth({ provider: provider, options: { redirectTo: window.location.origin + window.location.pathname } });
-    if (res && res.error) msg(msgId, "এই লগইন এখনো চালু হয়নি। Supabase Dashboard → Authentication → Providers-এ " + (provider === "google" ? "Google" : "Facebook") + " enable করে redirect URL যোগ করতে হবে। (" + res.error.message + ")");
+    if (res && res.error) msg(msgId, (provider === "google" ? "Google" : "Facebook") + " লগইন এখন ব্যবহার করা যাচ্ছে না। ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন।");
   }
   /* Teacher ID verification state */
   var ID_DOC_FIELDS = [
@@ -2862,6 +2861,23 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var list = el("div", "grid"); list.style.marginTop = "12px"; c.appendChild(list);
     var view = el("div"); c.appendChild(view);
     var surahs = null, fontPx = 30;
+    function qFetch(url) {
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 12000) : null;
+      return fetch(url, ctrl ? { signal: ctrl.signal } : undefined)
+        .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+        .then(function(d){ if (timer) clearTimeout(timer); return d; })
+        .catch(function(e){ if (timer) clearTimeout(timer); throw e; });
+    }
+    function fallbackSurahs() {
+      return SURAH_BN.map(function(name, i){ return { number:i+1, englishName:name, name:name, numberOfAyahs:"" }; });
+    }
+    function quranRetry(box, fn, text) {
+      box.innerHTML = "";
+      var d = el("div", "empty", text || "কুরআন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।");
+      var b = el("button", "btn", "🔄 আবার চেষ্টা করুন"); b.style.marginTop = "12px";
+      b.onclick = fn; d.appendChild(document.createElement("br")); d.appendChild(b); box.appendChild(d);
+    }
     function drawList() {
       list.innerHTML = "";
       var q = search.value.trim().toLowerCase();
@@ -2871,7 +2887,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         var card = el("div", "card book-card");
         card.appendChild(el("h3", "", bn(s.number) + ". সূরা " + (SURAH_BN[s.number - 1] || s.englishName)));
         var ar = el("p", "ar-name", s.name); card.appendChild(ar);
-        card.appendChild(el("p", "", s.englishName + " • আয়াত " + bn(s.numberOfAyahs)));
+        card.appendChild(el("p", "", s.englishName + (s.numberOfAyahs ? " • আয়াত " + bn(s.numberOfAyahs) : "")));
         var b = el("button", "btn", "পড়ুন ও শুনুন"); b.onclick = function () { openSurah(s); };
         card.appendChild(b); list.appendChild(card);
       });
@@ -2880,10 +2896,11 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     function openSurah(s) {
       view.innerHTML = ""; view.appendChild(el("p", "note", "লোড হচ্ছে…"));
       Promise.all([
-        fetch("https://api.alquran.cloud/v1/surah/" + s.number + "/ar.alafasy").then(function (r) { return r.json(); }),
-        fetch("https://api.alquran.cloud/v1/surah/" + s.number + "/bn.bengali").then(function (r) { return r.json(); })
+        qFetch("https://api.alquran.cloud/v1/surah/" + s.number + "/ar.alafasy"),
+        qFetch("https://api.alquran.cloud/v1/surah/" + s.number + "/bn.bengali")
       ]).then(function (res) {
-        var ar = res[0].data.ayahs, bnx = res[1].data.ayahs;
+        var ar = res[0] && res[0].data && res[0].data.ayahs, bnx = (res[1] && res[1].data && res[1].data.ayahs) || [];
+        if (!ar || !ar.length) throw new Error("empty");
         view.innerHTML = "";
         view.appendChild(el("h3", "", "সূরা " + (SURAH_BN[s.number - 1] || s.englishName)));
         var bar = el("div", "chip-row");
@@ -2912,12 +2929,31 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         });
         applyFont(); view.scrollIntoView({ behavior: "smooth" });
         function applyFont() { view.querySelectorAll(".ar-text").forEach(function (x) { x.style.fontSize = fontPx + "px"; }); }
-      }).catch(function () { view.innerHTML = ""; view.appendChild(el("div", "empty", "কুরআন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।")); });
+      }).catch(function () { quranRetry(view, function(){ openSurah(s); }, "এই সূরা এখন লোড করা যায়নি — ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"); });
     }
     search.oninput = debounce(drawList,200);
-    fetch("https://api.alquran.cloud/v1/surah").then(function (r) { return r.json(); })
-      .then(function (d) { surahs = d.data; drawList(); })
-      .catch(function () { list.appendChild(el("div", "empty", "সূরার তালিকা লোড করা যায়নি — ইন্টারনেট সংযোগ দেখুন।")); });
+    function loadSurahList() {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem("ot-quran-surahs") || "null"); } catch (e) {}
+      if (cached && cached.length) { surahs = cached; drawList(); }
+      else { surahs = fallbackSurahs(); drawList(); list.insertBefore(el("p", "note", "⏳ সূরার পূর্ণ তথ্য লোড হচ্ছে… তালিকা থেকে সূরা বেছে পড়তে পারবেন।"), list.firstChild); }
+      qFetch("https://api.alquran.cloud/v1/surah")
+        .then(function (d) {
+          if (!d || !d.data || !d.data.length) throw new Error("empty");
+          surahs = d.data; drawList();
+          try { localStorage.setItem("ot-quran-surahs", JSON.stringify(d.data)); } catch (e) {}
+        })
+        .catch(function () {
+          if (!cached || !cached.length) {
+            surahs = fallbackSurahs(); drawList();
+            var note = el("div", "empty", "সূরার পূর্ণ তথ্য এখন লোড হয়নি — নিচের তালিকা থেকে সূরা বেছে আবার চেষ্টা করুন।");
+            var b = el("button", "btn", "🔄 আবার চেষ্টা করুন"); b.style.marginTop = "10px"; b.onclick = loadSurahList;
+            note.appendChild(document.createElement("br")); note.appendChild(b);
+            list.insertBefore(note, list.firstChild);
+          }
+        });
+    }
+    loadSurahList();
   }
   LOAD.quran = function (c) { quranPanel(c); };
 
@@ -6656,7 +6692,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   var GIG_CATS = ["সব","গণিত","ইংরেজি","বিজ্ঞান","বাংলা","আরবি/কুরআন","SSC/HSC","BCS","ফ্রিল্যান্সিং","AI","ড্রয়িং","স্পোকেন","কম্পিউটার"];
   var GIG_ICON = {"গণিত":"➗","ইংরেজি":"🔤","বিজ্ঞান":"🔬","বাংলা":"📖","আরবি/কুরআন":"🕌","SSC/HSC":"🎓","BCS":"🏛️","ফ্রিল্যান্সিং":"💼","AI":"🤖","ড্রয়িং":"🎨","স্পোকেন":"🗣️","কম্পিউটার":"💻"};
   var gigState = { q:"", cat:"সব", maxPrice:0, minRating:0, cls:"", district:"", mode:"", female:false, verifiedOnly:false, sort:"rel" };
-  var gigCache = [], gigReviews = [], gigTeachers = {}, gigLoaded = false, gigLoadAt = 0, gigLoadPromise = null, gigLoadKey = "", gigDeepDone = false;
+  var gigCache = [], gigReviews = [], gigTeachers = {}, gigLoaded = false, gigLoadAt = 0, gigLoadPromise = null, gigLoadKey = "", gigDeepDone = false, gigLoadSeq = 0;
 
   function gigLocal() { return lsGet("ot-gigs", []); }
   function gigSaveLocal(list) { lsSet("ot-gigs", list); }
@@ -6785,7 +6821,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var key = user ? user.id : "guest";
     if (gigLoaded && gigLoadKey === key && !force && Date.now() - gigLoadAt < 60000)
       return Promise.resolve(gigCache);
-    if (gigLoadPromise && gigLoadKey === key) return gigLoadPromise;
+    if (!force && gigLoadPromise && gigLoadKey === key) return gigLoadPromise;
     if (!db) {
       /* db তৈরি হওয়ার আগে (heroSearchInit) ডাকা হলে loaded ধরা যাবে না —
          নইলে খালি local cache ৬০ সেকেন্ড আটকে থেকে সার্ভারের active gig দেখায় না। */
@@ -6795,6 +6831,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       return Promise.resolve(gigCache);
     }
     gigLoadKey = key;
+    var seq = ++gigLoadSeq;
     gigLoadPromise = (async function () {
       var byId = {};
       gigLocal().forEach(function(g){ byId[g.id] = gigNorm(g); });
@@ -6859,11 +6896,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
           });
         }
       } catch (e) { console.warn("gigLoad:", e); }
-      gigCache = Object.keys(byId).map(function(k){ return byId[k]; });
-      if (serverOk) { gigLoaded = true; gigLoadAt = Date.now(); }
-      return gigCache;
+      var loaded = Object.keys(byId).map(function(k){ return byId[k]; });
+      if (seq === gigLoadSeq) {
+        gigCache = loaded;
+        if (serverOk) { gigLoaded = true; gigLoadAt = Date.now(); }
+      }
+      return seq === gigLoadSeq ? gigCache : loaded;
     })();
-    var clear = function(){ if (gigLoadKey === key) gigLoadPromise = null; };
+    var clear = function(){ if (seq === gigLoadSeq) gigLoadPromise = null; };
     gigLoadPromise.then(clear, clear);
     return gigLoadPromise;
   }
@@ -6899,20 +6939,52 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     }
     gigDetail(g);
   }
+  function isTestGig(g) {
+    var hay = [g && g.title, g && g.teacher_name, g && g.description, ((g && g.tags) || []).join(" ")].join(" ").toLowerCase();
+    return /(^|[^a-z])(test|demo|sample)([^a-z]|$)/.test(hay) || /টেস্ট|পরীক্ষামূলক গিগ|নমুনা গিগ/.test(hay) ||
+      String(g && g.id || "") === "5c1e51e0-82a2-4351-8a83-48e9e1eda163";
+  }
+  function canSeeTestGig(g) { return !!(user && (role === "admin" || g.teacher_id === user.id)); }
+  function publicGig(g) { return g && g.status === "active" && (!isTestGig(g) || canSeeTestGig(g)); }
+  function testBadgeHtml(g) { return isTestGig(g) ? ' <span class="test-badge">🧪 টেস্ট গিগ — আসল অর্ডারের জন্য নয়</span>' : ""; }
+  var SEARCH_ALIAS = { math:"গণিত", maths:"গণিত", mathematics:"গণিত", gonit:"গণিত", english:"ইংরেজি", ingreji:"ইংরেজি", science:"বিজ্ঞান", biggan:"বিজ্ঞান", bangla:"বাংলা", bengali:"বাংলা", arabic:"আরবি", quran:"কুরআন", koran:"কুরআন", drawing:"ড্রয়িং", art:"ড্রয়িং", spoken:"স্পোকেন", computer:"কম্পিউটার", ict:"কম্পিউটার", freelancing:"ফ্রিল্যান্সিং", physics:"পদার্থ", chemistry:"রসায়ন", biology:"জীববিজ্ঞান", teacher:"শিক্ষক", class:"ক্লাস", grade:"ক্লাস", cls:"ক্লাস" };
+  function searchNorm(v) {
+    return String(v || "").toLowerCase()
+      .replace(/[০-৯]/g, function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); })
+      .replace(/[–—]/g, "-");
+  }
+  function classNumbers(v) {
+    var t = searchNorm(v), out = {}, m, re = /(\d{1,2})\s*-\s*(\d{1,2})/g;
+    while ((m = re.exec(t))) { for (var n = Number(m[1]); n <= Number(m[2]) && n <= 12; n++) out[n] = 1; }
+    t.replace(/\d{1,2}\s*-\s*\d{1,2}/g, " ").replace(/\d{1,2}/g, function(x){ out[Number(x)] = 1; return x; });
+    return Object.keys(out).map(Number).filter(function(n){ return n >= 1 && n <= 12; });
+  }
+  function classMatches(want, gig) {
+    if (!want) return true;
+    var a = classNumbers(want), b = classNumbers([gig.class_level, gig.subcategory, gig.title].join(" "));
+    if (a.length && b.length) return a.some(function(n){ return b.indexOf(n) >= 0; });
+    return searchNorm([gig.class_level, gig.subcategory].join(" ")).indexOf(searchNorm(want)) >= 0;
+  }
+  function gigSearchHay(g) {
+    var base = [g.title,g.teacher_name,g.category,g.category_raw,g.subcategory,g.class_level,g.description,(g.tags||[]).join(" ")].join(" ");
+    var extra = classNumbers([g.class_level,g.subcategory,g.title].join(" ")).map(function(n){ return "class "+n+" ক্লাস "+n+" grade "+n; }).join(" ");
+    var aliases = Object.keys(SEARCH_ALIAS).filter(function(k){ return base.indexOf(SEARCH_ALIAS[k]) >= 0; }).join(" ");
+    return searchNorm(base + " " + extra + " " + aliases);
+  }
   function gigMatch(g) {
     var s = gigState;
-    if (g.status !== "active") return false;
+    if (!publicGig(g)) return false;
     if (s.cat !== "সব" && gigCatNorm(g.category) !== gigCatNorm(s.cat)) return false;
     if (s.maxPrice && gigPrice(g) > s.maxPrice) return false;
     if (s.minRating && gigRating(g).avg < s.minRating) return false;
-    if (s.cls && String(g.class_level||"").indexOf(s.cls) < 0 && String(g.subcategory||"").indexOf(s.cls) < 0) return false;
+    if (!classMatches(s.cls, g)) return false;
     if (s.district && g.district !== s.district) return false;
     if (s.mode && g.mode && g.mode !== s.mode && g.mode !== "both") return false;
     if (s.female && g.gender !== "female") return false;
     if (s.verifiedOnly && !g.verified) return false;
     if (s.q) {
-      var hay = [g.title,g.teacher_name,g.category,g.category_raw,g.subcategory,g.class_level,g.description,(g.tags||[]).join(" ")].join(" ").toLowerCase();
-      var words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
+      var hay = gigSearchHay(g);
+      var words = searchNorm(s.q).split(/\s+/).filter(Boolean).map(function(w){ return SEARCH_ALIAS[w] || w; });
       var hayWords = hay.split(/[^\w\u0980-\u09FF]+/).filter(Boolean);
       var ok = words.every(function(w){ return hay.indexOf(w) >= 0 || w==="ক্লাস" || w==="class" || fuzzyWord(w, hayWords); });
       if (!ok) return false;
@@ -6941,7 +7013,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       '<div class="gig-body"><div class="gig-teacher">'+gigAvatar(g,34)+
       '<div><strong>'+escHtml(g.teacher_name||"শিক্ষক")+(g.verified?' <span class="gig-ver">✔ যাচাইকৃত</span>':"")+skillBadgeHtml(g)+'</strong>'+
       '<small>'+levelBadgeHtml(g)+(g.district?" • "+escHtml(g.district):"")+(g.gender==="female"?" • মহিলা শিক্ষিকা":"")+'</small></div></div>'+
-      '<h3 class="gig-title">'+escHtml(g.title||"")+'</h3>'+
+      '<h3 class="gig-title">'+escHtml(g.title||"")+testBadgeHtml(g)+'</h3>'+
       '<p class="gig-meta">'+escHtml(g.category||"")+(g.class_level?" • "+escHtml(g.class_level):"")+" • "+(g.mode==="offline"?"অফলাইন":g.mode==="both"?"অনলাইন+অফলাইন":"অনলাইন")+'</p>'+
       '<p class="gig-rate">'+escHtml(gigStars(g))+'</p>'+
       '<p class="gig-meta">'+escHtml(presenceText(g))+(g.response_time?" • সাড়া: "+escHtml(g.response_time):"")+'</p>'+
@@ -7061,7 +7133,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       '<button class="btn ghost" id="gigProfBtn" style="flex:1">প্রোফাইল দেখুন</button></div>'+shareRow(g)+
       '<p class="note">👁️ এই গিগ দেখা হয়েছে '+bn(gigViewCount(g))+' বার</p></aside>';
     var main =
-      '<div>'+gal+"<h2>"+escHtml(g.title||"")+"</h2>"+videoEmbed(g)+
+      '<div>'+gal+"<h2>"+escHtml(g.title||"")+testBadgeHtml(g)+"</h2>"+(isTestGig(g)?'<p class="note">🧪 এটি শুধু পরীক্ষার জন্য রাখা টেস্ট গিগ — এতে আসল অর্ডার বা পেমেন্ট করবেন না।</p>':"")+videoEmbed(g)+
       '<div class="gig-teacher">'+gigAvatar(g,48)+'<div><strong>'+escHtml(g.teacher_name||"শিক্ষক")+'</strong><small>'+
       levelBadgeHtml(g)+" "+escHtml(gigStars(g))+(g.district?" • "+escHtml(g.district):"")+'<br>'+escHtml(presenceText(g))+
       (g.response_time?" • সাড়া দেওয়ার সময়: "+escHtml(g.response_time):"")+'</small></div></div>'+
@@ -7076,7 +7148,8 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       "<div class='gig-grid' id='gigRecommended'></div></div>";
     var m = gigModal(gigBreadcrumbHtml(g)+'<div class="gig-detail-grid">'+main+sellerCard+"</div>", true);
     m.querySelector(".gig-box").style.maxWidth = "1080px";
-    var rec = gigCache.filter(function(x){ return x.id!==g.id && x.status==="active" && x.category===g.category; })
+    if (isTestGig(g) && !canSeeTestGig(g)) m.querySelectorAll("#gigStickyOrder,#gigNyOrder,#gigTrialBtn,.gig-order").forEach(function(b){ b.disabled = true; b.textContent = "🧪 টেস্ট গিগ — অর্ডার বন্ধ"; });
+    var rec = gigCache.filter(function(x){ return x.id!==g.id && publicGig(x) && x.category===g.category; })
       .sort(function(a,b){
         var sameA = (g.teacher_id&&a.teacher_id===g.teacher_id)||a.teacher_name===g.teacher_name ? 1 : 0;
         var sameB = (g.teacher_id&&b.teacher_id===g.teacher_id)||b.teacher_name===g.teacher_name ? 1 : 0;
@@ -7368,7 +7441,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   async function demandPanel(c) {
     c.innerHTML = "<p class='note'>চাহিদা হিসাব করা হচ্ছে...</p>";
     await Promise.race([gigLoad(false), new Promise(function(r){ setTimeout(r, 8000); })]);
-    var gigs = gigCache.filter(function (g) { return g.status === "active"; });
+    var gigs = gigCache.filter(publicGig);
     var ordersByGig = {}, viewsByGig = {};
     if (db && gigs.length) {
       try {
@@ -7484,6 +7557,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     });
   }
   function marketplacePanel(c, inDash) {
+    var panelSeq = (c._marketSeq = (c._marketSeq || 0) + 1);
     c.innerHTML = "";
     var wrap = el("div","gig-market"); c.appendChild(wrap);
     var districts = DISTRICTS.slice();
@@ -7542,10 +7616,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       wrap.querySelector("#gigCount").textContent = list.length
         ? bn(list.length)+"টি গিগ পাওয়া গেছে — লগইন ছাড়াই দেখুন, অর্ডারে লগইন লাগবে।"
         : "";
+      if (!list.length && !gigLoaded) {
+        grid.innerHTML = '<div class="empty gig-empty">⏳ শিক্ষকদের গিগ লোড হচ্ছে…</div>';
+        return;
+      }
       if (!list.length) {
         var tCount = Object.keys(gigTeachers).length;
         grid.innerHTML = '<div class="empty gig-empty">এই খোঁজে কোনো গিগ নেই।<br>'+
-          (gigCache.filter(function(g){return g.status==="active";}).length
+          (gigCache.filter(publicGig).length
             ? (gigState.verifiedOnly ? "এখনো কোনো ভেরিফাইড শিক্ষকের গিগ নেই — ফিল্টার তুলে সব গিগ দেখুন।" : "ফিল্টার বদলে আবার দেখুন।")
             : "শিক্ষকরা এখনো গিগ প্রকাশ করেননি"+(tCount?" ("+bn(tCount)+" জন শিক্ষক নিবন্ধিত আছেন)":"")+"।")+
           '<br><button class="btn" id="gigCta" style="margin-top:12px">শিক্ষক হিসেবে গিগ প্রকাশ করুন</button></div>';
@@ -7563,11 +7641,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     if (!gigLoaded || !db) {
       var tries = 0;
       (function retry(){
-        if (db) { gigLoad(true).then(function(){ draw(); renderStrips(); renderMonthTeacher(); }); return; }
+        if (panelSeq !== c._marketSeq) return;
+        if (db) { gigLoad(true).then(function(){ if (panelSeq === c._marketSeq) { draw(); renderStrips(); renderMonthTeacher(); } }); return; }
         if (++tries < 20) setTimeout(retry, 500);
+        else if (panelSeq === c._marketSeq) draw();
       })();
     } else {
-      gigLoad(false).then(function(){ draw(); renderStrips(); renderMonthTeacher(); });
+      gigLoad(false).then(function(){ if (panelSeq === c._marketSeq) { draw(); renderStrips(); renderMonthTeacher(); } });
     }
   }
   function heroSearchInit() {
@@ -7584,12 +7664,12 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       if (q.length < 2) { box.classList.add("hidden"); return; }
       var sug = [];
       GIG_CATS.slice(1).forEach(function(cat){ if (cat.toLowerCase().indexOf(q)>=0) sug.push({t:cat, cat:cat}); });
-      gigCache.filter(function(g){ return g.status==="active"; }).forEach(function(g){
+      gigCache.filter(publicGig).forEach(function(g){
         [g.title, g.teacher_name, g.category, g.class_level].concat(g.tags||[]).forEach(function(x){
           if (x && String(x).toLowerCase().indexOf(q)>=0 && sug.length<8 && !sug.some(function(s){return s.t===x;})) sug.push({t:String(x)});
         });
       });
-      ["ক্লাস ৮ গণিত","SSC ইংরেজি","কুরআন তিলাওয়াত","BCS প্রস্তুতি","স্পোকেন ইংলিশ"].forEach(function(x){
+      ["ক্লাস ৮ গণিত","Class 8 Math","SSC ইংরেজি","কুরআন তিলাওয়াত","BCS প্রস্তুতি","স্পোকেন ইংলিশ"].forEach(function(x){
         if (x.toLowerCase().indexOf(q)>=0 && sug.length<8) sug.push({t:x});
       });
       box.innerHTML = "";
@@ -8126,14 +8206,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var favBox = $("favStrip"), recBox = $("recentStrip");
     if (!favBox && !recBox) return;
     var favs = favList();
-    var favGigs = gigCache.filter(function(g){ return g.status==="active" && favs.some(function(f){ return (g.teacher_id && f.teacher_id===g.teacher_id) || f.teacher_name===g.teacher_name; }); });
+    var favGigs = gigCache.filter(function(g){ return publicGig(g) && favs.some(function(f){ return (g.teacher_id && f.teacher_id===g.teacher_id) || f.teacher_name===g.teacher_name; }); });
     if (favBox) {
       favBox.innerHTML = stripHtml("❤️ প্রিয় শিক্ষক", favGigs, "");
       var row = favBox.querySelector("[data-strip]");
       if (row) favGigs.forEach(function(g){ row.appendChild(gigCard(g)); });
     }
     var recIds = lsGet("ot-recent-gigs", []);
-    var recGigs = recIds.map(function(id){ return gigCache.find(function(g){ return g.id===id && g.status==="active"; }); }).filter(Boolean);
+    var recGigs = recIds.map(function(id){ return gigCache.find(function(g){ return g.id===id && publicGig(g); }); }).filter(Boolean);
     if (recBox) {
       recBox.innerHTML = stripHtml("🕘 সাম্প্রতিক দেখা গিগ", recGigs, "clearRecent");
       var row2 = recBox.querySelector("[data-strip]");
@@ -8148,7 +8228,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       c.innerHTML = "<h3>❤️ প্রিয় শিক্ষক</h3>";
       var favs = favList();
       if (!favs.length) return emptyIn(c, "এখনো কোনো শিক্ষক প্রিয় তালিকায় যোগ করেননি। গিগের ওপরের ♡ চাপ দিলে এখানে থাকবে।");
-      var gigs = gigCache.filter(function(g){ return g.status==="active" && favs.some(function(f){ return (g.teacher_id && f.teacher_id===g.teacher_id) || f.teacher_name===g.teacher_name; }); });
+      var gigs = gigCache.filter(function(g){ return publicGig(g) && favs.some(function(f){ return (g.teacher_id && f.teacher_id===g.teacher_id) || f.teacher_name===g.teacher_name; }); });
       if (!gigs.length) { c.appendChild(el("div","empty","প্রিয় শিক্ষকদের এখন প্রকাশিত গিগ নেই: "+favs.map(function(f){return f.teacher_name;}).join(", "))); return; }
       var grid = el("div","gig-grid"); c.appendChild(grid);
       gigs.forEach(function(g){ grid.appendChild(gigCard(g)); });
@@ -8158,7 +8238,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   function renderMonthTeacher() {
     var box = $("monthTeacher"); if (!box) return;
     var byTeacher = {};
-    gigCache.filter(function(g){ return g.status==="active"; }).forEach(function(g){
+    gigCache.filter(publicGig).forEach(function(g){
       var k = g.teacher_id || g.teacher_name;
       var r = gigRating(g);
       if (!byTeacher[k]) byTeacher[k] = { g:g, rating:r.avg, reviews:r.count, done:Number(g.completed_orders)||0 };
@@ -10862,8 +10942,8 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         var kind = ao.getAttribute("data-admin-open");
         try { localStorage.setItem("ot-admin-intent", kind); } catch (e) {}
         if (user) { show("dashboard"); render(role === "admin" ? "admininbox" : (kind === "special_batch" ? "specialbatch" : "adminchat")); }
-        else { openModal("register", kind === "teacher_join" ? "teacher" : "parent");
-          toast(kind === "special_batch" ? "নিবন্ধন/লগইন হলেই স্পেশাল ব্যাচের অনুরোধ পাঠাতে পারবেন ⭐" : "শিক্ষকদের Admin চ্যাট লেভেল ২+ হলেই খুলবে (২০টি সম্পন্ন অর্ডার + ★৪.৭) 🔒"); }
+        else { openModal("login");
+          toast(kind === "special_batch" ? "লগইন করলেই স্পেশাল ব্যাচের অনুরোধ পাঠাতে পারবেন ⭐ অ্যাকাউন্ট না থাকলে লগইন পেজ থেকে নিবন্ধন করুন।" : "আগে লগইন করুন — শিক্ষকদের Admin চ্যাট লেভেল ২+ হলেই খুলবে (২০টি সম্পন্ন অর্ডার + ★৪.৭) 🔒"); }
         return;
       }
       var k = ev.target.closest("[data-k]");
@@ -11190,7 +11270,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var q = normalize(text);
     if (q.indexOf("সব সুবিধা") > -1 || q.indexOf("shob subidha") > -1 || q === "ফিচার") {
       return {
-        html: "<p>সব সুবিধা একসাথে সাজানো আছে — শিক্ষক গিগ, লাইভ ক্লাস, ই-বুক, কুরআন/হাদিস, পরীক্ষা, ব্যাচ, ড্রয়িং, AI, ফ্রিল্যান্সিংসহ ৬০টির বেশি সুবিধা।</p><p>যেকোনো সুবিধার নাম লিখলেও আমি সেখানে যাওয়ার বাটন দেব।</p>",
+        html: "<p>সব সুবিধা একসাথে সাজানো আছে — শিক্ষক গিগ, লাইভ ক্লাস, ই-বুক, কুরআন/হাদিস, পরীক্ষা, ব্যাচ, ড্রয়িং, AI ও ফ্রিল্যান্সিং।</p><p>যেকোনো সুবিধার নাম লিখলেও আমি সেখানে যাওয়ার বাটন দেব।</p>",
         links: [["☰ সব সুবিধা একসাথে", "all-features", null]]
       };
     }
