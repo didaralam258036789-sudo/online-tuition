@@ -448,6 +448,132 @@ html[data-theme="dark"] .story-badge.cont{background:#3a2c10;color:#fcd34d}
 @media(max-width:640px){.story-tools{grid-template-columns:1fr}.story-reader{padding:8px}.story-reader-box{padding:16px;border-radius:18px}.story-page{padding:17px}.story-cover .sc-icon{font-size:48px}}
 @media(prefers-reduced-motion:reduce){.story-card,.story-progress i{transition:none}.story-card:hover{transform:none}}
 
+/* study-benefits-v1: question bank, model test, routine, flashcards, formula book, vocabulary */
+.study-benefits{background:linear-gradient(180deg,var(--bg),#fef3c7 30%,#dbeafe 65%,var(--bg))}
+html[data-theme="dark"] .study-benefits{background:linear-gradient(180deg,var(--bg),#2a2110 30%,#10233a 65%,var(--bg))}
+.sb-origin{max-width:860px;margin:0 auto 18px;background:var(--card);border:1px solid var(--bd);border-left:6px solid #ec4899;border-radius:14px;padding:13px 16px;color:var(--mu);text-align:center}
+.sb-origin strong{color:var(--tx)}
+.sb-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;margin:0 0 18px}
+.sb-tab{border:0;border-radius:16px;padding:15px 10px;font:inherit;font-weight:700;color:#fff;cursor:pointer;min-height:58px;box-shadow:0 10px 24px rgba(15,23,42,.18);transition:transform .15s ease,filter .15s ease}
+.sb-tab:hover{transform:translateY(-3px)}
+.sb-tab.on{outline:3px solid var(--tx);outline-offset:2px;filter:saturate(1.25)}
+.sb-tab[data-sb-tab="bank"]{background:linear-gradient(135deg,#059669,#14b8a6)}
+.sb-tab[data-sb-tab="model"]{background:linear-gradient(135deg,#dc2626,#f59e0b)}
+.sb-tab[data-sb-tab="routine"]{background:linear-gradient(135deg,#0284c7,#6366f1)}
+.sb-tab[data-sb-tab="flash"]{background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.sb-tab[data-sb-tab="formula"]{background:linear-gradient(135deg,#ea580c,#eab308)}
+.sb-tab[data-sb-tab="vocab"]{background:linear-gradient(135deg,#0891b2,#22c55e)}
+.sb-panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;box-shadow:0 12px 32px rgba(15,35,25,.09)}
+.sb-panel[hidden]{display:none!important}
+.sb-panel h3{font-size:22px;margin-bottom:6px}
+.sb-panel .sb-sub{color:var(--mu);margin-bottom:16px}
+.sb-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end;margin-bottom:14px}
+.sb-tools label{margin:0 0 5px;color:var(--mu)}
+.sb-tools input,.sb-tools select{min-height:50px}
+.sb-count{color:var(--mu);font-weight:600;margin:8px 0 14px}
+.sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.sb-card{border:1px solid var(--bd);border-top:6px solid var(--pr);border-radius:16px;padding:16px;background:var(--bg)}
+.sb-card[data-subject="english"]{border-top-color:#0284c7}.sb-card[data-subject="science"]{border-top-color:#7c3aed}.sb-card[data-subject="bangla"]{border-top-color:#ea580c}.sb-card[data-subject="general"]{border-top-color:#ec4899}
+.sb-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}
+.sb-badge{display:inline-flex;border-radius:99px;padding:3px 10px;background:var(--pr2);color:var(--pr);font-size:13px;font-weight:700}
+.sb-q{font-weight:700;font-size:17px;line-height:1.5;margin-bottom:11px}
+.sb-opts{display:grid;gap:8px}
+.sb-opt{text-align:left;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:11px 13px;font:inherit;cursor:pointer;min-height:48px}
+.sb-opt:hover{border-color:var(--pr)}
+.sb-opt.right{background:#dcfce7;border-color:#16a34a;color:#14532d;font-weight:700}
+.sb-opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+html[data-theme="dark"] .sb-opt.right{background:#12351f;color:#bbf7d0}
+html[data-theme="dark"] .sb-opt.wrong{background:#3b1414;color:#fecaca}
+.sb-explain{margin-top:11px;border-radius:12px;padding:10px 12px;background:rgba(2,132,199,.10);border:1px solid rgba(2,132,199,.3)}
+.sb-formula{font-size:20px;font-weight:700;color:var(--pr);background:var(--pr2);border-radius:12px;padding:12px;text-align:center;margin:10px 0;word-break:break-word}
+.sb-empty{text-align:center;border:1px dashed var(--bd);border-radius:16px;padding:28px 16px;color:var(--mu);grid-column:1/-1}
+.sb-timer{font-size:20px;font-weight:700;color:#dc2626}
+.sb-score{font-size:19px;font-weight:700;border-radius:14px;padding:14px;background:linear-gradient(135deg,#dcfce7,#dbeafe);color:#14532d;margin:14px 0}
+html[data-theme="dark"] .sb-score{background:linear-gradient(135deg,#12351f,#10233a);color:#bbf7d0}
+.sb-table-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:14px}
+.sb-table{width:100%;border-collapse:collapse;min-width:560px}
+.sb-table th,.sb-table td{padding:11px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.sb-table th{background:linear-gradient(90deg,#0284c7,#6366f1);color:#fff}
+.sb-table tr:nth-child(even) td{background:var(--pr2)}
+.sb-flash{max-width:620px;margin:0 auto;text-align:center}
+.sb-flash-card{width:100%;min-height:240px;border:0;border-radius:22px;padding:28px 20px;color:#fff;font:inherit;cursor:pointer;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 18px 40px rgba(124,58,237,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.sb-flash-card.back{background:linear-gradient(135deg,#059669,#0284c7)}
+.sb-flash-card .fc-side{font-size:14px;font-weight:700;background:rgba(255,255,255,.25);border-radius:99px;padding:3px 12px}
+.sb-flash-card .fc-text{font-size:clamp(22px,5vw,32px);font-weight:700;line-height:1.45}
+.sb-flash-card .fc-hint{font-size:14px;opacity:.92}
+.sb-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.sb-progress{height:10px;background:var(--pr2);border-radius:99px;overflow:hidden;margin:14px auto 6px;max-width:620px}
+.sb-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22c55e,#06b6d4,#ec4899);border-radius:99px;transition:width .25s ease}
+.sb-word{font-size:22px;font-weight:700}
+.sb-word small{color:var(--mu);font-size:14px;font-weight:600}
+.sb-meaning{font-size:18px;color:var(--pr);font-weight:700;margin:4px 0}
+.sb-example{color:var(--mu);font-size:15px}
+.sb-learned{margin-top:12px}
+@media(max-width:640px){.sb-panel{padding:16px}.sb-flash-card{min-height:210px}}
+@media(prefers-reduced-motion:reduce){.sb-tab,.sb-progress i{transition:none}.sb-tab:hover{transform:none}}
+
+/* fun-learning-v1: quiz/spelling/map/typing/calc/dict/handwriting/pronunciation/graph/timer/result/holiday/experiment/drawing/music/coding/robotics/debate */
+.fun-learning{background:linear-gradient(180deg,var(--bg),#fce7f3 25%,#dbeafe 55%,#dcfce7 80%,var(--bg))}
+html[data-theme="dark"] .fun-learning{background:linear-gradient(180deg,var(--bg),#33182a 25%,#10233a 55%,#0f2a1a 80%,var(--bg))}
+.fl-origin{max-width:860px;margin:0 auto 18px;background:var(--card);border:1px solid var(--bd);border-left:6px solid #f43f5e;border-radius:14px;padding:13px 16px;color:var(--mu);text-align:center}
+.fl-origin strong{color:var(--tx)}
+.fl-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:0 0 18px}
+.fl-tab{border:0;border-radius:16px;padding:14px 8px;font:inherit;font-weight:700;color:#fff;cursor:pointer;min-height:56px;box-shadow:0 10px 24px rgba(15,23,42,.18);transition:transform .15s ease,filter .15s ease}
+.fl-tab:hover{transform:translateY(-3px)}
+.fl-tab.on{outline:3px solid var(--tx);outline-offset:2px;filter:saturate(1.3)}
+.fl-panel{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:20px;box-shadow:0 12px 32px rgba(15,35,25,.09)}
+.fl-panel[hidden]{display:none!important}
+.fl-panel h3{font-size:22px;margin-bottom:6px}
+.fl-sub{color:var(--mu);margin-bottom:16px}
+.fl-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end;margin-bottom:14px}
+.fl-tools label{margin:0 0 5px;color:var(--mu)}
+.fl-tools input,.fl-tools select,.fl-tools textarea{min-height:50px;width:100%}
+.fl-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.fl-count{text-align:center;color:var(--mu);margin:10px 0;font-weight:600}
+.fl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.fl-card{border:1px solid var(--bd);border-top:6px solid var(--pr);border-radius:16px;padding:16px;background:var(--bg)}
+.fl-card h4{font-size:18px;margin-bottom:7px}
+.fl-card p,.fl-card li{color:var(--mu)}
+.fl-card ul{margin:8px 0 0 20px}
+.fl-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:12px}
+.fl-opt{border:2px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:14px;padding:14px;font:inherit;font-weight:700;cursor:pointer;min-height:52px;text-align:left}
+.fl-opt.right{border-color:#16a34a;background:rgba(22,163,74,.14)}
+.fl-opt.wrong{border-color:#dc2626;background:rgba(220,38,38,.12)}
+.fl-big{font-size:clamp(26px,6vw,42px);font-weight:800;text-align:center;line-height:1.4}
+.fl-mid{font-size:20px;font-weight:700;text-align:center}
+.fl-note{border-radius:12px;padding:12px 14px;margin-top:12px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.4);color:var(--tx)}
+.fl-good{background:rgba(22,163,74,.13);border-color:rgba(22,163,74,.45)}
+.fl-bad{background:rgba(220,38,38,.10);border-color:rgba(220,38,38,.4)}
+.fl-calc{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:420px;margin:0 auto}
+.fl-calc button{border:0;border-radius:14px;padding:16px 6px;font:inherit;font-size:20px;font-weight:800;cursor:pointer;background:var(--bg);color:var(--tx);border:1px solid var(--bd);min-height:58px}
+.fl-calc button.op{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff}
+.fl-calc button.eq{background:linear-gradient(135deg,#059669,#0284c7);color:#fff}
+.fl-display{max-width:420px;margin:0 auto 12px;background:#0f172a;color:#a7f3d0;border-radius:16px;padding:18px;font-size:30px;font-weight:800;text-align:right;min-height:74px;word-break:break-all}
+.fl-canvas{width:100%;max-width:760px;height:320px;display:block;margin:0 auto;background:#fff;border:2px dashed var(--bd);border-radius:16px;touch-action:none}
+html[data-theme="dark"] .fl-canvas{background:#f8fafc}
+.fl-colors{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.fl-color{width:44px;height:44px;border-radius:50%;border:3px solid var(--bd);cursor:pointer}
+.fl-color.on{border-color:var(--tx);transform:scale(1.12)}
+.fl-bars{display:flex;gap:10px;align-items:flex-end;justify-content:center;min-height:230px;border-bottom:3px solid var(--bd);padding:10px 4px 0;overflow-x:auto}
+.fl-bar-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:52px}
+.fl-bar{width:44px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#38bdf8,#2563eb)}
+.fl-piano{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:8px;max-width:760px;margin:0 auto}
+.fl-key{border:0;border-radius:0 0 16px 16px;padding:34px 4px 16px;font:inherit;font-weight:800;color:#fff;cursor:pointer;min-height:110px;box-shadow:0 10px 22px rgba(15,23,42,.2)}
+.fl-key:active{transform:translateY(3px)}
+.fl-code{width:100%;min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;background:#0f172a;color:#e2e8f0;border-radius:16px;padding:16px;border:0}
+.fl-out{background:#020617;color:#a7f3d0;border-radius:16px;padding:16px;min-height:70px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:12px}
+.fl-robot-grid{display:grid;grid-template-columns:repeat(5,52px);gap:6px;justify-content:center;margin:14px auto}
+.fl-cell{width:52px;height:52px;border-radius:12px;background:var(--bg);border:1px solid var(--bd);display:grid;place-items:center;font-size:26px}
+.fl-cell.goal{background:rgba(245,158,11,.25)}
+.fl-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:640px;margin:0 auto}
+.fl-day{border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:12px 2px;text-align:center;font-weight:700;min-height:52px}
+.fl-day.we{background:rgba(244,63,94,.16);color:#e11d48}
+.fl-day.today{outline:3px solid var(--pr)}
+.fl-day.hol{background:rgba(245,158,11,.3)}
+.fl-day.blank{border:0;background:transparent}
+@media(max-width:640px){.fl-panel{padding:16px}.fl-canvas{height:260px}.fl-robot-grid{grid-template-columns:repeat(5,46px)}.fl-cell{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.fl-tab{transition:none}.fl-tab:hover{transform:none}}
+
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b7a4b"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3966264857077477" crossorigin="anonymous"></script><script>try{var otTheme=localStorage.getItem("ot-theme");if(otTheme==="dark"||otTheme==="light")document.documentElement.dataset.theme=otTheme;}catch(e){}</script></head>
 <body>
@@ -468,7 +594,7 @@ html[data-theme="dark"] .story-badge.cont{background:#3a2c10;color:#fcd34d}
   <nav class="nav-links">
     <a class="hl" href="#marketplace">শিক্ষক গিগ</a><a class="hl" href="#all-features">☰ সব সুবিধা একসাথে</a><a class="hl" href="#categories">টিউশন বিভাগ</a>
     <a class="hl" href="#classroom">অনলাইন ক্লাস</a>
-    <a class="hl" href="#unique">বিশেষ সুবিধা</a><a class="hl" href="#feed">ফিড</a><a class="hl" href="#ranking">র‍্যাংকিং</a><a class="hl" href="#library">ই-বুক লাইব্রেরি</a><a class="hl" href="#guide-notes">📝 গাইড নোট</a><a class="hl" href="#story-books">📖 মজার বইঘর</a><a class="hl" href="#quran">কুরআন</a><a class="hl" href="#hadith">হাদিস</a><a class="hl" href="#tools">শিক্ষা টুলস</a><a class="hl" href="#digital">📲 ডিজিটাল</a><a class="hl" href="#payment">পেমেন্ট</a>
+    <a class="hl" href="#unique">বিশেষ সুবিধা</a><a class="hl" href="#feed">ফিড</a><a class="hl" href="#ranking">র‍্যাংকিং</a><a class="hl" href="#library">ই-বুক লাইব্রেরি</a><a class="hl" href="#guide-notes">📝 গাইড নোট</a><a class="hl" href="#story-books">📖 মজার বইঘর</a><a class="hl" href="#study-benefits">🎒 পড়ার সুবিধা</a><a class="hl" href="#fun-learning">🌈 মজার শেখা</a><a class="hl" href="#quran">কুরআন</a><a class="hl" href="#hadith">হাদিস</a><a class="hl" href="#tools">শিক্ষা টুলস</a><a class="hl" href="#digital">📲 ডিজিটাল</a><a class="hl" href="#payment">পেমেন্ট</a>
     <a class="hl" href="#how">কিভাবে কাজ করে</a>
     <a class="hl" href="#faq">জিজ্ঞাসা</a>
     <span class="langcur notranslate"><select class="langSel" aria-label="Language / ভাষা"></select><select class="curSel" aria-label="Currency / মুদ্রা"></select></span><button class="notif-bell" type="button" aria-label="নোটিফিকেশন">🔔<span class="notif-badge hidden">০</span></button>
@@ -608,6 +734,8 @@ html[data-theme="dark"] .story-badge.cont{background:#3a2c10;color:#fcd34d}
     <a class="feat-item" href="#library" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ মাদ্রাসার ৯৯টি বই ও এসো আরবি শিখি</a>
     <a class="feat-item" href="#guide-notes" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ 📝 সহজ গাইড নোট — ক্লাস ১–১২, গণিত/ইংরেজি/বিজ্ঞান/বাংলা</a>
     <a class="feat-item" href="#story-books" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ 📖 মজার বইঘর — গল্প, কল্পবিজ্ঞান, অভিযান, রহস্য (সাইটেই পড়ুন)</a>
+    <a class="feat-item" href="#study-benefits" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ 🎒 প্রশ্নব্যাংক, মডেল টেস্ট, রুটিন, ফ্ল্যাশকার্ড, সূত্র বই ও শব্দভাণ্ডার</a>
+    <a class="feat-item" href="#fun-learning" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ 🌈 মজার শেখা — কুইজ, বানান, মানচিত্র, টাইপিং, ক্যালকুলেটর, অভিধান, হাতের লেখা, উচ্চারণ, গ্রাফ, টাইমার, ফলাফল, ছুটি, বিজ্ঞান পরীক্ষা, আঁকা, গান, কোডিং, রোবটিক্স, বিতর্ক</a>
     <a class="feat-item" href="#quran" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ আল-কুরআন — ১১৪ সূরা, অনুবাদ ও তিলাওয়াত</a>
     <a class="feat-item" href="#hadith" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ সিহাহ সিত্তাহ হাদিস (বাংলা)</a>
     <a class="feat-item" href="#unique" style="display:block;padding:14px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;text-decoration:none;font-weight:600">✨ বইয়ের অডিও পাঠ</a>
@@ -911,6 +1039,107 @@ html[data-theme="dark"] .story-badge.cont{background:#3a2c10;color:#fcd34d}
     </div>
   </div>
 </div>
+<section class="blk study-benefits" id="study-benefits"><div class="wrap">
+  <p class="kicker" style="text-align:center;color:var(--pr);font-weight:700">🎒 শিক্ষক ও শিক্ষার্থীর প্রতিদিনের সঙ্গী</p>
+  <h2>পড়ার সুবিধা — প্রশ্নব্যাংক থেকে শব্দভাণ্ডার</h2>
+  <p class="sub">প্রশ্নব্যাংকে অনুশীলন, সময় ধরে মডেল টেস্ট, নিজের পড়ার রুটিন, ফ্ল্যাশকার্ডে মুখস্থ, সূত্র বই আর ইংরেজি শব্দভাণ্ডার — সব এক জায়গায়, রঙিন আর সহজ। শিক্ষক ক্লাসে ব্যবহার করতে পারবেন, শিক্ষার্থী নিজে নিজে অনুশীলন করতে পারবে।</p>
+  <p class="sb-origin"><strong>সব প্রশ্ন, কার্ড, সূত্র ও শব্দ আমাদের নিজেদের সাজানো মৌলিক অনুশীলনী</strong> — কোনো গাইড বই বা বোর্ড প্রশ্ন থেকে কপি করা নয়। স্কুলের ২০২৭ সালের বইয়ের অধ্যায়ের সঙ্গে মিলিয়ে অনুশীলন করুন।</p>
+  <div class="sb-tabs" role="tablist" aria-label="পড়ার সুবিধা বেছে নিন">
+    <button class="sb-tab on" type="button" role="tab" aria-selected="true" data-sb-tab="bank">❓ প্রশ্নব্যাংক</button>
+    <button class="sb-tab" type="button" role="tab" aria-selected="false" data-sb-tab="model">⏱️ মডেল টেস্ট</button>
+    <button class="sb-tab" type="button" role="tab" aria-selected="false" data-sb-tab="routine">🗓️ পড়ার রুটিন</button>
+    <button class="sb-tab" type="button" role="tab" aria-selected="false" data-sb-tab="flash">🃏 ফ্ল্যাশকার্ড</button>
+    <button class="sb-tab" type="button" role="tab" aria-selected="false" data-sb-tab="formula">📐 সূত্র বই</button>
+    <button class="sb-tab" type="button" role="tab" aria-selected="false" data-sb-tab="vocab">🔤 শব্দভাণ্ডার</button>
+  </div>
+
+  <div class="sb-panel" id="sbPanel-bank" role="tabpanel">
+    <h3>❓ প্রশ্নব্যাংক — নিজে উত্তর দিয়ে যাচাই করুন</h3>
+    <p class="sb-sub">বিষয় বা ক্লাস বেছে নিন, উত্তরে চাপ দিলেই সঙ্গে সঙ্গে ঠিক/ভুল আর সহজ ব্যাখ্যা দেখাবে।</p>
+    <div class="sb-tools">
+      <div><label for="sbBankSubject">বিষয়</label><select id="sbBankSubject"><option value="">সব বিষয়</option><option value="math">➗ গণিত</option><option value="english">🔤 ইংরেজি</option><option value="science">🔬 বিজ্ঞান</option><option value="bangla">📚 বাংলা</option></select></div>
+      <div><label for="sbBankClass">ক্লাসের স্তর</label><select id="sbBankClass"><option value="">সব স্তর</option><option value="primary">ক্লাস ১–৫</option><option value="junior">ক্লাস ৬–৮</option><option value="secondary">ক্লাস ৯–১০</option><option value="higher">ক্লাস ১১–১২</option></select></div>
+      <button class="btn ghost" id="sbBankReset" type="button">আবার শুরু করুন</button>
+    </div>
+    <p class="sb-count" id="sbBankCount" aria-live="polite"></p>
+    <div class="sb-grid" id="sbBankGrid"></div>
+  </div>
+
+  <div class="sb-panel" id="sbPanel-model" role="tabpanel" hidden>
+    <h3>⏱️ মডেল টেস্ট — ১০ প্রশ্ন, ১০ মিনিট</h3>
+    <p class="sb-sub">পরীক্ষার মতো সময় ধরে উত্তর দিন। শেষে নম্বর আর প্রতিটি প্রশ্নের ব্যাখ্যা পাবেন। প্রতিবার নতুন করে প্রশ্ন সাজানো হয়।</p>
+    <div class="sb-row" style="justify-content:flex-start;margin:0 0 6px">
+      <button class="btn" id="sbModelStart" type="button">▶️ মডেল টেস্ট শুরু করুন</button>
+      <span class="sb-timer" id="sbModelTimer" aria-live="polite"></span>
+    </div>
+    <div id="sbModelBox"></div>
+  </div>
+
+  <div class="sb-panel" id="sbPanel-routine" role="tabpanel" hidden>
+    <h3>🗓️ পড়ার রুটিন — নিজের মতো সাজান</h3>
+    <p class="sb-sub">ক্লাস, প্রতিদিন কত ঘণ্টা পড়বেন আর কোন বিষয়টা দুর্বল — বললেই সপ্তাহের রুটিন বানিয়ে দেব। দুর্বল বিষয়টা বেশি বার আসবে। রুটিন এই ডিভাইসে সেভ থাকে।</p>
+    <div class="sb-tools">
+      <div><label for="sbRoutineClass">ক্লাসের স্তর</label><select id="sbRoutineClass"><option value="primary">ক্লাস ১–৫</option><option value="junior" selected>ক্লাস ৬–৮</option><option value="secondary">ক্লাস ৯–১০</option><option value="higher">ক্লাস ১১–১২</option></select></div>
+      <div><label for="sbRoutineHours">প্রতিদিন পড়ার সময়</label><select id="sbRoutineHours"><option value="1">১ ঘণ্টা</option><option value="2" selected>২ ঘণ্টা</option><option value="3">৩ ঘণ্টা</option><option value="4">৪ ঘণ্টা</option></select></div>
+      <div><label for="sbRoutineWeak">দুর্বল বিষয় (বেশি অনুশীলন)</label><select id="sbRoutineWeak"><option value="math">➗ গণিত</option><option value="english">🔤 ইংরেজি</option><option value="science">🔬 বিজ্ঞান</option><option value="bangla">📚 বাংলা</option></select></div>
+      <div><label for="sbRoutineStart">শুরুর সময়</label><input id="sbRoutineStart" type="time" value="17:00"></div>
+      <button class="btn" id="sbRoutineMake" type="button">✨ রুটিন বানান</button>
+    </div>
+    <div id="sbRoutineBox"></div>
+  </div>
+
+  <div class="sb-panel" id="sbPanel-flash" role="tabpanel" hidden>
+    <h3>🃏 ফ্ল্যাশকার্ড — চাপ দিলেই উত্তর</h3>
+    <p class="sb-sub">কার্ডে চাপ দিলে উল্টে উত্তর দেখাবে। “পারি” / “পারি না” চাপলে অগ্রগতি মনে থাকবে।</p>
+    <div class="sb-tools" style="max-width:620px;margin-left:auto;margin-right:auto">
+      <div><label for="sbFlashSubject">বিষয়</label><select id="sbFlashSubject"><option value="">সব বিষয়</option><option value="math">➗ গণিত</option><option value="english">🔤 ইংরেজি</option><option value="science">🔬 বিজ্ঞান</option><option value="bangla">📚 বাংলা</option></select></div>
+      <button class="btn ghost" id="sbFlashShuffle" type="button">🔀 এলোমেলো করুন</button>
+    </div>
+    <div class="sb-flash">
+      <button class="sb-flash-card" id="sbFlashCard" type="button" aria-live="polite"></button>
+      <div class="sb-progress" aria-hidden="true"><i id="sbFlashBar"></i></div>
+      <p class="sb-count" id="sbFlashCount"></p>
+      <div class="sb-row">
+        <button class="btn ghost" id="sbFlashPrev" type="button">⬅ আগের</button>
+        <button class="btn" id="sbFlashKnow" type="button">✅ পারি</button>
+        <button class="btn ghost" id="sbFlashDont" type="button">🔁 পারি না, আবার দেখব</button>
+        <button class="btn ghost" id="sbFlashNext" type="button">পরের ➡</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sb-panel" id="sbPanel-formula" role="tabpanel" hidden>
+    <h3>📐 সূত্র বই — দরকারি সব সূত্র এক জায়গায়</h3>
+    <p class="sb-sub">শব্দ লিখে খুঁজুন বা বিষয় বেছে নিন। প্রতিটি সূত্রের সঙ্গে সহজ মানে আর উদাহরণ আছে।</p>
+    <div class="sb-tools">
+      <div><label for="sbFormulaSearch">সূত্র খুঁজুন</label><input id="sbFormulaSearch" type="search" autocomplete="off" placeholder="যেমন: ক্ষেত্রফল, গতি, শতকরা, tense"></div>
+      <div><label for="sbFormulaSubject">বিষয়</label><select id="sbFormulaSubject"><option value="">সব বিষয়</option><option value="math">➗ গণিত</option><option value="science">🔬 বিজ্ঞান</option><option value="english">🔤 ইংরেজি</option></select></div>
+    </div>
+    <p class="sb-count" id="sbFormulaCount" aria-live="polite"></p>
+    <div class="sb-grid" id="sbFormulaGrid"></div>
+  </div>
+
+  <div class="sb-panel" id="sbPanel-vocab" role="tabpanel" hidden>
+    <h3>🔤 শব্দভাণ্ডার — প্রতিদিন নতুন ইংরেজি শব্দ</h3>
+    <p class="sb-sub">শব্দের বাংলা মানে আর বাক্যে ব্যবহার দেখুন। শেখা হয়ে গেলে “শিখেছি” চাপুন — অগ্রগতি এই ডিভাইসে মনে থাকবে।</p>
+    <div class="sb-tools">
+      <div><label for="sbVocabSearch">শব্দ খুঁজুন</label><input id="sbVocabSearch" type="search" autocomplete="off" placeholder="যেমন: brave, সাহসী, journey"></div>
+      <button class="btn ghost" id="sbVocabDaily" type="button">🌟 আজকের শব্দ দেখুন</button>
+    </div>
+    <p class="sb-count" id="sbVocabCount" aria-live="polite"></p>
+    <div class="sb-grid" id="sbVocabGrid"></div>
+  </div>
+  <noscript><p class="sb-empty">এই সুবিধাগুলো ব্যবহার করতে ব্রাউজারে JavaScript চালু করুন।</p></noscript>
+</div></section>
+<section class="blk fun-learning" id="fun-learning"><div class="wrap">
+  <p class="kicker" style="text-align:center;color:var(--pr);font-weight:700">🌈 খেলতে খেলতে শেখা</p>
+  <h2>মজার শেখা — কুইজ থেকে বিতর্ক</h2>
+  <p class="sub">কুইজ, বানান খেলা, মানচিত্র, টাইপিং, ক্যালকুলেটর, অভিধান, হাতের লেখা, উচ্চারণ, গ্রাফ, পরীক্ষার টাইমার, ফলাফল হিসাব, ছুটির ক্যালেন্ডার, বিজ্ঞান পরীক্ষা, ছবি আঁকা, গান, কোডিং, রোবটিক্স আর বিতর্ক — ১৮টি রঙিন ট্যাব, শিক্ষক ক্লাসে আর শিক্ষার্থী নিজে ব্যবহার করতে পারবে।</p>
+  <p class="fl-origin"><strong>সব প্রশ্ন, শব্দ, গল্প ও অনুশীলনী আমাদের নিজেদের সাজানো মৌলিক</strong> — কোনো বই থেকে কপি করা নয়। ছুটির ক্যালেন্ডারে শুধু সাপ্তাহিক ছুটি দেখানো হয়; সরকারি ছুটির তারিখ অফিসিয়াল বিজ্ঞপ্তিতে যাচাই করে নিজে যোগ করুন।</p>
+  <div class="fl-tabs" id="flTabs" role="tablist" aria-label="মজার শেখা বেছে নিন"></div>
+  <div id="flPanels"></div>
+  <noscript><p class="fl-note">এই ট্যাবগুলো ব্যবহার করতে ব্রাউজারে JavaScript চালু করুন।</p></noscript>
+</div></section>
 <section class="blk" id="quran" style="background:var(--card)"><div class="wrap">
   <h2>আল-কুরআন</h2>
   <p class="sub">১১৪ সূরা — আরবি, বাংলা অনুবাদ ও তিলাওয়াতসহ।</p>
@@ -11966,6 +12195,8 @@ html[data-theme="dark"] .ai-chip{filter:brightness(.82) saturate(1.15)}
     { name: "লাইভ ক্লাস ও হোয়াইটবোর্ড", target: "classroom", dash: "classroom", keys: ["লাইভ ক্লাস", "হোয়াইটবোর্ড", "whiteboard", "video class", "ভিডিও ক্লাস"] },
     { name: "সহজ গাইড নোট (ক্লাস ১–১২)", target: "guide-notes", keys: ["গাইড নোট", "guide notes", "সব ক্লাসের নোট", "ক্লাসের নোট", "সহজ নোট"] },
     { name: "মজার বইঘর (গল্পের বই)", target: "story-books", keys: ["গল্পের বই", "মজার বই", "কল্পবিজ্ঞান", "science fiction", "রহস্য গল্প", "বইঘর", "story book"] },
+    { name: "পড়ার সুবিধা (প্রশ্নব্যাংক/মডেল টেস্ট/রুটিন/ফ্ল্যাশকার্ড/সূত্র/শব্দ)", target: "study-benefits", keys: ["প্রশ্নব্যাংক", "question bank", "মডেল টেস্ট", "model test", "ফ্ল্যাশকার্ড", "flashcard", "সূত্র বই", "formula", "শব্দভাণ্ডার", "vocabulary", "পড়ার রুটিন", "study routine"] },
+    { name: "মজার শেখা (কুইজ/বানান/মানচিত্র/টাইপিং/ক্যালকুলেটর/অভিধান/হাতের লেখা/উচ্চারণ/গ্রাফ/টাইমার/ফলাফল/ছুটি/পরীক্ষা/আঁকা/গান/কোডিং/রোবটিক্স/বিতর্ক)", target: "fun-learning", keys: ["মজার শেখা", "কুইজ", "quiz", "বানান খেলা", "spelling", "মানচিত্র", "টাইপিং", "typing", "ক্যালকুলেটর", "calculator", "অভিধান", "dictionary", "হাতের লেখা", "handwriting", "উচ্চারণ", "pronunciation", "গ্রাফ", "graph", "পরীক্ষার টাইমার", "ফলাফল হিসাব", "ছুটির ক্যালেন্ডার", "বিজ্ঞান পরীক্ষা", "ছবি আঁকা", "drawing", "গান", "সুর", "কোডিং", "coding", "রোবটিক্স", "robotics", "বিতর্ক", "debate"] },
     { name: "ই-বুক লাইব্রেরি", target: "library", dash: "library", keys: ["ই-বুক", "ইবুক", "বই", "ebook", "e-book", "মাদ্রাসার বই"] },
     { name: "আল-কুরআন", target: "quran", dash: "quran", keys: ["কুরআন", "quran", "সূরা", "তিলাওয়াত"] },
     { name: "হাদিস", target: "hadith", dash: "hadith", keys: ["হাদিস", "hadith"] },
@@ -12976,6 +13207,700 @@ chips.querySelectorAll(".story-chip").forEach(function(c){
  });
 });
 render();
+})();
+</script>
+
+<script>
+/* study-benefits-v1: original question bank/model test/routine/flashcards/formulas/vocabulary */
+(function(){
+"use strict";
+var root=document.getElementById("study-benefits"); if(!root) return;
+function $(id){return document.getElementById(id)}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var BN="০১২৩৪৫৬৭৮৯"; function bn(n){return String(n).replace(/[0-9]/g,function(d){return BN[+d]})}
+var SUBJ={math:"➗ গণিত",english:"🔤 ইংরেজি",science:"🔬 বিজ্ঞান",bangla:"📚 বাংলা",general:"🌈 সাধারণ"};
+var LEVEL={primary:"ক্লাস ১–৫",junior:"ক্লাস ৬–৮",secondary:"ক্লাস ৯–১০",higher:"ক্লাস ১১–১২"};
+
+/* tabs */
+var tabs=root.querySelectorAll(".sb-tab");
+tabs.forEach(function(t){t.addEventListener("click",function(){
+  tabs.forEach(function(x){var on=x===t;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");
+    var p=$("sbPanel-"+x.getAttribute("data-sb-tab")); if(p)p.hidden=!on;});
+});});
+
+/* ---------- question bank (original) ---------- */
+var QB=[
+["math","primary","একটি ঝুড়িতে ২৪টি আম আছে। ৪ জন বন্ধুর মধ্যে সমান ভাগ করলে প্রত্যেকে কয়টি পাবে?",["৪টি","৬টি","৮টি","১২টি"],1,"২৪ ÷ ৪ = ৬। ভাগ মানে সমান করে ভাগ করে দেওয়া।"],
+["math","primary","৩/৪-এর সমান ভগ্নাংশ কোনটি?",["৬/৮","৪/৩","৩/৮","৯/১৬"],0,"লব ও হর দুটোকেই ২ দিয়ে গুণ করলে ৬/৮ হয়, মান একই থাকে।"],
+["math","junior","একটি সংখ্যার ২৫% হলো ৫০। সংখ্যাটি কত?",["১০০","১৫০","২০০","২৫০"],2,"২৫% মানে চার ভাগের এক ভাগ। ৫০ × ৪ = ২০০।"],
+["math","junior","x + ৭ = ১৫ হলে x-এর মান কত?",["৬","৭","৮","২২"],2,"দুই পাশ থেকে ৭ বাদ দিলে x = ১৫ − ৭ = ৮।"],
+["math","secondary","(a + b)²-এর বিস্তৃতি কোনটি?",["a² + b²","a² + 2ab + b²","a² − 2ab + b²","2a + 2b"],1,"বর্গের সূত্র: (a+b)² = a² + 2ab + b²।"],
+["math","higher","y = x³ হলে dy/dx কত?",["x²","3x²","3x","x³/3"],1,"ঘাত সামনে নেমে আসে, ঘাত ১ কমে: ৩x²।"],
+["english","primary","Choose the correct word: I ___ a student.",["is","am","are","be"],1,"I-এর সঙ্গে সবসময় am বসে।"],
+["english","primary","What is the plural of 'child'?",["childs","childes","children","childrens"],2,"Child-এর বহুবচন অনিয়মিত: children।"],
+["english","junior","She ___ to school every day.",["go","goes","going","gone"],1,"He/She/It থাকলে present simple-এ verb-এর শেষে s/es যোগ হয়।"],
+["english","junior","Choose the synonym of 'brave'.",["afraid","courageous","weak","quiet"],1,"Brave মানে সাহসী, courageous-ও সাহসী।"],
+["english","secondary","The passive form of 'He wrote a letter' is —",["A letter is written by him","A letter was written by him","A letter wrote by him","A letter has write by him"],1,"Past tense (wrote) বলে passive-এ was written হবে।"],
+["english","higher","If I ___ rich, I would help the poor.",["am","was","were","will be"],2,"কাল্পনিক শর্তে সব subject-এর সঙ্গে were বসে।"],
+["science","primary","গাছ খাবার তৈরি করতে কোনটি ব্যবহার করে?",["চাঁদের আলো","সূর্যের আলো","বাতাসের শব্দ","মাটির রং"],1,"সালোকসংশ্লেষণে গাছ সূর্যের আলো ব্যবহার করে খাবার বানায়।"],
+["science","primary","পানি ফুটতে শুরু করে কোন তাপমাত্রায় (সাধারণ চাপে)?",["৫০°C","৮০°C","১০০°C","১৫০°C"],2,"সাধারণ বায়ুচাপে পানি ১০০°C-এ ফোটে।"],
+["science","junior","কোষের কোন অংশকে 'শক্তিঘর' বলা হয়?",["নিউক্লিয়াস","মাইটোকন্ড্রিয়া","রাইবোসোম","কোষপ্রাচীর"],1,"মাইটোকন্ড্রিয়ায় শক্তি তৈরি হয়, তাই একে শক্তিঘর বলে।"],
+["science","junior","বলের একক কোনটি?",["জুল","ওয়াট","নিউটন","প্যাসকেল"],2,"বলের SI একক নিউটন (N)।"],
+["science","secondary","pH মান ৭-এর কম হলে দ্রবণটি —",["ক্ষারীয়","অম্লীয়","নিরপেক্ষ","লবণাক্ত"],1,"pH < ৭ মানে অম্লীয়, pH = ৭ নিরপেক্ষ, pH > ৭ ক্ষারীয়।"],
+["science","higher","আলোর বেগ শূন্য মাধ্যমে প্রায় কত?",["৩×১০⁶ m/s","৩×১০⁸ m/s","৩×১০¹⁰ m/s","১.৫×১০⁸ m/s"],1,"শূন্য মাধ্যমে আলোর বেগ প্রায় ৩×১০⁸ মিটার/সেকেন্ড।"],
+["bangla","primary","‘বই’ কোন ধরনের শব্দ?",["বিশেষ্য","বিশেষণ","সর্বনাম","অব্যয়"],0,"যেকোনো বস্তু বা জিনিসের নামই বিশেষ্য।"],
+["bangla","primary","‘দিন’-এর বিপরীত শব্দ কোনটি?",["সকাল","রাত","দুপুর","বিকাল"],1,"দিনের বিপরীত রাত।"],
+["bangla","junior","‘আমি স্কুলে যাই’ — এখানে ‘স্কুলে’ কোন কারক?",["কর্তৃকারক","কর্মকারক","অধিকরণ কারক","সম্বন্ধ পদ"],2,"যেখানে কাজ হয় (স্থান) তা অধিকরণ কারক।"],
+["bangla","junior","সমার্থক শব্দ: ‘সূর্য’-এর সমার্থক কোনটি?",["চন্দ্র","রবি","তারা","আকাশ"],1,"রবি সূর্যের সমার্থক শব্দ।"],
+["bangla","secondary","‘দেশপ্রেম’ কোন সমাস?",["দ্বন্দ্ব","তৎপুরুষ","কর্মধারয়","বহুব্রীহি"],1,"দেশের প্রতি প্রেম — ষষ্ঠী তৎপুরুষ সমাস।"],
+["bangla","higher","‘যে উপকারীর অপকার করে’ — এক কথায় কী?",["কৃতজ্ঞ","কৃতঘ্ন","অকৃতজ্ঞ","উপকারী"],1,"উপকারীর অপকারকারীকে কৃতঘ্ন বলে।"]
+];
+var bankAnswered={};
+function renderBank(){
+  var subj=$("sbBankSubject").value, lvl=$("sbBankClass").value, grid=$("sbBankGrid");
+  var list=QB.map(function(q,i){return{q:q,i:i}}).filter(function(x){
+    return(!subj||x.q[0]===subj)&&(!lvl||x.q[1]===lvl);});
+  var done=Object.keys(bankAnswered).filter(function(k){return bankAnswered[k]!==undefined}).length;
+  var right=Object.keys(bankAnswered).filter(function(k){return bankAnswered[k]===true}).length;
+  $("sbBankCount").textContent="মোট "+bn(QB.length)+"টি প্রশ্ন • দেখাচ্ছে "+bn(list.length)+"টি • উত্তর দিয়েছেন "+bn(done)+"টি, ঠিক হয়েছে "+bn(right)+"টি";
+  if(!list.length){grid.innerHTML='<p class="sb-empty">এই বাছাইয়ে কোনো প্রশ্ন নেই। অন্য বিষয় বা স্তর বেছে নিন।</p>';return;}
+  grid.innerHTML=list.map(function(x){
+    var q=x.q, ans=bankAnswered[x.i];
+    var opts=q[3].map(function(o,oi){
+      var cls="sb-opt";
+      if(ans!==undefined){ if(oi===q[4])cls+=" right"; else if(ans===false&&oi===bankAnswered["pick"+x.i])cls+=" wrong"; }
+      return '<button type="button" class="'+cls+'" data-q="'+x.i+'" data-o="'+oi+'">'+esc("কখগঘ"[oi])+") "+esc(o)+"</button>";
+    }).join("");
+    var exp=ans===undefined?"":'<div class="sb-explain">'+(ans?"✅ ঠিক হয়েছে! ":"❌ ঠিক হয়নি। সঠিক উত্তর: <strong>"+esc(q[3][q[4]])+"</strong>। ")+esc(q[5])+"</div>";
+    return '<article class="sb-card" data-subject="'+q[0]+'"><div class="sb-meta"><span class="sb-badge">'+SUBJ[q[0]]+'</span><span class="sb-badge">'+LEVEL[q[1]]+'</span></div><p class="sb-q">'+esc(q[2])+'</p><div class="sb-opts">'+opts+"</div>"+exp+"</article>";
+  }).join("");
+  grid.querySelectorAll(".sb-opt").forEach(function(b){b.addEventListener("click",function(){
+    var qi=+b.getAttribute("data-q"), oi=+b.getAttribute("data-o");
+    bankAnswered[qi]=(oi===QB[qi][4]); bankAnswered["pick"+qi]=oi; renderBank();
+  });});
+}
+$("sbBankSubject").addEventListener("change",renderBank);
+$("sbBankClass").addEventListener("change",renderBank);
+$("sbBankReset").addEventListener("click",function(){bankAnswered={};renderBank();});
+renderBank();
+
+/* ---------- model test ---------- */
+var modelQs=[],modelTimer=null,modelLeft=0,modelDone=false;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function modelTick(){
+  var m=Math.floor(modelLeft/60),s=modelLeft%60;
+  $("sbModelTimer").textContent="⏳ বাকি সময়: "+bn(m)+" মিনিট "+bn(s<10?"0"+s:s)+" সেকেন্ড";
+  if(modelLeft<=0){finishModel(true);return;}
+  modelLeft--; modelTimer=setTimeout(modelTick,1000);
+}
+function startModel(){
+  clearTimeout(modelTimer); modelDone=false; modelLeft=600;
+  modelQs=shuffle(QB.map(function(q,i){return i})).slice(0,10);
+  var box=$("sbModelBox");
+  box.innerHTML='<div class="sb-grid" style="margin-top:14px">'+modelQs.map(function(qi,n){
+    var q=QB[qi];
+    return '<article class="sb-card" data-subject="'+q[0]+'"><div class="sb-meta"><span class="sb-badge">প্রশ্ন '+bn(n+1)+'</span><span class="sb-badge">'+SUBJ[q[0]]+'</span><span class="sb-badge">'+LEVEL[q[1]]+'</span></div><p class="sb-q">'+esc(q[2])+'</p><div class="sb-opts">'+
+      q[3].map(function(o,oi){return '<label class="sb-opt" style="display:block"><input type="radio" name="sbm'+n+'" value="'+oi+'"> '+esc("কখগঘ"[oi])+") "+esc(o)+"</label>"}).join("")+
+      '</div><div class="sb-model-exp"></div></article>';
+  }).join("")+'</div><div class="sb-row"><button class="btn" id="sbModelSubmit" type="button">✅ উত্তর জমা দিন</button></div><div id="sbModelResult"></div>';
+  $("sbModelSubmit").addEventListener("click",function(){finishModel(false);});
+  modelTick();
+}
+function finishModel(timeUp){
+  if(modelDone||!modelQs.length)return; modelDone=true; clearTimeout(modelTimer);
+  $("sbModelTimer").textContent=timeUp?"⏰ সময় শেষ!":"";
+  var score=0;
+  modelQs.forEach(function(qi,n){
+    var q=QB[qi], sel=document.querySelector('input[name="sbm'+n+'"]:checked');
+    var pick=sel?+sel.value:-1, ok=pick===q[4]; if(ok)score++;
+    var card=$("sbModelBox").querySelectorAll(".sb-card")[n];
+    card.querySelectorAll(".sb-opt").forEach(function(l,oi){
+      if(oi===q[4])l.classList.add("right"); else if(oi===pick)l.classList.add("wrong");
+      var inp=l.querySelector("input"); if(inp)inp.disabled=true;
+    });
+    card.querySelector(".sb-model-exp").innerHTML='<div class="sb-explain">'+(ok?"✅ ঠিক! ":pick<0?"⚪ উত্তর দেননি। সঠিক: <strong>"+esc(q[3][q[4]])+"</strong>। ":"❌ ভুল। সঠিক: <strong>"+esc(q[3][q[4]])+"</strong>। ")+esc(q[5])+"</div>";
+  });
+  var msg=score>=8?"🌟 চমৎকার! পরীক্ষার জন্য তৈরি।":score>=5?"👍 ভালো! ভুলগুলোর ব্যাখ্যা পড়ে আবার চেষ্টা করুন।":"💪 হাল ছাড়বেন না — গাইড নোট পড়ে আবার মডেল টেস্ট দিন।";
+  $("sbModelResult").innerHTML='<p class="sb-score">🎯 আপনার নম্বর: '+bn(score)+" / "+bn(modelQs.length)+" — "+msg+'</p><div class="sb-row"><button class="btn" id="sbModelAgain" type="button">🔁 আবার মডেল টেস্ট দিন</button></div>';
+  $("sbModelAgain").addEventListener("click",startModel);
+  var sub=$("sbModelSubmit"); if(sub)sub.disabled=true;
+}
+$("sbModelStart").addEventListener("click",startModel);
+
+/* ---------- routine ---------- */
+var ROUTINE_SUBJECTS={
+ primary:["বাংলা","গণিত","ইংরেজি","বিজ্ঞান/পরিবেশ","ধর্ম/নৈতিক শিক্ষা"],
+ junior:["গণিত","ইংরেজি","বিজ্ঞান","বাংলা","সমাজ/বাংলাদেশ ও বিশ্বপরিচয়"],
+ secondary:["গণিত","ইংরেজি","বিজ্ঞান","বাংলা","তথ্য ও যোগাযোগ প্রযুক্তি"],
+ higher:["গণিত/বিশেষ বিষয়","ইংরেজি","বিজ্ঞান/বিশেষ বিষয়","বাংলা","তথ্য ও যোগাযোগ প্রযুক্তি"]};
+var WEAK_NAME={math:"গণিত",english:"ইংরেজি",science:"বিজ্ঞান",bangla:"বাংলা"};
+function fmtTime(mins){var h=Math.floor(mins/60)%24,m=mins%60;var ap=h<12?"সকাল":"বিকাল/রাত";var hh=h%12;if(hh===0)hh=12;return ap+" "+bn(hh)+":"+(m<10?"০":"")+bn(m);}
+function makeRoutine(save){
+  var lvl=$("sbRoutineClass").value,hours=+$("sbRoutineHours").value,weak=$("sbRoutineWeak").value;
+  var start=$("sbRoutineStart").value||"17:00",parts=start.split(":"),startMin=(+parts[0])*60+(+parts[1]||0);
+  var subs=ROUTINE_SUBJECTS[lvl].slice();
+  var weakName=WEAK_NAME[weak];
+  var slots=Math.max(2,hours*2); /* 30-min slots, min 2 */
+  var days=["শনিবার","রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার"];
+  var rows=days.map(function(day,di){
+    if(di===6)return "<tr><td><strong>"+day+"</strong></td><td>🌿 হালকা দিন — সপ্তাহের পড়া ঝালাই, গল্পের বই, পরিবারের সঙ্গে সময়। দুর্বল বিষয় ("+esc(weakName)+") মাত্র ৩০ মিনিট।</td></tr>";
+    var items=[];
+    for(var i=0;i<slots;i++){
+      var subj=(i===0)?weakName+" ⭐ (দুর্বল বিষয়)":subs[(di+i)%subs.length];
+      var t0=startMin+i*35; /* 30 min study + 5 min break */
+      items.push(fmtTime(t0)+"–"+fmtTime(t0+30)+" : "+subj);
+    }
+    return "<tr><td><strong>"+day+"</strong></td><td>"+items.map(esc).join("<br>")+"</td></tr>";
+  }).join("");
+  $("sbRoutineBox").innerHTML='<p class="sb-count">'+LEVEL[lvl]+" • প্রতিদিন "+bn(hours)+" ঘণ্টা • দুর্বল বিষয়: "+esc(weakName)+" (প্রতিদিন প্রথমে) • প্রতি ৩০ মিনিট পড়ার পর ৫ মিনিট বিরতি</p>"+
+   '<div class="sb-table-wrap"><table class="sb-table"><thead><tr><th>দিন</th><th>সময় ও বিষয়</th></tr></thead><tbody>'+rows+"</tbody></table></div>"+
+   '<p class="sb-count">💡 টিপস: পড়া শেষে ৫ মিনিটে আজ যা শিখলেন মুখে বলুন; শুক্রবার শুধু ঝালাই। রুটিন মেনে চললে দুর্বল বিষয়টাই একসময় শক্তি হবে।</p>';
+  if(save){try{localStorage.setItem("ot-study-routine",JSON.stringify({lvl:lvl,hours:hours,weak:weak,start:start}));}catch(e){}}
+}
+$("sbRoutineMake").addEventListener("click",function(){makeRoutine(true);});
+try{var savedR=JSON.parse(localStorage.getItem("ot-study-routine")||"null");
+ if(savedR){$("sbRoutineClass").value=savedR.lvl;$("sbRoutineHours").value=String(savedR.hours);$("sbRoutineWeak").value=savedR.weak;$("sbRoutineStart").value=savedR.start;makeRoutine(false);}}catch(e){}
+
+/* ---------- flashcards ---------- */
+var FLASH=[
+["math","৭ × ৮ = কত?","৫৬। মনে রাখুন: ৫,৬,৭,৮ — ৫৬ = ৭×৮।"],
+["math","শতকরা মানে কী?","প্রতি ১০০-তে কত। ২৫% মানে ১০০-তে ২৫, অর্থাৎ চার ভাগের এক ভাগ।"],
+["math","ত্রিভুজের তিন কোণের যোগফল?","১৮০°।"],
+["math","১২ ও ১৮-এর গসাগু কত?","৬। দুটোকেই ভাগ যায় এমন সবচেয়ে বড় সংখ্যা।"],
+["math","বৃত্তের পরিধির সূত্র?","২πr (r = ব্যাসার্ধ)।"],
+["english","Past tense of 'go'?","went — I went to school yesterday."],
+["english","'He is taller ___ me.' কোন শব্দ বসবে?","than — তুলনায় than বসে।"],
+["english","Synonym of 'happy'?","glad / joyful (খুশি)।"],
+["english","Plural of 'tooth'?","teeth (দাঁতগুলো)।"],
+["science","পানির রাসায়নিক সংকেত?","H₂O — দুটি হাইড্রোজেন, একটি অক্সিজেন।"],
+["science","গাছ কোন গ্যাস ছাড়ে?","অক্সিজেন — সালোকসংশ্লেষণের সময়।"],
+["science","বিদ্যুৎ প্রবাহের একক?","অ্যাম্পিয়ার (A)।"],
+["science","মানুষের শরীরের সবচেয়ে বড় অঙ্গ?","ত্বক (চামড়া)।"],
+["bangla","‘আকাশ’-এর সমার্থক শব্দ?","গগন, অম্বর, নভ।"],
+["bangla","‘সুখ’-এর বিপরীত শব্দ?","দুঃখ।"],
+["bangla","বিশেষণ কাকে বলে?","যে শব্দ বিশেষ্যের দোষ, গুণ, অবস্থা বা সংখ্যা বোঝায়। যেমন: ভালো ছেলে।"],
+["bangla","‘কলম’ কোন লিঙ্গ?","ক্লীবলিঙ্গ (প্রাণহীন বস্তু)।"],
+["general","বাংলাদেশের জাতীয় ফল কোনটি?","কাঁঠাল।"]];
+var flashOrder=FLASH.map(function(_,i){return i}),flashPos=0,flashBack=false,flashKnown={};
+try{flashKnown=JSON.parse(localStorage.getItem("ot-flash-known")||"{}");}catch(e){}
+function flashList(){var s=$("sbFlashSubject").value;return flashOrder.filter(function(i){return !s||FLASH[i][0]===s;});}
+function renderFlash(){
+  var list=flashList(),card=$("sbFlashCard");
+  if(!list.length){card.className="sb-flash-card";card.innerHTML='<span class="fc-text">এই বিষয়ে কার্ড নেই</span>';$("sbFlashCount").textContent="";$("sbFlashBar").style.width="0";return;}
+  if(flashPos>=list.length)flashPos=0; if(flashPos<0)flashPos=list.length-1;
+  var f=FLASH[list[flashPos]];
+  card.className="sb-flash-card"+(flashBack?" back":"");
+  card.innerHTML='<span class="fc-side">'+(SUBJ[f[0]]||f[0])+" • "+(flashBack?"✅ উত্তর":"❓ প্রশ্ন")+'</span><span class="fc-text">'+esc(flashBack?f[2]:f[1])+'</span><span class="fc-hint">'+(flashBack?"আবার চাপ দিলে প্রশ্ন দেখাবে":"উত্তর দেখতে কার্ডে চাপ দিন")+"</span>";
+  var known=list.filter(function(i){return flashKnown[i]}).length;
+  $("sbFlashCount").textContent="কার্ড "+bn(flashPos+1)+" / "+bn(list.length)+" • পারি: "+bn(known)+"টি";
+  $("sbFlashBar").style.width=(list.length?Math.round(known/list.length*100):0)+"%";
+}
+$("sbFlashCard").addEventListener("click",function(){flashBack=!flashBack;renderFlash();});
+$("sbFlashNext").addEventListener("click",function(){flashPos++;flashBack=false;renderFlash();});
+$("sbFlashPrev").addEventListener("click",function(){flashPos--;flashBack=false;renderFlash();});
+$("sbFlashKnow").addEventListener("click",function(){var l=flashList();if(l.length)flashKnown[l[flashPos]]=true;try{localStorage.setItem("ot-flash-known",JSON.stringify(flashKnown));}catch(e){}flashPos++;flashBack=false;renderFlash();});
+$("sbFlashDont").addEventListener("click",function(){var l=flashList();if(l.length)delete flashKnown[l[flashPos]];try{localStorage.setItem("ot-flash-known",JSON.stringify(flashKnown));}catch(e){}flashBack=true;renderFlash();});
+$("sbFlashShuffle").addEventListener("click",function(){flashOrder=shuffle(flashOrder);flashPos=0;flashBack=false;renderFlash();});
+$("sbFlashSubject").addEventListener("change",function(){flashPos=0;flashBack=false;renderFlash();});
+renderFlash();
+
+/* ---------- formula book ---------- */
+var FORMULAS=[
+["math","শতকরা","শতকরা = (অংশ ÷ মোট) × ১০০","৫০-এর মধ্যে ৪০ পেলে ৪০÷৫০×১০০ = ৮০%।"],
+["math","গড়","গড় = মোট যোগফল ÷ সংখ্যা","৫, ১০, ১৫-এর গড় = ৩০÷৩ = ১০।"],
+["math","আয়তক্ষেত্রের ক্ষেত্রফল","ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ","দৈর্ঘ্য ৮ মি, প্রস্থ ৫ মি হলে ক্ষেত্রফল ৪০ বর্গমিটার।"],
+["math","ত্রিভুজের ক্ষেত্রফল","ক্ষেত্রফল = ½ × ভূমি × উচ্চতা","ভূমি ১০, উচ্চতা ৬ হলে ক্ষেত্রফল ৩০ বর্গএকক।"],
+["math","বৃত্তের ক্ষেত্রফল ও পরিধি","ক্ষেত্রফল = πr² • পরিধি = ২πr","r = ৭ হলে পরিধি ≈ ৪৪ একক (π ≈ ২২/৭)।"],
+["math","সরল মুনাফা","মুনাফা = (আসল × হার × সময়) ÷ ১০০","১০০০ টাকায় ১০% হারে ২ বছরে মুনাফা ২০০ টাকা।"],
+["math","(a+b)² ও (a−b)²","(a+b)² = a²+2ab+b² • (a−b)² = a²−2ab+b²","১০২² = (১০০+২)² = ১০০০০+৪০০+৪ = ১০৪০৪।"],
+["math","a² − b²","a² − b² = (a+b)(a−b)","৯৯²−১² = ১০০×৯৮ = ৯৮০০।"],
+["math","দূরত্ব, গতি, সময়","দূরত্ব = গতি × সময়","ঘণ্টায় ৪০ কিমি গতিতে ৩ ঘণ্টায় ১২০ কিমি।"],
+["math","পিথাগোরাসের উপপাদ্য","অতিভুজ² = লম্ব² + ভূমি²","লম্ব ৩, ভূমি ৪ হলে অতিভুজ ৫।"],
+["science","বল","বল = ভর × ত্বরণ (F = ma)","ভর ২ কেজি, ত্বরণ ৩ m/s² হলে বল ৬ নিউটন।"],
+["science","গতি (বেগ)","বেগ = দূরত্ব ÷ সময়","১০০ মিটার ২০ সেকেন্ডে গেলে বেগ ৫ m/s।"],
+["science","ঘনত্ব","ঘনত্ব = ভর ÷ আয়তন","ভর ২০০ গ্রাম, আয়তন ১০০ cm³ হলে ঘনত্ব ২ g/cm³।"],
+["science","ওহমের সূত্র","V = I × R (ভোল্ট = অ্যাম্পিয়ার × ওহম)","I = ২A, R = ৫Ω হলে V = ১০ ভোল্ট।"],
+["science","শক্তি (গতিশক্তি)","গতিশক্তি = ½mv²","ভর বাড়লে বা বেগ বাড়লে গতিশক্তি বাড়ে।"],
+["science","চাপ","চাপ = বল ÷ ক্ষেত্রফল","একই বলে ক্ষেত্রফল কম হলে চাপ বেশি — তাই ছুরি ধারালো।"],
+["english","Present Simple","Subject + verb (he/she/it হলে verb+s/es)","She reads every day."],
+["english","Present Continuous","Subject + am/is/are + verb+ing","I am reading now."],
+["english","Past Simple","Subject + verb-এর past form","They played football yesterday."],
+["english","Future (will)","Subject + will + verb","We will visit tomorrow."]];
+function renderFormulas(){
+  var q=($("sbFormulaSearch").value||"").trim().toLowerCase(),subj=$("sbFormulaSubject").value;
+  var list=FORMULAS.filter(function(f){return(!subj||f[0]===subj)&&(!q||(f[1]+" "+f[2]+" "+f[3]).toLowerCase().indexOf(q)>-1);});
+  $("sbFormulaCount").textContent="মোট "+bn(FORMULAS.length)+"টি সূত্র • দেখাচ্ছে "+bn(list.length)+"টি";
+  $("sbFormulaGrid").innerHTML=list.length?list.map(function(f){
+    return '<article class="sb-card" data-subject="'+f[0]+'"><div class="sb-meta"><span class="sb-badge">'+SUBJ[f[0]]+'</span></div><h4 style="font-size:18px">'+esc(f[1])+'</h4><p class="sb-formula">'+esc(f[2])+'</p><p class="sb-example">📌 '+esc(f[3])+"</p></article>";
+  }).join(""):'<p class="sb-empty">এই শব্দে কোনো সূত্র মিলল না। অন্য শব্দ লিখুন, যেমন: ক্ষেত্রফল, গতি, tense।</p>';
+}
+$("sbFormulaSearch").addEventListener("input",renderFormulas);
+$("sbFormulaSubject").addEventListener("change",renderFormulas);
+renderFormulas();
+
+/* ---------- vocabulary ---------- */
+var VOCAB=[
+["brave","/breɪv/","সাহসী","The brave boy helped his friend."],
+["journey","/ˈdʒɜːni/","ভ্রমণ, যাত্রা","Our journey to the village was fun."],
+["honest","/ˈɒnɪst/","সৎ","An honest student never cheats."],
+["knowledge","/ˈnɒlɪdʒ/","জ্ঞান","Reading gives us knowledge."],
+["curious","/ˈkjʊəriəs/","কৌতূহলী","Curious children ask many questions."],
+["success","/səkˈses/","সাফল্য","Hard work brings success."],
+["failure","/ˈfeɪljə/","ব্যর্থতা","Failure teaches us new lessons."],
+["patience","/ˈpeɪʃns/","ধৈর্য","Patience is the key to learning."],
+["respect","/rɪˈspekt/","শ্রদ্ধা, সম্মান","We should respect our teachers."],
+["kindness","/ˈkaɪndnəs/","দয়া, সদয়তা","Kindness makes everyone happy."],
+["dream","/driːm/","স্বপ্ন","My dream is to be a teacher."],
+["future","/ˈfjuːtʃə/","ভবিষ্যৎ","Study today for a bright future."],
+["nature","/ˈneɪtʃə/","প্রকৃতি","Nature gives us air and water."],
+["protect","/prəˈtekt/","রক্ষা করা","We must protect our environment."],
+["improve","/ɪmˈpruːv/","উন্নত করা","Practice helps us improve."],
+["practice","/ˈpræktɪs/","অনুশীলন","Practice makes a man perfect."],
+["question","/ˈkwestʃən/","প্রশ্ন","Ask questions when you do not understand."],
+["answer","/ˈɑːnsə/","উত্তর","Write the answer in your notebook."],
+["friendship","/ˈfrendʃɪp/","বন্ধুত্ব","True friendship lasts forever."],
+["healthy","/ˈhelθi/","সুস্থ","Eat vegetables to stay healthy."],
+["careful","/ˈkeəfʊl/","সতর্ক","Be careful while crossing the road."],
+["beautiful","/ˈbjuːtɪfʊl/","সুন্দর","Bangladesh is a beautiful country."],
+["important","/ɪmˈpɔːtnt/","গুরুত্বপূর্ণ","Time is very important in life."],
+["together","/təˈɡeðə/","একসাথে","Let us learn together."]];
+var vocabLearned={};
+try{vocabLearned=JSON.parse(localStorage.getItem("ot-vocab-learned")||"{}");}catch(e){}
+function vocabCard(v,i){
+  var learned=!!vocabLearned[i];
+  return '<article class="sb-card" data-subject="english"><p class="sb-word">'+esc(v[0])+' <small>'+esc(v[1])+'</small></p><p class="sb-meaning">'+esc(v[2])+'</p><p class="sb-example">✏️ '+esc(v[3])+'</p><button type="button" class="btn '+(learned?"":"ghost")+' sb-learned" data-vocab="'+i+'">'+(learned?"✅ শিখেছি":"শিখেছি বলে চিহ্ন দিন")+"</button></article>";
+}
+function renderVocab(onlyIdx){
+  var q=($("sbVocabSearch").value||"").trim().toLowerCase();
+  var list=VOCAB.map(function(v,i){return{v:v,i:i}}).filter(function(x){
+    if(onlyIdx!==undefined&&onlyIdx!==null)return x.i===onlyIdx;
+    return !q||(x.v[0]+" "+x.v[2]).toLowerCase().indexOf(q)>-1;});
+  var learned=Object.keys(vocabLearned).filter(function(k){return vocabLearned[k]}).length;
+  $("sbVocabCount").textContent="মোট "+bn(VOCAB.length)+"টি শব্দ • দেখাচ্ছে "+bn(list.length)+"টি • শিখেছেন "+bn(learned)+"টি";
+  $("sbVocabGrid").innerHTML=list.length?list.map(function(x){return vocabCard(x.v,x.i)}).join(""):
+    '<p class="sb-empty">এই শব্দটি তালিকায় নেই। অন্য শব্দ লিখুন, যেমন: brave, সাহসী।</p>';
+  $("sbVocabGrid").querySelectorAll("[data-vocab]").forEach(function(b){b.addEventListener("click",function(){
+    var i=b.getAttribute("data-vocab"); vocabLearned[i]=!vocabLearned[i];
+    try{localStorage.setItem("ot-vocab-learned",JSON.stringify(vocabLearned));}catch(e){}
+    renderVocab(onlyIdx);
+  });});
+}
+$("sbVocabSearch").addEventListener("input",function(){renderVocab(null);});
+$("sbVocabDaily").addEventListener("click",function(){
+  var d=new Date(),seed=d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
+  $("sbVocabSearch").value=""; renderVocab(seed%VOCAB.length);
+});
+renderVocab(null);
+})();
+</script>
+
+<script>
+/* fun-learning-v1: 18 original colorful tabs */
+(function(){
+"use strict";
+var root=document.getElementById("fun-learning"); if(!root) return;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d];});}
+var GRADS=["linear-gradient(135deg,#059669,#14b8a6)","linear-gradient(135deg,#dc2626,#f59e0b)","linear-gradient(135deg,#0284c7,#6366f1)","linear-gradient(135deg,#7c3aed,#ec4899)","linear-gradient(135deg,#ea580c,#eab308)","linear-gradient(135deg,#0891b2,#22c55e)","linear-gradient(135deg,#db2777,#f97316)","linear-gradient(135deg,#2563eb,#06b6d4)","linear-gradient(135deg,#65a30d,#059669)"];
+var TABS=[
+["quiz","🧠 কুইজ","মজার কুইজ — সঙ্গে সঙ্গে উত্তর যাচাই","প্রতিটি প্রশ্নে উত্তরে চাপ দিন, ঠিক হলে সবুজ আর ভুল হলে লাল দেখাবে। শেষে স্কোর পাবেন।"],
+["spelling","🔡 বানান খেলা","বানান খেলা — শব্দ ঠিক করে লিখুন","বাংলা মানে দেখে ইংরেজি শব্দটি সঠিক বানানে লিখুন। ইঙ্গিতও আছে।"],
+["map","🗺️ মানচিত্র","বাংলাদেশের বিভাগ — মানচিত্রে ঘুরে দেখুন","বিভাগে চাপ দিলে সেই বিভাগের জেলা ও মজার তথ্য দেখাবে।"],
+["typing","⌨️ টাইপিং","টাইপিং অনুশীলন — গতি আর নির্ভুলতা","বাক্যটি হুবহু টাইপ করুন, শেষ হলে গতি (শব্দ/মিনিট) আর নির্ভুলতা দেখাবে।"],
+["calc","🧮 ক্যালকুলেটর","ক্যালকুলেটর — হিসাব করুন সহজে","যোগ, বিয়োগ, গুণ, ভাগ আর শতকরা — বাটন চেপে হিসাব করুন।"],
+["dict","📖 অভিধান","ছোট্ট অভিধান — ইংরেজি থেকে বাংলা","শব্দ লিখে খুঁজুন, বাংলা মানে আর বাক্যে ব্যবহার দেখুন।"],
+["hand","✍️ হাতের লেখা","হাতের লেখা অনুশীলন — আঙুলে লিখুন","অক্ষর বেছে নিয়ে বাক্সে আঙুল বা মাউস দিয়ে তার ওপর লেখার অনুশীলন করুন।"],
+["pron","🔊 উচ্চারণ","উচ্চারণ শুনুন — ইংরেজি ও বাংলা","শব্দে চাপ দিলে উচ্চারণ শোনাবে (ডিভাইসের ভয়েস থাকলে)। নিজে বলেও অনুশীলন করুন।"],
+["graph","📊 গ্রাফ","গ্রাফ বানান — সংখ্যা থেকে ছবি","কমা দিয়ে সংখ্যা লিখুন, রঙিন বার গ্রাফ তৈরি হয়ে যাবে। শিক্ষক ক্লাসের নম্বর দিয়েও বানাতে পারবেন।"],
+["timer","⏰ পরীক্ষার টাইমার","পরীক্ষার টাইমার — সময় ধরে অনুশীলন","মিনিট ঠিক করে শুরু করুন। সময় শেষ হলে বড় করে জানিয়ে দেবে।"],
+["result","🏆 ফলাফল হিসাব","ফলাফল হিসাব — মোট, গড় ও গ্রেড","বিষয় আর নম্বর যোগ করুন, মোট, গড়, শতকরা আর গ্রেড হিসাব হয়ে যাবে।"],
+["holiday","📅 ছুটির ক্যালেন্ডার","ছুটির ক্যালেন্ডার — সাপ্তাহিক ছুটি ও নিজের ছুটি","শুক্র ও শনিবার সাপ্তাহিক ছুটি লাল রঙে। সরকারি/স্কুলের ছুটি অফিসিয়াল বিজ্ঞপ্তি দেখে নিজে যোগ করুন — তারিখ আমরা অনুমান করি না।"],
+["experiment","🧪 বিজ্ঞান পরীক্ষা","বাড়িতে নিরাপদ বিজ্ঞান পরীক্ষা","বড়দের সঙ্গে থেকে সহজ উপকরণে পরীক্ষা করুন আর কেন এমন হলো ভাবুন।"],
+["drawing","🎨 ছবি আঁকা","ছবি আঁকা — রঙিন ক্যানভাস","রং আর ব্রাশ বেছে এঁকে ফেলুন, চাইলে ছবি ডাউনলোডও করুন।"],
+["music","🎵 গান","সুরের খেলা — সা রে গা মা","নোটে চাপ দিলেই সুর বাজবে। নিজের সুর বানিয়ে শুনুন।"],
+["coding","💻 কোডিং","কোডিং শুরু — প্রথম প্রোগ্রাম","কোড বদলে চালিয়ে দেখুন কী হয়। ভুল হলেও ক্ষতি নেই, আবার চেষ্টা করুন।"],
+["robotics","🤖 রোবটিক্স","রোবটিক্স — রোবটকে লক্ষ্যে পৌঁছান","তীর বাটনে রোবট চালিয়ে ⭐-এ পৌঁছান। রোবট কীভাবে কাজ করে তাও জানুন।"],
+["debate","🎤 বিতর্ক","বিতর্ক অনুশীলন — যুক্তি সাজান","বিষয় বেছে পক্ষে-বিপক্ষে যুক্তি লিখুন, টাইমার ধরে বলার অনুশীলন করুন।"]];
+var tabsEl=$("flTabs"),panelsEl=$("flPanels");
+TABS.forEach(function(t,i){
+  var b=document.createElement("button");b.type="button";b.className="fl-tab"+(i===0?" on":"");b.setAttribute("role","tab");
+  b.setAttribute("aria-selected",i===0?"true":"false");b.dataset.flTab=t[0];b.textContent=t[1];b.style.background=GRADS[i%GRADS.length];
+  tabsEl.appendChild(b);
+  var p=document.createElement("div");p.className="fl-panel";p.id="flPanel-"+t[0];p.setAttribute("role","tabpanel");if(i>0)p.hidden=true;
+  p.innerHTML="<h3>"+esc(t[2])+"</h3><p class=\"fl-sub\">"+esc(t[3])+"</p><div id=\"flBody-"+t[0]+"\"></div>";
+  panelsEl.appendChild(p);
+});
+tabsEl.addEventListener("click",function(e){
+  var b=e.target.closest("[data-fl-tab]");if(!b)return;
+  tabsEl.querySelectorAll(".fl-tab").forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on?"true":"false");
+    var p=$("flPanel-"+x.dataset.flTab);if(p)p.hidden=!on;});
+});
+function body(id){return $("flBody-"+id);}
+
+/* quiz */
+var QUIZ=[
+["বাংলাদেশের রাজধানী কোনটি?",["ঢাকা","চট্টগ্রাম","খুলনা","রাজশাহী"],0,"ঢাকা বাংলাদেশের রাজধানী ও সবচেয়ে বড় শহর।"],
+["১২ × ৮ = কত?",["৮৪","৯৬","১০৮","৮৮"],1,"১২×৮ = ৯৬।"],
+["পানির রাসায়নিক সংকেত কোনটি?",["CO2","O2","H2O","NaCl"],2,"পানি = H2O, দুই হাইড্রোজেন ও এক অক্সিজেন।"],
+["'Book' শব্দের বাংলা মানে কী?",["কলম","বই","খাতা","ব্যাগ"],1,"Book মানে বই।"],
+["সূর্য কোন দিকে ওঠে?",["পশ্চিম","উত্তর","দক্ষিণ","পূর্ব"],3,"সূর্য পূর্ব দিকে ওঠে।"],
+["৫০-এর ২০% কত?",["৫","১০","১৫","২০"],1,"৫০×২০÷১০০ = ১০।"],
+["বাংলাদেশের জাতীয় ফল কোনটি?",["আম","লিচু","কাঁঠাল","কলা"],2,"কাঁঠাল জাতীয় ফল।"],
+["ত্রিভুজের তিন কোণের যোগফল কত?",["৯০°","১৮০°","২৭০°","৩৬০°"],1,"ত্রিভুজের কোণগুলোর যোগফল ১৮০°।"]];
+var qIdx=0,qScore=0,qDone=false;
+function renderQuiz(){
+  var el=body("quiz");
+  if(qIdx>=QUIZ.length){el.innerHTML="<p class=\"fl-big\">🏆 স্কোর: "+bn(qScore)+" / "+bn(QUIZ.length)+"</p><p class=\"fl-count\">"+(qScore===QUIZ.length?"অসাধারণ! সব ঠিক!":qScore>=5?"খুব ভালো! আরেকটু অনুশীলনেই সব ঠিক হবে।":"ভালো চেষ্টা! আবার খেললেই ভালো হবে।")+"</p><div class=\"fl-row\"><button class=\"btn\" id=\"flQuizAgain\" type=\"button\">আবার খেলুন</button></div>";
+    $("flQuizAgain").onclick=function(){qIdx=0;qScore=0;renderQuiz();};return;}
+  var q=QUIZ[qIdx];qDone=false;
+  el.innerHTML="<p class=\"fl-count\">প্রশ্ন "+bn(qIdx+1)+" / "+bn(QUIZ.length)+" • স্কোর "+bn(qScore)+"</p><p class=\"fl-mid\">"+esc(q[0])+"</p><div class=\"fl-opts\">"+
+    q[1].map(function(o,i){return "<button class=\"fl-opt\" type=\"button\" data-qopt=\""+i+"\">"+esc(o)+"</button>";}).join("")+"</div><div id=\"flQuizMsg\"></div>";
+  el.querySelectorAll("[data-qopt]").forEach(function(b){b.onclick=function(){
+    if(qDone)return;qDone=true;var i=+b.dataset.qopt;
+    el.querySelectorAll("[data-qopt]").forEach(function(x,j){if(j===q[2])x.classList.add("right");else if(j===i)x.classList.add("wrong");});
+    if(i===q[2])qScore++;
+    $("flQuizMsg").innerHTML="<p class=\"fl-note "+(i===q[2]?"fl-good":"fl-bad")+"\">"+(i===q[2]?"✅ ঠিক! ":"❌ ভুল। ")+esc(q[3])+"</p><div class=\"fl-row\"><button class=\"btn\" id=\"flQuizNext\" type=\"button\">পরের প্রশ্ন ➡</button></div>";
+    $("flQuizNext").onclick=function(){qIdx++;renderQuiz();};
+  };});
+}
+renderQuiz();
+
+/* spelling */
+var SPELL=[["apple","আপেল","ফল"],["school","স্কুল","পড়ার জায়গা"],["friend","বন্ধু","সঙ্গী"],["beautiful","সুন্দর","দেখতে ভালো"],["elephant","হাতি","বড় প্রাণী"],["teacher","শিক্ষক","যিনি পড়ান"],["morning","সকাল","দিনের শুরু"],["garden","বাগান","ফুলের জায়গা"],["library","লাইব্রেরি","বইয়ের ঘর"],["science","বিজ্ঞান","জ্ঞানের শাখা"]];
+var sIdx=0,sScore=0;
+function renderSpell(){
+  var el=body("spelling"),w=SPELL[sIdx%SPELL.length];
+  var scrambled=w[0].split("").sort(function(){return Math.random()-.5;}).join("");
+  if(scrambled===w[0])scrambled=w[0].split("").reverse().join("");
+  el.innerHTML="<p class=\"fl-count\">শব্দ "+bn((sIdx%SPELL.length)+1)+" / "+bn(SPELL.length)+" • স্কোর "+bn(sScore)+"</p><p class=\"fl-big\">"+esc(w[1])+"</p><p class=\"fl-count\">ইঙ্গিত: "+esc(w[2])+" • এলোমেলো অক্ষর: <strong>"+esc(scrambled)+"</strong></p>"+
+  "<div class=\"fl-tools\"><div><label for=\"flSpellIn\">ইংরেজি বানান লিখুন</label><input id=\"flSpellIn\" autocomplete=\"off\" placeholder=\"এখানে লিখুন\"></div><button class=\"btn\" id=\"flSpellCheck\" type=\"button\">যাচাই করুন</button><button class=\"btn ghost\" id=\"flSpellNext\" type=\"button\">পরের শব্দ</button></div><div id=\"flSpellMsg\"></div>";
+  function check(){var v=$("flSpellIn").value.trim().toLowerCase();
+    if(v===w[0]){sScore++;$("flSpellMsg").innerHTML="<p class=\"fl-note fl-good\">✅ ঠিক বানান: <strong>"+esc(w[0])+"</strong></p>";}
+    else $("flSpellMsg").innerHTML="<p class=\"fl-note fl-bad\">❌ হয়নি। আবার চেষ্টা করুন — অক্ষর "+bn(w[0].length)+"টি, শুরু "+esc(w[0][0].toUpperCase())+" দিয়ে।</p>";}
+  $("flSpellCheck").onclick=check;
+  $("flSpellIn").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  $("flSpellNext").onclick=function(){sIdx++;renderSpell();};
+}
+renderSpell();
+
+/* map */
+var DIVS=[
+["ঢাকা","ঢাকা, গাজীপুর, নারায়ণগঞ্জ, টাঙ্গাইল, কিশোরগঞ্জসহ ১৩ জেলা","রাজধানী ঢাকা এই বিভাগে। বুড়িগঙ্গা নদীর তীরে পুরান ঢাকা বিখ্যাত।"],
+["চট্টগ্রাম","চট্টগ্রাম, কক্সবাজার, কুমিল্লা, বান্দরবানসহ ১১ জেলা","কক্সবাজারে বিশ্বের অন্যতম দীর্ঘ সমুদ্রসৈকত, বান্দরবানে পাহাড়।"],
+["রাজশাহী","রাজশাহী, বগুড়া, পাবনা, সিরাজগঞ্জসহ ৮ জেলা","আমের জন্য বিখ্যাত, পদ্মা নদীর তীরে।"],
+["খুলনা","খুলনা, যশোর, কুষ্টিয়া, সাতক্ষীরাসহ ১০ জেলা","সুন্দরবনের বড় অংশ এই বিভাগের কাছে।"],
+["বরিশাল","বরিশাল, পটুয়াখালী, ভোলাসহ ৬ জেলা","নদী-খালের দেশ, কুয়াকাটা সৈকত এখানে।"],
+["সিলেট","সিলেট, মৌলভীবাজার, হবিগঞ্জ, সুনামগঞ্জ — ৪ জেলা","চা-বাগান আর হাওরের জন্য বিখ্যাত।"],
+["রংপুর","রংপুর, দিনাজপুর, কুড়িগ্রামসহ ৮ জেলা","উত্তরের শস্যভান্ডার, তিস্তা নদী বয়ে গেছে।"],
+["ময়মনসিংহ","ময়মনসিংহ, জামালপুর, শেরপুর, নেত্রকোণা — ৪ জেলা","ব্রহ্মপুত্র নদের তীরে, হাওর এলাকাও আছে।"]];
+(function(){var el=body("map");
+  el.innerHTML="<div class=\"fl-grid\">"+DIVS.map(function(d,i){return "<button class=\"fl-opt\" type=\"button\" data-div=\""+i+"\" style=\"text-align:center;font-size:19px\">📍 "+esc(d[0])+" বিভাগ</button>";}).join("")+"</div><div id=\"flDivInfo\"></div>";
+  function show(i){var d=DIVS[i];$("flDivInfo").innerHTML="<div class=\"fl-note fl-good\"><strong>"+esc(d[0])+" বিভাগ</strong><br>জেলা: "+esc(d[1])+"<br>"+esc(d[2])+"</div>";}
+  el.querySelectorAll("[data-div]").forEach(function(b){b.onclick=function(){show(+b.dataset.div);};});show(0);
+})();
+
+/* typing */
+var SENT=["আমি প্রতিদিন মন দিয়ে পড়াশোনা করি।","The quick brown fox jumps over the lazy dog.","বাংলাদেশ একটি সুন্দর নদীমাতৃক দেশ।","Practice makes a person perfect in every work."];
+var tIdx=0,tStart=0;
+function renderTyping(){
+  var el=body("typing"),s=SENT[tIdx%SENT.length];tStart=0;
+  el.innerHTML="<p class=\"fl-mid\" id=\"flTypeSent\">"+esc(s)+"</p><div class=\"fl-tools\" style=\"margin-top:14px\"><div><label for=\"flTypeIn\">এখানে হুবহু টাইপ করুন</label><input id=\"flTypeIn\" autocomplete=\"off\" placeholder=\"টাইপ শুরু করুন…\"></div><button class=\"btn ghost\" id=\"flTypeNext\" type=\"button\">অন্য বাক্য</button></div><div id=\"flTypeMsg\"></div>";
+  $("flTypeIn").addEventListener("input",function(){
+    var v=this.value;if(!tStart&&v.length===1)tStart=Date.now();
+    if(v===s){var sec=Math.max(1,(Date.now()-tStart)/1000),words=s.split(/\s+/).length,wpm=Math.round(words/(sec/60));
+      $("flTypeMsg").innerHTML="<p class=\"fl-note fl-good\">🎉 শেষ! সময় "+bn(sec.toFixed(1))+" সেকেন্ড • গতি প্রায় "+bn(wpm)+" শব্দ/মিনিট • নির্ভুলতা ১০০%</p>";}
+    else if(s.indexOf(v)!==0)$("flTypeMsg").innerHTML="<p class=\"fl-note fl-bad\">একটু ভুল হয়েছে — বাক্যের সঙ্গে মিলিয়ে ঠিক করুন।</p>";
+    else $("flTypeMsg").innerHTML="<p class=\"fl-count\">ঠিক পথে আছেন… "+bn(v.length)+" / "+bn(s.length)+" অক্ষর</p>";
+  });
+  $("flTypeNext").onclick=function(){tIdx++;renderTyping();};
+}
+renderTyping();
+
+/* calculator */
+(function(){var el=body("calc"),expr="";
+  var keys=["7","8","9","÷","4","5","6","×","1","2","3","−","0",".","%","+","C","⌫","(",")","="];
+  el.innerHTML="<div class=\"fl-display\" id=\"flCalcDisp\">0</div><div class=\"fl-calc\">"+keys.map(function(k){
+    var cls=k==="="?"eq":(["÷","×","−","+","%"].indexOf(k)>-1?"op":"");
+    return "<button type=\"button\" class=\""+cls+"\" data-key=\""+k+"\">"+k+"</button>";}).join("")+"</div><p class=\"fl-count\">শতকরা: ২০০%-এর হিসাবের বদলে লিখুন 200×10% — মানে ২০০-এর ১০%।</p>";
+  function show(){$("flCalcDisp").textContent=expr||"0";}
+  el.querySelectorAll("[data-key]").forEach(function(b){b.onclick=function(){
+    var k=b.dataset.key;
+    if(k==="C")expr="";else if(k==="⌫")expr=expr.slice(0,-1);
+    else if(k==="="){try{
+      var js=expr.replace(/÷/g,"/").replace(/×/g,"*").replace(/−/g,"-").replace(/%/g,"/100");
+      if(!/^[0-9+\-*/.() ]+$/.test(js))throw 0;
+      var v=Function("\"use strict\";return("+js+")")();
+      expr=String(Math.round(v*1e10)/1e10);
+    }catch(e){expr="ভুল হিসাব";}}
+    else{if(expr==="ভুল হিসাব")expr="";expr+=k;}
+    show();
+  };});show();
+})();
+
+/* dictionary */
+var DICT=[["brave","সাহসী","She is brave."],["journey","ভ্রমণ","The journey was long."],["knowledge","জ্ঞান","Knowledge is power."],["happy","খুশি","I am happy today."],["river","নদী","The river is wide."],["mountain","পাহাড়","The mountain is high."],["friend","বন্ধু","He is my friend."],["school","স্কুল","Our school is big."],["garden","বাগান","Flowers grow in the garden."],["morning","সকাল","Good morning!"],["beautiful","সুন্দর","The flower is beautiful."],["difficult","কঠিন","This sum is difficult."],["easy","সহজ","English is easy to learn."],["quick","দ্রুত","Be quick, please."],["honest","সৎ","Always be honest."],["village","গ্রাম","My village is green."],["city","শহর","Dhaka is a big city."],["water","পানি","Drink clean water."],["book","বই","Read this book."],["teacher","শিক্ষক","Our teacher is kind."],["student","শিক্ষার্থী","Every student can learn."],["future","ভবিষ্যৎ","Plan for the future."],["dream","স্বপ্ন","Follow your dream."],["success","সাফল্য","Hard work brings success."],["practice","অনুশীলন","Practice every day."],["question","প্রশ্ন","Ask a question."],["answer","উত্তর","Write the answer."],["language","ভাষা","Bangla is our language."],["country","দেশ","I love my country."],["nature","প্রকৃতি","Nature is beautiful."]];
+(function(){var el=body("dict");
+  el.innerHTML="<div class=\"fl-tools\"><div><label for=\"flDictIn\">শব্দ খুঁজুন (ইংরেজি বা বাংলা)</label><input id=\"flDictIn\" type=\"search\" autocomplete=\"off\" placeholder=\"যেমন: brave, সাহসী\"></div></div><p class=\"fl-count\" id=\"flDictCount\"></p><div class=\"fl-grid\" id=\"flDictGrid\"></div>";
+  function render(){var q=$("flDictIn").value.trim().toLowerCase();
+    var list=DICT.filter(function(d){return !q||d[0].indexOf(q)>-1||d[1].indexOf(q)>-1;});
+    $("flDictCount").textContent="মোট "+bn(DICT.length)+"টি শব্দ • মিলেছে "+bn(list.length)+"টি";
+    $("flDictGrid").innerHTML=list.length?list.map(function(d){return "<div class=\"fl-card\"><h4>"+esc(d[0])+"</h4><p><strong>"+esc(d[1])+"</strong></p><p>"+esc(d[2])+"</p></div>";}).join(""):"<p class=\"fl-note\">এই শব্দটি আমাদের ছোট্ট অভিধানে নেই। অন্য শব্দ খুঁজুন।</p>";}
+  $("flDictIn").addEventListener("input",render);render();
+})();
+
+/* handwriting + drawing canvas helper */
+function setupCanvas(cv,getColor,getWidth){
+  var ctx=cv.getContext("2d"),drawing=false,last=null;
+  function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+  cv.addEventListener("pointerdown",function(e){drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId);});
+  cv.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);
+    ctx.strokeStyle=getColor();ctx.lineWidth=getWidth();ctx.lineCap="round";ctx.lineJoin="round";
+    ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+  ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){drawing=false;});});
+  return ctx;
+}
+var COLORS=["#111827","#dc2626","#ea580c","#16a34a","#0284c7","#7c3aed","#db2777"];
+function colorRow(id){return "<div class=\"fl-colors\" id=\""+id+"\">"+COLORS.map(function(c,i){return "<button type=\"button\" class=\"fl-color"+(i===0?" on":"")+"\" data-color=\""+c+"\" style=\"background:"+c+"\" aria-label=\"রং "+(i+1)+"\"></button>";}).join("")+"</div>";}
+function wireColors(id,setter){$(id).querySelectorAll("[data-color]").forEach(function(b){b.onclick=function(){
+  $(id).querySelectorAll("[data-color]").forEach(function(x){x.classList.toggle("on",x===b);});setter(b.dataset.color);};});}
+
+(function(){var el=body("hand"),color=COLORS[0];
+  var letters=["অ","আ","ক","খ","গ","ম","ব","স","A","B","C","a","b","c","১","২","৩"];
+  el.innerHTML="<div class=\"fl-tools\"><div><label for=\"flHandLetter\">অক্ষর বেছে নিন</label><select id=\"flHandLetter\">"+letters.map(function(l){return "<option>"+l+"</option>";}).join("")+"</select></div>"+
+  "<button class=\"btn ghost\" id=\"flHandClear\" type=\"button\">মুছে ফেলুন</button></div>"+
+  "<div style=\"position:relative;max-width:760px;margin:0 auto\"><div id=\"flHandGuide\" style=\"position:absolute;inset:0;display:grid;place-items:center;font-size:220px;font-weight:800;color:rgba(100,116,139,.22);pointer-events:none\">অ</div>"+
+  "<canvas class=\"fl-canvas\" id=\"flHandCanvas\" width=\"760\" height=\"320\" style=\"background:transparent;position:relative\"></canvas></div>"+colorRow("flHandColors")+
+  "<p class=\"fl-count\">হালকা অক্ষরের ওপর দিয়ে লিখুন। প্রতিদিন ৫ মিনিট অনুশীলনেই হাতের লেখা সুন্দর হবে।</p>";
+  var cv=$("flHandCanvas"),ctx=setupCanvas(cv,function(){return color;},function(){return 7;});
+  $("flHandLetter").onchange=function(){$("flHandGuide").textContent=this.value;ctx.clearRect(0,0,cv.width,cv.height);};
+  $("flHandClear").onclick=function(){ctx.clearRect(0,0,cv.width,cv.height);};
+  wireColors("flHandColors",function(c){color=c;});
+})();
+
+/* pronunciation */
+var PRON=[["apple","en-US","আপেল"],["beautiful","en-US","সুন্দর"],["school","en-US","স্কুল"],["friend","en-US","বন্ধু"],["knowledge","en-US","জ্ঞান"],["আসসালামু আলাইকুম","bn-BD","শুভেচ্ছা"],["ধন্যবাদ","bn-BD","কৃতজ্ঞতা"],["আমি পড়তে ভালোবাসি","bn-BD","বাক্য"],["environment","en-US","পরিবেশ"],["congratulations","en-US","অভিনন্দন"]];
+(function(){var el=body("pron");
+  el.innerHTML="<div class=\"fl-grid\">"+PRON.map(function(p,i){return "<button class=\"fl-opt\" type=\"button\" data-pron=\""+i+"\" style=\"text-align:center\">🔊 "+esc(p[0])+"<br><small>"+esc(p[2])+"</small></button>";}).join("")+"</div><div id=\"flPronMsg\"></div>";
+  el.querySelectorAll("[data-pron]").forEach(function(b){b.onclick=function(){var p=PRON[+b.dataset.pron];
+    if(!("speechSynthesis" in window)){$("flPronMsg").innerHTML="<p class=\"fl-note fl-bad\">এই ডিভাইসে ভয়েস নেই। শিক্ষকের কাছে শুনে অনুশীলন করুন।</p>";return;}
+    speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(p[0]);u.lang=p[1];u.rate=.85;speechSynthesis.speak(u);
+    $("flPronMsg").innerHTML="<p class=\"fl-note fl-good\">শুনুন, তারপর নিজে জোরে বলুন: <strong>"+esc(p[0])+"</strong></p>";};});
+})();
+
+/* graph */
+(function(){var el=body("graph");
+  el.innerHTML="<div class=\"fl-tools\"><div><label for=\"flGraphIn\">সংখ্যা লিখুন (কমা দিয়ে)</label><input id=\"flGraphIn\" value=\"10, 25, 15, 40, 30\" autocomplete=\"off\"></div>"+
+  "<div><label for=\"flGraphLabels\">নাম লিখুন (কমা দিয়ে, ঐচ্ছিক)</label><input id=\"flGraphLabels\" value=\"শনি, রবি, সোম, মঙ্গল, বুধ\" autocomplete=\"off\"></div>"+
+  "<button class=\"btn\" id=\"flGraphGo\" type=\"button\">গ্রাফ বানান</button></div><div id=\"flGraphOut\"></div>";
+  var cols=["#2563eb","#16a34a","#f59e0b","#dc2626","#7c3aed","#0891b2","#db2777","#65a30d"];
+  function render(){
+    var nums=$("flGraphIn").value.split(/[,\s]+/).map(Number).filter(function(n){return isFinite(n)&&n>=0;}).slice(0,12);
+    var labels=$("flGraphLabels").value.split(",").map(function(s){return s.trim();});
+    if(!nums.length){$("flGraphOut").innerHTML="<p class=\"fl-note fl-bad\">ঠিক সংখ্যা লিখুন, যেমন: 10, 25, 15</p>";return;}
+    var max=Math.max.apply(null,nums)||1;
+    $("flGraphOut").innerHTML="<div class=\"fl-bars\">"+nums.map(function(n,i){
+      return "<div class=\"fl-bar-wrap\"><strong>"+bn(n)+"</strong><div class=\"fl-bar\" style=\"height:"+Math.max(6,Math.round(n/max*180))+"px;background:"+cols[i%cols.length]+"\"></div><span>"+esc(labels[i]||(""+(i+1)))+"</span></div>";}).join("")+"</div>"+
+      "<p class=\"fl-count\">সবচেয়ে বড়: "+bn(max)+" • মোট: "+bn(nums.reduce(function(a,b){return a+b;},0))+" • গড়: "+bn((nums.reduce(function(a,b){return a+b;},0)/nums.length).toFixed(1))+"</p>";
+  }
+  $("flGraphGo").onclick=render;render();
+})();
+
+/* exam timer */
+(function(){var el=body("timer"),left=0,intId=null;
+  el.innerHTML="<div class=\"fl-tools\"><div><label for=\"flTimerMin\">মিনিট</label><input id=\"flTimerMin\" type=\"number\" min=\"1\" max=\"300\" value=\"30\"></div>"+
+  "<button class=\"btn\" id=\"flTimerStart\" type=\"button\">▶ শুরু</button><button class=\"btn ghost\" id=\"flTimerPause\" type=\"button\">⏸ থামান</button><button class=\"btn ghost\" id=\"flTimerReset\" type=\"button\">↺ আবার</button></div>"+
+  "<p class=\"fl-big\" id=\"flTimerDisp\">৩০:০০</p><div id=\"flTimerMsg\"></div>";
+  function fmt(s){var m=Math.floor(s/60),x=s%60;return bn(String(m).padStart(2,"0"))+":"+bn(String(x).padStart(2,"0"));}
+  function show(){$("flTimerDisp").textContent=fmt(Math.max(0,left));}
+  function stop(){if(intId)clearInterval(intId);intId=null;}
+  $("flTimerStart").onclick=function(){
+    if(!intId&&left<=0)left=Math.max(1,Math.min(300,+$("flTimerMin").value||30))*60;
+    stop();$("flTimerMsg").innerHTML="";show();
+    intId=setInterval(function(){left--;show();
+      if(left<=0){stop();$("flTimerMsg").innerHTML="<p class=\"fl-note fl-bad\" style=\"text-align:center;font-size:20px\">⏰ সময় শেষ! খাতা জমা দিন।</p>";
+        try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){var ac=new AC(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(ac.currentTime+.7);}}catch(e){}}
+    },1000);};
+  $("flTimerPause").onclick=stop;
+  $("flTimerReset").onclick=function(){stop();left=0;$("flTimerMsg").innerHTML="";$("flTimerDisp").textContent=fmt((+$("flTimerMin").value||30)*60);};
+  show2();function show2(){$("flTimerDisp").textContent=fmt(1800);}
+})();
+
+/* result */
+(function(){var el=body("result"),rows=[];
+  try{rows=JSON.parse(localStorage.getItem("ot-result-rows")||"[]");}catch(e){rows=[];}
+  el.innerHTML="<div class=\"fl-tools\"><div><label for=\"flResSub\">বিষয়</label><input id=\"flResSub\" placeholder=\"যেমন: গণিত\" autocomplete=\"off\"></div>"+
+  "<div><label for=\"flResMark\">নম্বর (১০০-এর মধ্যে)</label><input id=\"flResMark\" type=\"number\" min=\"0\" max=\"100\" placeholder=\"৮৫\"></div>"+
+  "<button class=\"btn\" id=\"flResAdd\" type=\"button\">যোগ করুন</button><button class=\"btn ghost\" id=\"flResClear\" type=\"button\">সব মুছুন</button></div><div id=\"flResOut\"></div>";
+  function grade(avg){return avg>=80?"A+":avg>=70?"A":avg>=60?"A−":avg>=50?"B":avg>=40?"C":avg>=33?"D":"F";}
+  function render(){
+    try{localStorage.setItem("ot-result-rows",JSON.stringify(rows));}catch(e){}
+    if(!rows.length){$("flResOut").innerHTML="<p class=\"fl-note\">এখনো কোনো বিষয় যোগ হয়নি। উপরে বিষয় ও নম্বর দিয়ে যোগ করুন।</p>";return;}
+    var total=rows.reduce(function(a,r){return a+r[1];},0),avg=total/rows.length;
+    $("flResOut").innerHTML="<div class=\"fl-grid\">"+rows.map(function(r,i){return "<div class=\"fl-card\"><h4>"+esc(r[0])+"</h4><p class=\"fl-mid\">"+bn(r[1])+" / ১০০ • "+grade(r[1])+"</p><div class=\"fl-row\"><button class=\"btn ghost\" type=\"button\" data-resdel=\""+i+"\">মুছুন</button></div></div>";}).join("")+"</div>"+
+    "<p class=\"fl-big\" style=\"margin-top:16px\">মোট "+bn(total)+" / "+bn(rows.length*100)+" • গড় "+bn(avg.toFixed(1))+"% • গ্রেড "+grade(avg)+"</p>"+
+    "<p class=\"fl-count\">গ্রেডের নিয়ম স্কুলভেদে বদলাতে পারে — রিপোর্ট কার্ডের নিয়মই শেষ কথা।</p>";
+    $("flResOut").querySelectorAll("[data-resdel]").forEach(function(b){b.onclick=function(){rows.splice(+b.dataset.resdel,1);render();};});
+  }
+  $("flResAdd").onclick=function(){var s=$("flResSub").value.trim(),m=+$("flResMark").value;
+    if(!s||!(m>=0&&m<=100)){$("flResOut").insertAdjacentHTML("afterbegin","<p class=\"fl-note fl-bad\">বিষয়ের নাম আর ০–১০০-এর মধ্যে নম্বর দিন।</p>");return;}
+    rows.push([s,m]);$("flResSub").value="";$("flResMark").value="";render();};
+  $("flResClear").onclick=function(){rows=[];render();};
+  render();
+})();
+
+/* holiday calendar */
+(function(){var el=body("holiday"),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),hols={};
+  try{hols=JSON.parse(localStorage.getItem("ot-holidays")||"{}");}catch(e){hols={};}
+  var MN=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  el.innerHTML="<div class=\"fl-row\" style=\"margin:0 0 12px\"><button class=\"btn ghost\" id=\"flCalPrev\" type=\"button\">⬅ আগের মাস</button><strong class=\"fl-mid\" id=\"flCalTitle\"></strong><button class=\"btn ghost\" id=\"flCalNext\" type=\"button\">পরের মাস ➡</button></div>"+
+  "<div class=\"fl-cal\" id=\"flCalGrid\"></div><p class=\"fl-count\">লাল = শুক্র/শনিবার সাপ্তাহিক ছুটি • হলুদ = নিজে যোগ করা ছুটি • সবুজ ঘের = আজ</p>"+
+  "<div class=\"fl-tools\"><div><label for=\"flHolDate\">ছুটির তারিখ</label><input id=\"flHolDate\" type=\"date\"></div>"+
+  "<div><label for=\"flHolName\">ছুটির নাম</label><input id=\"flHolName\" placeholder=\"যেমন: স্কুলের ছুটি\" autocomplete=\"off\"></div>"+
+  "<button class=\"btn\" id=\"flHolAdd\" type=\"button\">ছুটি যোগ করুন</button></div><div id=\"flHolList\"></div>";
+  function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function render(){
+    $("flCalTitle").textContent=MN[mo]+" "+bn(y);
+    var first=new Date(y,mo,1),start=first.getDay(),days=new Date(y,mo+1,0).getDate(),html="";
+    ["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"].forEach(function(d){html+="<div class=\"fl-day\" style=\"background:var(--pr2)\">"+d+"</div>";});
+    for(var i=0;i<start;i++)html+="<div class=\"fl-day blank\"></div>";
+    for(var d=1;d<=days;d++){var dt=new Date(y,mo,d),k=key(dt),cls="fl-day";
+      if(dt.getDay()===5||dt.getDay()===6)cls+=" we";
+      if(hols[k])cls+=" hol";
+      if(k===key(new Date()))cls+=" today";
+      html+="<div class=\""+cls+"\" title=\""+esc(hols[k]||"")+"\">"+bn(d)+(hols[k]?"<br><small>"+esc(hols[k])+"</small>":"")+"</div>";}
+    $("flCalGrid").innerHTML=html;
+    var ks=Object.keys(hols).sort();
+    $("flHolList").innerHTML=ks.length?"<div class=\"fl-grid\">"+ks.map(function(k){return "<div class=\"fl-card\"><h4>"+esc(hols[k])+"</h4><p>"+bn(k)+"</p><div class=\"fl-row\"><button class=\"btn ghost\" type=\"button\" data-holdel=\""+k+"\">মুছুন</button></div></div>";}).join("")+"</div>":"<p class=\"fl-note\">নিজে যোগ করা ছুটি নেই। অফিসিয়াল বিজ্ঞপ্তি দেখে যোগ করুন।</p>";
+    $("flHolList").querySelectorAll("[data-holdel]").forEach(function(b){b.onclick=function(){delete hols[b.dataset.holdel];save();render();};});
+  }
+  function save(){try{localStorage.setItem("ot-holidays",JSON.stringify(hols));}catch(e){}}
+  $("flCalPrev").onclick=function(){mo--;if(mo<0){mo=11;y--;}render();};
+  $("flCalNext").onclick=function(){mo++;if(mo>11){mo=0;y++;}render();};
+  $("flHolAdd").onclick=function(){var d=$("flHolDate").value,n=$("flHolName").value.trim();
+    if(!d||!n)return;hols[d]=n;save();var p=d.split("-");y=+p[0];mo=+p[1]-1;render();};
+  render();
+})();
+
+/* science experiments */
+var EXP=[
+["🌈 রঙের দুধ","দুধ, খাবারের রং, তরল সাবান, তুলার কাঠি",["বাটিতে দুধ ঢেলে কয়েক ফোঁটা রং দিন।","সাবান লাগানো তুলার কাঠি দুধে ছোঁয়ান।","রংগুলো নাচতে নাচতে ছড়িয়ে যাবে!"],"সাবান দুধের চর্বি ভাঙে, তাই রং ছুটে বেড়ায়।"],
+["🌋 ফিজি আগ্নেয়গিরি","বেকিং সোডা, ভিনেগার, কাপ, রং (ঐচ্ছিক)",["কাপে ২ চামচ বেকিং সোডা নিন।","ভিনেগার ঢালুন।","ফেনা উপচে উঠবে আগ্নেয়গিরির মতো!"],"অম্ল আর ক্ষার মিলে কার্বন ডাই-অক্সাইড গ্যাস তৈরি হয়।"],
+["🧲 চুম্বকের জাদু","চুম্বক, পিন, কাগজ, কাঠ, মুদ্রা",["কোন জিনিস চুম্বকে আটকায় পরীক্ষা করুন।","কাগজের ওপর দিয়ে পিন নাড়ান।"],"লোহা-জাতীয় ধাতু চুম্বকে আটকায়, কাঠ-কাগজ আটকায় না।"],
+["🌱 বীজের অঙ্কুর","শিম/ছোলার বীজ, ভেজা তুলা, কাচের গ্লাস",["ভেজা তুলায় বীজ রেখে জানালার পাশে রাখুন।","প্রতিদিন দেখুন আর ছবি আঁকুন।"],"পানি পেলে বীজ জাগে, শিকড় আর কচি পাতা বের হয়।"],
+["💧 পানির স্তর","গ্লাস, পানি, তেল, মধু/সিরাপ",["গ্লাসে মধু, তারপর তেল, তারপর রঙিন পানি আস্তে ঢালুন।","স্তরগুলো আলাদা থাকবে।"],"ঘনত্ব আলাদা বলে তরলগুলো স্তরে স্তরে থাকে।"],
+["🎈 বেলুনের রকেট","বেলুন, সুতা, স্ট্র, টেপ",["সুতায় স্ট্র ঢুকিয়ে দুই প্রান্ত বাঁধুন।","ফোলানো বেলুন স্ট্রে টেপ দিয়ে আটকে ছেড়ে দিন।"],"বাতাস পেছনে বের হলে বেলুন সামনে ছুটে যায় — নিউটনের তৃতীয় সূত্র।"]];
+(function(){var el=body("experiment");
+  el.innerHTML="<p class=\"fl-note\" style=\"margin:0 0 14px\">⚠️ সব পরীক্ষা বড়দের সঙ্গে থেকে করুন। কিছু মুখে দেবেন না, শেষে হাত ধুয়ে নিন।</p><div class=\"fl-grid\">"+
+  EXP.map(function(x){return "<div class=\"fl-card\"><h4>"+esc(x[0])+"</h4><p><strong>লাগবে:</strong> "+esc(x[1])+"</p><ul>"+x[2].map(function(s){return "<li>"+esc(s)+"</li>";}).join("")+"</ul><p class=\"fl-note fl-good\">কেন এমন হলো: "+esc(x[3])+"</p></div>";}).join("")+"</div>";
+})();
+
+/* drawing */
+(function(){var el=body("drawing"),color="#dc2626",width=6;
+  el.innerHTML="<canvas class=\"fl-canvas\" id=\"flDrawCanvas\" width=\"760\" height=\"320\"></canvas>"+colorRow("flDrawColors")+
+  "<div class=\"fl-tools\"><div><label for=\"flDrawWidth\">ব্রাশের মোটা</label><input id=\"flDrawWidth\" type=\"range\" min=\"2\" max=\"24\" value=\"6\"></div>"+
+  "<button class=\"btn ghost\" id=\"flDrawClear\" type=\"button\">মুছে ফেলুন</button><button class=\"btn\" id=\"flDrawSave\" type=\"button\">⬇ ছবি ডাউনলোড</button></div>"+
+  "<p class=\"fl-count\">বিষয় ভাবুন: আমার গ্রাম, প্রিয় প্রাণী, স্বপ্নের স্কুল — তারপর এঁকে ফেলুন!</p>";
+  var cv=$("flDrawCanvas"),ctx=setupCanvas(cv,function(){return color;},function(){return width;});
+  ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);
+  wireColors("flDrawColors",function(c){color=c;});
+  $("flDrawColors").querySelectorAll("[data-color]")[1].click();
+  $("flDrawWidth").oninput=function(){width=+this.value;};
+  $("flDrawClear").onclick=function(){ctx.fillStyle="#ffffff";ctx.fillRect(0,0,cv.width,cv.height);};
+  $("flDrawSave").onclick=function(){var a=document.createElement("a");a.download="amar-chobi.png";a.href=cv.toDataURL("image/png");a.click();};
+})();
+
+/* music */
+(function(){var el=body("music");
+  var notes=[["সা",261.63,"#dc2626"],["রে",293.66,"#ea580c"],["গা",329.63,"#eab308"],["মা",349.23,"#16a34a"],["পা",392,"#0891b2"],["ধা",440,"#2563eb"],["নি",493.88,"#7c3aed"],["সা'",523.25,"#db2777"]];
+  el.innerHTML="<div class=\"fl-piano\">"+notes.map(function(n,i){return "<button class=\"fl-key\" type=\"button\" data-note=\""+i+"\" style=\"background:"+n[2]+"\">"+esc(n[0])+"</button>";}).join("")+"</div>"+
+  "<div class=\"fl-row\"><button class=\"btn\" id=\"flMusicPlay\" type=\"button\">▶ সা রে গা মা পা ধা নি সা বাজান</button></div><div id=\"flMusicMsg\"></div>"+
+  "<p class=\"fl-count\">নিজে সুর বানান: সা গা পা গা — বা আপনার পছন্দের যেকোনো ক্রম!</p>";
+  var ac=null;
+  function play(freq,when){try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw 0;
+    if(!ac)ac=new AC();if(ac.state==="suspended")ac.resume();
+    var t=ac.currentTime+(when||0),o=ac.createOscillator(),g=ac.createGain();
+    o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.95);
+  }catch(e){$("flMusicMsg").innerHTML="<p class=\"fl-note fl-bad\">এই ডিভাইসে শব্দ বাজানো যাচ্ছে না।</p>";}}
+  el.querySelectorAll("[data-note]").forEach(function(b){b.onclick=function(){play(notes[+b.dataset.note][1],0);};});
+  $("flMusicPlay").onclick=function(){notes.forEach(function(n,i){play(n[1],i*.45);});};
+})();
+
+/* coding */
+(function(){var el=body("coding");
+  var examples={
+    hello:"// প্রথম প্রোগ্রাম\nconsole.log(\"আসসালামু আলাইকুম!\");\nconsole.log(\"আমি কোডিং শিখছি\");",
+    loop:"// ১ থেকে ৫ পর্যন্ত গুনুন\nfor (let i = 1; i <= 5; i++) {\n  console.log(\"সংখ্যা: \" + i);\n}",
+    math:"// হিসাব করুন\nlet a = 12, b = 8;\nconsole.log(\"যোগফল = \" + (a + b));\nconsole.log(\"গুণফল = \" + (a * b));",
+    star:"// তারার ছবি\nfor (let i = 1; i <= 5; i++) {\n  console.log(\"★\".repeat(i));\n}"};
+  el.innerHTML="<div class=\"fl-tools\"><div><label for=\"flCodeEx\">উদাহরণ বেছে নিন</label><select id=\"flCodeEx\">"+
+  "<option value=\"hello\">👋 হ্যালো প্রোগ্রাম</option><option value=\"loop\">🔁 লুপে গোনা</option><option value=\"math\">🧮 হিসাব</option><option value=\"star\">★ তারার ছবি</option></select></div>"+
+  "<button class=\"btn\" id=\"flCodeRun\" type=\"button\">▶ চালান</button></div>"+
+  "<label for=\"flCodeIn\">আপনার কোড (JavaScript)</label><textarea class=\"fl-code\" id=\"flCodeIn\" spellcheck=\"false\"></textarea>"+
+  "<div class=\"fl-out\" id=\"flCodeOut\">চালান বাটনে চাপ দিলে ফলাফল এখানে দেখাবে।</div>"+
+  "<p class=\"fl-count\">console.log দিয়ে লেখা ছাপা হয়। সংখ্যা বা লেখা বদলে আবার চালিয়ে দেখুন!</p>";
+  $("flCodeIn").value=examples.hello;
+  $("flCodeEx").onchange=function(){$("flCodeIn").value=examples[this.value];};
+  $("flCodeRun").onclick=function(){
+    var lines=[],fake={log:function(){lines.push([].map.call(arguments,String).join(" "));}};
+    try{Function("console","\"use strict\";\n"+$("flCodeIn").value)(fake);
+      $("flCodeOut").textContent=lines.length?lines.join("\n"):"(কিছু ছাপা হয়নি — console.log ব্যবহার করুন)";
+    }catch(e){$("flCodeOut").textContent="ভুল আছে: "+e.message+"\nভয় নেই, কোডটা আবার দেখে ঠিক করুন।";}
+  };
+})();
+
+/* robotics */
+(function(){var el=body("robotics"),pos={x:0,y:4},goal={x:4,y:0},moves=0;
+  el.innerHTML="<div class=\"fl-robot-grid\" id=\"flRobotGrid\"></div>"+
+  "<div class=\"fl-row\"><button class=\"btn\" type=\"button\" data-move=\"up\">⬆ উপরে</button></div>"+
+  "<div class=\"fl-row\" style=\"margin-top:8px\"><button class=\"btn\" type=\"button\" data-move=\"left\">⬅ বামে</button><button class=\"btn\" type=\"button\" data-move=\"down\">⬇ নিচে</button><button class=\"btn\" type=\"button\" data-move=\"right\">ডানে ➡</button></div>"+
+  "<div class=\"fl-row\"><button class=\"btn ghost\" id=\"flRobotReset\" type=\"button\">↺ আবার শুরু</button></div><div id=\"flRobotMsg\"></div>"+
+  "<div class=\"fl-grid\" style=\"margin-top:16px\">"+
+  "<div class=\"fl-card\"><h4>👀 সেন্সর</h4><p>রোবটের চোখ-কান। দূরত্ব, আলো, শব্দ মেপে তথ্য পাঠায়।</p></div>"+
+  "<div class=\"fl-card\"><h4>🧠 মস্তিষ্ক (প্রোগ্রাম)</h4><p>তথ্য দেখে সিদ্ধান্ত নেয় — যেমন কোডিং ট্যাবে শিখলেন।</p></div>"+
+  "<div class=\"fl-card\"><h4>🦾 মোটর</h4><p>সিদ্ধান্ত অনুযায়ী চাকা ঘোরে, হাত নড়ে।</p></div>"+
+  "<div class=\"fl-card\"><h4>🔋 শক্তি</h4><p>ব্যাটারি থেকে শক্তি পায়, ঠিক খেলনা গাড়ির মতো।</p></div></div>";
+  function render(){
+    var html="";
+    for(var y=0;y<5;y++)for(var x=0;x<5;x++){
+      var c="fl-cell"+(x===goal.x&&y===goal.y?" goal":"");
+      html+="<div class=\""+c+"\">"+(x===pos.x&&y===pos.y?"🤖":(x===goal.x&&y===goal.y?"⭐":""))+"</div>";}
+    $("flRobotGrid").innerHTML=html;
+    if(pos.x===goal.x&&pos.y===goal.y)
+      $("flRobotMsg").innerHTML="<p class=\"fl-note fl-good\" style=\"text-align:center\">🎉 রোবট লক্ষ্যে পৌঁছেছে! চাল দিয়েছেন "+bn(moves)+"টি। সবচেয়ে কম চাল ৮টি — পারবেন?</p>";
+  }
+  el.querySelectorAll("[data-move]").forEach(function(b){b.onclick=function(){
+    var d=b.dataset.move;
+    if(d==="up")pos.y=Math.max(0,pos.y-1);if(d==="down")pos.y=Math.min(4,pos.y+1);
+    if(d==="left")pos.x=Math.max(0,pos.x-1);if(d==="right")pos.x=Math.min(4,pos.x+1);
+    moves++;render();};});
+  $("flRobotReset").onclick=function(){pos={x:0,y:4};moves=0;$("flRobotMsg").innerHTML="";render();};
+  render();
+})();
+
+/* debate */
+var TOPICS=[
+["অনলাইন ক্লাস বনাম স্কুলের ক্লাস — কোনটি ভালো?","বাসায় বসে শেখা যায়, সময় বাঁচে","বন্ধুদের সঙ্গে সরাসরি মেশা যায় না"],
+["হোমওয়ার্ক কি প্রতিদিন থাকা উচিত?","অনুশীলনে পড়া মনে থাকে","খেলার সময় কমে যায়"],
+["মোবাইল ফোন শিক্ষার্থীর জন্য উপকারী কি?","তথ্য খোঁজা ও শেখা সহজ","মনোযোগ নষ্ট হতে পারে"],
+["বই পড়া বনাম ভিডিও দেখে শেখা","কল্পনাশক্তি বাড়ে","ভিডিওতে দেখে বোঝা সহজ"],
+["স্কুলে ইউনিফর্ম থাকা উচিত কি?","সবাই সমান দেখায়","নিজের পছন্দের পোশাক পরা যায় না"],
+["খেলাধুলা পড়াশোনার চেয়ে কম গুরুত্বপূর্ণ কি?","শরীর ও মন দুটোই ভালো থাকে","পরীক্ষার সময় খেলা কমাতে হয়"]];
+(function(){var el=body("debate"),idx=0;
+  el.innerHTML="<p class=\"fl-mid\" id=\"flDebateTopic\"></p><div class=\"fl-grid\" style=\"margin-top:14px\">"+
+  "<div class=\"fl-card\"><h4>✅ পক্ষে যুক্তি</h4><p id=\"flDebateFor\"></p><label for=\"flDebateForIn\">আপনার যুক্তি লিখুন</label><textarea id=\"flDebateForIn\" rows=\"3\" placeholder=\"আমি মনে করি… কারণ…\"></textarea></div>"+
+  "<div class=\"fl-card\"><h4>❌ বিপক্ষে যুক্তি</h4><p id=\"flDebateAgainst\"></p><label for=\"flDebateAgainstIn\">আপনার যুক্তি লিখুন</label><textarea id=\"flDebateAgainstIn\" rows=\"3\" placeholder=\"তবে অন্যদিকে…\"></textarea></div></div>"+
+  "<div class=\"fl-row\"><button class=\"btn\" id=\"flDebateNext\" type=\"button\">🎲 অন্য বিষয়</button></div>"+
+  "<p class=\"fl-count\">টিপস: প্রতিটি যুক্তির সঙ্গে উদাহরণ দিন, প্রতিপক্ষের কথা মন দিয়ে শুনুন, শেষে নিজের সিদ্ধান্ত বলুন। বলার অনুশীলনে পরীক্ষার টাইমার ট্যাব ব্যবহার করুন।</p>";
+  function show(){var t=TOPICS[idx%TOPICS.length];
+    $("flDebateTopic").textContent="🎤 "+t[0];
+    $("flDebateFor").textContent="শুরুর যুক্তি: "+t[1];
+    $("flDebateAgainst").textContent="শুরুর যুক্তি: "+t[2];}
+  $("flDebateNext").onclick=function(){idx++;show();};
+  show();
+})();
 })();
 </script>
 
