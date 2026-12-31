@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="bn"><head><script>window.addEventListener("error",function(e){try{document.body.innerHTML="<pre>"+e.message+" "+(e.filename||"")+":"+e.lineno+":"+(e.colno||"")+"</pre>"}catch(x){}},true);</script>
+<html lang="bn">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>অনলাইন টিউশন বাংলাদেশ — সেরা টিউটর খুঁজুন, মোবাইলে অনলাইন ক্লাস করুন</title>
@@ -4255,72 +4256,13 @@ section.blk h2{text-wrap:balance}
       var pr = el("button", "btn", "🖨 ছাপান / PDF সংরক্ষণ করুন"); pr.style.marginTop = "12px"; preview.appendChild(pr);
       pr.onclick = function () {
         var w = window.open("", "_blank");
-        w.document.write("<html><head><meta charset='utf-8'><title>সার্টিফিকেট</title><link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap' rel='stylesheet'></head><body style='margin:24px'>" + certHtml() + "
-</body></html>");w.document.close();setTimeout(function(){w.print();},600);};preview.scrollIntoView({behavior:"smooth"});};} /* ot-design-v1 */ document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){try{
-(function(){
-"use strict";
-function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
-function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d]})}
-function toast(t){var old=q(".ot-design-toast");if(old)old.remove();var d=document.createElement("div");d.className="toast ot-design-toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
-/* dark mode + mobile menu on every header */
-qa("header .nav").forEach(function(nav){
- var links=q(".nav-links",nav);if(!links)return;
- var theme=document.createElement("button");theme.type="button";theme.className="theme-toggle";theme.setAttribute("aria-label","ডার্ক / লাইট মোড বদলান");
- function paint(){var dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);theme.textContent=dark?"☀️":"🌙";theme.setAttribute("aria-pressed",dark?"true":"false")}
- paint();theme.onclick=function(){var dark=theme.textContent==="🌙";document.documentElement.dataset.theme=dark?"dark":"light";try{localStorage.setItem("ot-theme",dark?"dark":"light")}catch(e){}qa(".theme-toggle").forEach(function(b){b.textContent=dark?"☀️":"🌙";b.setAttribute("aria-pressed",dark?"true":"false")})};
- var menu=document.createElement("button");menu.type="button";menu.className="menu-toggle";menu.textContent="☰";menu.setAttribute("aria-label","মেনু খুলুন");menu.setAttribute("aria-expanded","false");
- menu.onclick=function(){var open=links.classList.toggle("open");menu.textContent=open?"✕":"☰";menu.setAttribute("aria-expanded",open?"true":"false")};
- links.addEventListener("click",function(e){if(e.target.closest("a")){links.classList.remove("open");menu.textContent="☰";menu.setAttribute("aria-expanded","false")}});
- nav.appendChild(theme);nav.appendChild(menu);
-});
-document.addEventListener("click",function(e){qa(".nav-links.open").forEach(function(l){if(!e.target.closest("header"))l.classList.remove("open")})});
-/* hero illustration icons + trust badges (CSS only, no image download) */
-var hero=q(".hero");
-if(hero&&!q(".hero-float",hero)){
- ["📚","🎓","💻","✏️"].forEach(function(ic,i){var s=document.createElement("span");s.className="hero-float f"+(i+1);s.textContent=ic;s.setAttribute("aria-hidden","true");hero.appendChild(s)});
- var badges=document.createElement("div");badges.className="hero-badges";
- badges.innerHTML="<span>🎁 ফ্রি ট্রায়াল ক্লাস</span><span>🛡️ নিরাপদ escrow পেমেন্ট</span><span>🪪 প্রথম অর্ডারে ID যাচাই</span><span>📱 মোবাইলে লাইভ ক্লাস</span>";
- var search=q(".gig-herosearch",hero);if(search)hero.querySelector(".wrap").insertBefore(badges,search);
-}
-/* New Year countdown: January booking window ends 31 Jan 2027, Dhaka time */
-var ny=q("#new-year-booking .ny-banner-in > div");
-if(ny&&!q(".ot-countdown",ny)){
- var cd=document.createElement("span");cd.className="ot-countdown";cd.setAttribute("aria-live","off");ny.appendChild(document.createElement("br"));ny.appendChild(cd);
- var end=new Date("2027-01-31T23:59:59+06:00").getTime();
- function tick(){var left=end-Date.now();if(left<=0){cd.textContent="⏰ জানুয়ারির বুকিংয়ের সময় শেষ";return}var d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60;cd.textContent="⏰ অফার শেষ হতে বাকি: "+bn(d)+" দিন "+bn(h)+" ঘণ্টা "+bn(m)+" মিনিট"}
- tick();setInterval(tick,60000);
-}
-/* share buttons: referral first, then site */
-function shareBtn(label,text){
- var b=document.createElement("button");b.type="button";b.className="btn ot-share";b.textContent=label;
- b.onclick=function(){
-  var url="https://tuition24.vercel.app/";
-  if(navigator.share){navigator.share({title:"অনলাইন টিউশন",text:text,url:url}).catch(function(){})}
-  else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+url).then(function(){toast("শেয়ারের লেখা ও লিংক কপি হয়েছে ✅")},function(){toast(url)})}
-  else toast(url);
- };return b;
-}
-var refIn=q("#referral-offer .ref-banner-in");
-if(refIn&&!q(".ot-share",refIn))refIn.appendChild(shareBtn("📤 বন্ধুকে শেয়ার করুন","🎁 বন্ধু আনুন, দুজনেই ফ্রি ক্লাস পান! অনলাইন টিউশনে নতুন বছর অগ্রিম বুকিংয়ে ১০% ছাড় + প্রথম মাসে কমিশন ০%।"));
-/* sticky fast search after hero */
-if(!q(".ot-sticky-search")){
- var bar=document.createElement("form");bar.className="ot-sticky-search";bar.setAttribute("role","search");
- bar.innerHTML='<input type="search" placeholder="🔍 শিক্ষক খুঁজুন — যেমন: ক্লাস ৮ গণিত" aria-label="শিক্ষক খুঁজুন"><button class="btn" type="submit">খুঁজুন</button>';
- document.body.appendChild(bar);
- bar.addEventListener("submit",function(e){e.preventDefault();var heroIn=q("#gigSearchHero"),heroBtn=q("#gigSearchBtn");if(heroIn){heroIn.value=bar.querySelector("input").value;heroIn.dispatchEvent(new Event("input",{bubbles:true}))}if(heroBtn)heroBtn.click();var m=q("#marketplace");if(m)m.scrollIntoView({behavior:"smooth"})});
- var ticking=false;
- function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;var home=q("#home");bar.classList.toggle("show",!!home&&!home.classList.contains("hidden")&&window.scrollY>650)})}
- window.addEventListener("scroll",onScroll,{passive:true});onScroll();
-}
-/* scroll reveal, cheap and reduced-motion safe */
-var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!reduce&&"IntersectionObserver" in window){
- var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
- qa("section.blk .wrap,.feat-card,.ny-step").forEach(function(el){el.classList.add("reveal");io.observe(el)});
-}
-})();
-}catch(e){}},1200);}); /* end ot-design-v1 */
-        
+        w.document.write("<html><head><meta charset='utf-8'><title>সার্টিফিকেট</title><link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap' rel='stylesheet'></head><body style='margin:24px'>" + certHtml() + "</body></html>");
+        w.document.close(); setTimeout(function () { w.print(); }, 600);
+      };
+      preview.scrollIntoView({ behavior: "smooth" });
+    };
+  }
+
   function meetingPanel(c) {
     noteBox(c, "মাসে একবার অভিভাবক ও শিক্ষক ভিডিও মিটিংয়ে শিক্ষার্থীর অগ্রগতি নিয়ে আলোচনা করুন।");
     var form = el("div", "grid"); c.appendChild(form);
@@ -11544,6 +11486,71 @@ if(!reduce&&"IntersectionObserver" in window){
     }).catch(function () { show("home"); openGigDeepLink(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<script>
+/* ot-design-v1 */
+(function(){
+"use strict";
+function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function bn(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[+d]})}
+function toast(t){var old=q(".ot-design-toast");if(old)old.remove();var d=document.createElement("div");d.className="toast ot-design-toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+/* dark mode + mobile menu on every header */
+qa("header .nav").forEach(function(nav){
+ var links=q(".nav-links",nav);if(!links)return;
+ var theme=document.createElement("button");theme.type="button";theme.className="theme-toggle";theme.setAttribute("aria-label","ডার্ক / লাইট মোড বদলান");
+ function paint(){var dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);theme.textContent=dark?"☀️":"🌙";theme.setAttribute("aria-pressed",dark?"true":"false")}
+ paint();theme.onclick=function(){var dark=theme.textContent==="🌙";document.documentElement.dataset.theme=dark?"dark":"light";try{localStorage.setItem("ot-theme",dark?"dark":"light")}catch(e){}qa(".theme-toggle").forEach(function(b){b.textContent=dark?"☀️":"🌙";b.setAttribute("aria-pressed",dark?"true":"false")})};
+ var menu=document.createElement("button");menu.type="button";menu.className="menu-toggle";menu.textContent="☰";menu.setAttribute("aria-label","মেনু খুলুন");menu.setAttribute("aria-expanded","false");
+ menu.onclick=function(){var open=links.classList.toggle("open");menu.textContent=open?"✕":"☰";menu.setAttribute("aria-expanded",open?"true":"false")};
+ links.addEventListener("click",function(e){if(e.target.closest("a")){links.classList.remove("open");menu.textContent="☰";menu.setAttribute("aria-expanded","false")}});
+ nav.appendChild(theme);nav.appendChild(menu);
+});
+document.addEventListener("click",function(e){qa(".nav-links.open").forEach(function(l){if(!e.target.closest("header"))l.classList.remove("open")})});
+/* hero illustration icons + trust badges (CSS only, no image download) */
+var hero=q(".hero");
+if(hero&&!q(".hero-float",hero)){
+ ["📚","🎓","💻","✏️"].forEach(function(ic,i){var s=document.createElement("span");s.className="hero-float f"+(i+1);s.textContent=ic;s.setAttribute("aria-hidden","true");hero.appendChild(s)});
+ var badges=document.createElement("div");badges.className="hero-badges";
+ badges.innerHTML="<span>🎁 ফ্রি ট্রায়াল ক্লাস</span><span>🛡️ নিরাপদ escrow পেমেন্ট</span><span>🪪 প্রথম অর্ডারে ID যাচাই</span><span>📱 মোবাইলে লাইভ ক্লাস</span>";
+ var search=q(".gig-herosearch",hero);if(search)hero.querySelector(".wrap").insertBefore(badges,search);
+}
+/* New Year countdown: January booking window ends 31 Jan 2027, Dhaka time */
+var ny=q("#new-year-booking .ny-banner-in > div");
+if(ny&&!q(".ot-countdown",ny)){
+ var cd=document.createElement("span");cd.className="ot-countdown";cd.setAttribute("aria-live","off");ny.appendChild(document.createElement("br"));ny.appendChild(cd);
+ var end=new Date("2027-01-31T23:59:59+06:00").getTime();
+ function tick(){var left=end-Date.now();if(left<=0){cd.textContent="⏰ জানুয়ারির বুকিংয়ের সময় শেষ";return}var d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60;cd.textContent="⏰ অফার শেষ হতে বাকি: "+bn(d)+" দিন "+bn(h)+" ঘণ্টা "+bn(m)+" মিনিট"}
+ tick();setInterval(tick,60000);
+}
+/* share buttons: referral first, then site */
+function shareBtn(label,text){
+ var b=document.createElement("button");b.type="button";b.className="btn ot-share";b.textContent=label;
+ b.onclick=function(){
+  var url="https://tuition24.vercel.app/";
+  if(navigator.share){navigator.share({title:"অনলাইন টিউশন",text:text,url:url}).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text+" "+url).then(function(){toast("শেয়ারের লেখা ও লিংক কপি হয়েছে ✅")},function(){toast(url)})}
+  else toast(url);
+ };return b;
+}
+var refIn=q("#referral-offer .ref-banner-in");
+if(refIn&&!q(".ot-share",refIn))refIn.appendChild(shareBtn("📤 বন্ধুকে শেয়ার করুন","🎁 বন্ধু আনুন, দুজনেই ফ্রি ক্লাস পান! অনলাইন টিউশনে নতুন বছর অগ্রিম বুকিংয়ে ১০% ছাড় + প্রথম মাসে কমিশন ০%।"));
+/* sticky fast search after hero */
+if(!q(".ot-sticky-search")){
+ var bar=document.createElement("form");bar.className="ot-sticky-search";bar.setAttribute("role","search");
+ bar.innerHTML='<input type="search" placeholder="🔍 শিক্ষক খুঁজুন — যেমন: ক্লাস ৮ গণিত" aria-label="শিক্ষক খুঁজুন"><button class="btn" type="submit">খুঁজুন</button>';
+ document.body.appendChild(bar);
+ bar.addEventListener("submit",function(e){e.preventDefault();var heroIn=q("#gigSearchHero"),heroBtn=q("#gigSearchBtn");if(heroIn){heroIn.value=bar.querySelector("input").value;heroIn.dispatchEvent(new Event("input",{bubbles:true}))}if(heroBtn)heroBtn.click();var m=q("#marketplace");if(m)m.scrollIntoView({behavior:"smooth"})});
+ var ticking=false;
+ function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;var home=q("#home");bar.classList.toggle("show",!!home&&!home.classList.contains("hidden")&&window.scrollY>650)})}
+ window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+/* scroll reveal, cheap and reduced-motion safe */
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduce&&"IntersectionObserver" in window){
+ var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+ qa("section.blk .wrap,.feat-card,.ny-step").forEach(function(el){el.classList.add("reveal");io.observe(el)});
+}
 })();
 </script>
 
