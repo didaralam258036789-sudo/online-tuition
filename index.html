@@ -692,11 +692,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   </div>
   <div id="regForm" class="hidden">
     <h2>নিবন্ধন</h2>
+    <p class="note">⚡ মাত্র ১ মিনিটে অ্যাকাউন্ট খুলুন — শুধু নাম, ইমেইল/মোবাইল, পাসওয়ার্ড আর ভূমিকা। ছবি, জেলা, বিষয়সহ বাকি সব পরে প্রোফাইলে দিলেই হবে।</p>
     <label for="rName">পূর্ণ নাম</label><input id="rName" type="text" autocomplete="name" placeholder="আপনার পূর্ণ নাম">
     <label for="rEmail">ইমেইল</label><input id="rEmail" type="email" autocomplete="email" placeholder="আপনার ইমেইল লিখুন">
     <label for="rRole">আমি একজন</label>
     <select id="rRole"><option value="parent">অভিভাবক</option><option value="teacher">শিক্ষক</option></select>
-    <label for="rPhone">মোবাইল নম্বর</label><input id="rPhone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+    <label for="rPhone">মোবাইল নম্বর (ঐচ্ছিক, পরে দিলেও হবে)</label><input id="rPhone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
+    <div class="hidden" aria-hidden="true">
     <label for="rOtp">মোবাইল OTP কোড (বাধ্যতামূলক)</label>
     <div style="display:flex;gap:8px"><input id="rOtp" inputmode="numeric" maxlength="6" placeholder="৬ সংখ্যার কোড" style="flex:1">
     <button class="btn ghost" id="rOtpSend" type="button">কোড পাঠান</button>
@@ -717,8 +719,9 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       <select id="rMainSubject"><option value="">বিষয় নির্বাচন করুন</option><option>গণিত</option><option>ইংরেজি</option><option>বিজ্ঞান</option><option>বাংলা</option><option>আরবি/কুরআন</option><option>SSC/HSC</option><option>BCS</option><option>ফ্রিল্যান্সিং</option><option>AI</option><option>ড্রয়িং</option><option>স্পোকেন</option><option>কম্পিউটার</option></select>
       <p class="note">শিক্ষক হিসেবে গিগ প্রকাশের আগে লাগবে: ID যাচাই (সরকারি ID+সেলফি+ঠিকানা প্রমাণ), বিষয়ভিত্তিক স্কিল টেস্টে কমপক্ষে ৭০% পাস, ভিডিও পরিচিতি ও ৫ মিনিটের লাইভ ডেমো ক্লাস।</p>
     </div>
+    </div>
     <label for="rReferral">রেফারেল কোড (থাকলে)</label><input id="rReferral" type="text" placeholder="বন্ধুর রেফারেল কোড" style="text-transform:uppercase">
-    <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর, অক্ষর+সংখ্যা)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="শক্ত পাসওয়ার্ড দিন">
+    <label for="rPass">পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="rPass" type="password" autocomplete="new-password" placeholder="শক্ত পাসওয়ার্ড দিন">
     <div id="rPassMeter" class="note" aria-live="polite"></div>
     <label style="display:block;margin-top:12px"><input type="checkbox" id="rTerms" style="width:auto;margin-right:8px">আমি <a href="#terms" target="_blank" rel="noopener">ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতি</a> পড়েছি এবং মেনে নিচ্ছি (বাধ্যতামূলক)</label>
     <div id="rMsg"></div>
@@ -1102,31 +1105,25 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     if (!name) return msg("rMsg", "আপনার পূর্ণ নাম লিখুন।");
     if (!email) return msg("rMsg", "ইমেইল ঠিকানা দিন।");
     var er = emailRisk(email); if (er) return msg("rMsg", er);
-    if (!validBdPhone(phone)) return msg("rMsg", "সঠিক মোবাইল নম্বর দিন (01 দিয়ে শুরু, ১১ সংখ্যা)। এক নম্বরে একটাই অ্যাকাউন্ট।");
-    if (!otpIsVerified(phone)) return msg("rMsg", "আগে মোবাইল OTP যাচাই করুন — “কোড পাঠান” চেপে কোড বসিয়ে “যাচাই করুন” চাপুন।");
-    if (!regPhotoData) return msg("rMsg", "প্রোফাইল ছবি বাধ্যতামূলক — ছবি বেছে নিন।");
+    if (phone && !validBdPhone(phone)) return msg("rMsg", "মোবাইল নম্বর দিলে সঠিকটা দিন (01 দিয়ে শুরু, ১১ সংখ্যা), নাহলে খালি রাখুন — পরে প্রোফাইলে দেওয়া যাবে।");
     var district = $("rDistrict") ? $("rDistrict").value : "", area = $("rArea") ? $("rArea").value.trim() : "";
-    if (!district) return msg("rMsg", "জেলা নির্বাচন করুন।");
-    if (!area) return msg("rMsg", "এলাকা / উপজেলা লিখুন।");
+    // জেলা/এলাকা পরে প্রোফাইলে
     var childClass = "", childSubject = "", mainSubject = "";
     if (r === "parent") {
-      childClass = $("rChildClass").value; childSubject = $("rChildSubject").value;
-      if (!childClass) return msg("rMsg", "সন্তানের ক্লাস নির্বাচন করুন।");
-      if (!childSubject) return msg("rMsg", "কোন বিষয়ে শিক্ষক চান তা নির্বাচন করুন।");
+      childClass = $("rChildClass") ? $("rChildClass").value : ""; childSubject = $("rChildSubject") ? $("rChildSubject").value : "";
     } else {
-      mainSubject = $("rMainSubject").value;
-      if (!mainSubject) return msg("rMsg", "আপনার প্রধান বিষয় নির্বাচন করুন।");
+      mainSubject = $("rMainSubject") ? $("rMainSubject").value : "";
     }
     var referral = $("rReferral") ? $("rReferral").value.trim().toUpperCase() : "";
     if (referral && !/^[A-Z0-9-]{4,24}$/.test(referral)) return msg("rMsg", "রেফারেল কোড সঠিক নয়।");
     if (!$("rTerms") || !$("rTerms").checked) return msg("rMsg", "ব্যবহারের শর্তাবলি ও গোপনীয়তা নীতিতে টিক দেওয়া বাধ্যতামূলক।");
-    if (pass.length < 8 || passScore(pass) < 2) return msg("rMsg", "শক্ত পাসওয়ার্ড দিন: কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা মেশানো। " + passMeterText(pass));
+    if (pass.length < 6) return msg("rMsg", "পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন।");
     var rr = regRateCheck(); if (rr) return msg("rMsg", rr);
     var dr = regDuplicateRisk(email, phone); if (dr) return msg("rMsg", dr);
     $("rBtn").disabled = true; msg("rMsg", "অপেক্ষা করুন...", true);
     var meta = { full_name: name, role: r, phone: phone, device_hash: deviceHash(), district: district, area: area,
       child_class: childClass, child_subject: childSubject, main_subject: mainSubject, referral_code: referral,
-      terms_accepted_at: new Date().toISOString(), mobile_otp_verified_at: new Date().toISOString() };
+      terms_accepted_at: new Date().toISOString(), mobile_otp_verified_at: (phone && otpIsVerified(phone)) ? new Date().toISOString() : "", profile_incomplete: true };
     var res = await db.auth.signUp({ email: email, password: pass, options: { data: meta, emailRedirectTo: window.location.origin } });
     $("rBtn").disabled = false;
     if (res.error) return msg("rMsg", bnError(res.error));
