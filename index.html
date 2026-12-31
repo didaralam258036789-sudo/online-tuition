@@ -143,6 +143,12 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 .ad-slot strong{color:var(--tx);font-size:16px}.ad-slot small{font-size:13px}
 .ad-slot ins.adsbygoogle{display:block;width:100%}
 .ad-slot.ad-live{border-style:solid;padding:8px}
+.ref-banner{background:linear-gradient(120deg,#f59e0b,#f97316 55%,#e2136e);color:#fff;padding:16px 0;box-shadow:0 8px 24px rgba(249,115,22,.35)}
+.ref-banner-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.ref-banner h2{font-size:clamp(19px,3.4vw,27px);line-height:1.35}
+.ref-banner p{color:#fff7ed;font-size:15px}
+.ref-banner .btn{background:#fff;color:#c2410c;border-color:#fff;font-size:16px;padding:11px 22px;white-space:nowrap}
+@media(max-width:560px){.ref-banner-in{flex-direction:column;text-align:center}.ref-banner .btn{width:100%}}
 @media(max-width:760px){.book-frame{height:62vh}.ar-text{font-size:26px}}
 .allfeat{background:linear-gradient(180deg,var(--pr2),var(--bg));padding:64px 0 40px}
 .allfeat+.wrap .stats{margin-top:6px}
@@ -308,6 +314,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     <button class="btn" data-open="register">নিবন্ধন করুন</button>
   </nav>
 </div></header>
+
+<div class="ref-banner" id="referral-offer"><div class="wrap ref-banner-in">
+  <div>
+    <h2>🎁 বন্ধু আনুন, দুজনেই ফ্রি ক্লাস পান!</h2>
+    <p>বন্ধু প্রথম পেমেন্ট করলেই দুজনের ১টা করে ফ্রি ক্লাস • <strong>৫টি সফল রেফারেলে ৫০০ টাকা বোনাস</strong> • শিক্ষক রেফারেলে প্রথম মাসে কমিশন মাত্র ১০%</p>
+  </div>
+  <button class="btn" id="refBannerBtn" type="button">🎁 রেফারেল অফার নিন</button>
+</div></div>
 
 <div class="hero"><div class="wrap">
   <h1>সারা বাংলাদেশে সেরা টিউটর খুঁজে নিন</h1>
@@ -4201,7 +4215,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var grid = el("div", "grid"); c.appendChild(grid);
     var body = el("div"); body.style.marginTop = "16px"; c.appendChild(body);
     UNIQUE_FEATURES.forEach(function (f) {
-      var d = el("div", "card"); d.style.cursor = "pointer";
+      var d = el("div", "card"); d.style.cursor = "pointer"; d.setAttribute("data-feature", f[0]);
       d.appendChild(el("h3", "", f[1])); d.appendChild(el("p", "", f[2]));
       d.onclick = function () { body.innerHTML = ""; var card = el("div", "card"); card.appendChild(el("h3", "", f[1])); var inner = el("div"); card.appendChild(inner); body.appendChild(card); f[3](inner); card.scrollIntoView({ behavior: "smooth" }); };
       grid.appendChild(d);
@@ -10053,6 +10067,14 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       if (k) render(k.getAttribute("data-k"));
     });
     $("closeModal").onclick = closeModal;
+    if ($("refBannerBtn")) $("refBannerBtn").onclick = function () {
+      var sec = $("unique"); if (sec) sec.scrollIntoView({ behavior: "smooth" });
+      var tries = 0, iv = setInterval(function () {
+        var card = document.querySelector('#homeUnique [data-feature="referral"]');
+        if (card) { clearInterval(iv); card.click(); }
+        else if (++tries > 30) clearInterval(iv);
+      }, 200);
+    };
     if ($("homeClassBtn")) $("homeClassBtn").onclick = function () {
       var box = $("homeClassBox");
       if (box.hasChildNodes()) { box.innerHTML = ""; return; }
