@@ -4257,7 +4257,8 @@ section.blk h2{text-wrap:balance}
       pr.onclick = function () {
         var w = window.open("", "_blank");
         w.document.write("<html><head><meta charset='utf-8'><title>সার্টিফিকেট</title><link href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap' rel='stylesheet'></head><body style='margin:24px'>" + certHtml() + "
-</body></html>");w.document.close();setTimeout(function(){w.print();},600);};preview.scrollIntoView({behavior:"smooth"});};} /* ot-design-v1 */ document.addEventListener("DOMContentLoaded",function(){setTimeout(function(){try{
+<script>
+/* ot-design-v1 */
 (function(){
 "use strict";
 function q(s,r){return (r||document).querySelector(s)}function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -4320,8 +4321,14 @@ if(!reduce&&"IntersectionObserver" in window){
  qa("section.blk .wrap,.feat-card,.ny-step").forEach(function(el){el.classList.add("reveal");io.observe(el)});
 }
 })();
-}catch(e){}},1200);}); /* end ot-design-v1 */
-        
+</script>
+</body></html>");
+        w.document.close(); setTimeout(function () { w.print(); }, 600);
+      };
+      preview.scrollIntoView({ behavior: "smooth" });
+    };
+  }
+
   function meetingPanel(c) {
     noteBox(c, "মাসে একবার অভিভাবক ও শিক্ষক ভিডিও মিটিংয়ে শিক্ষার্থীর অগ্রগতি নিয়ে আলোচনা করুন।");
     var form = el("div", "grid"); c.appendChild(form);
@@ -11577,17 +11584,44 @@ if(!reduce&&"IntersectionObserver" in window){
 #aiSupportForm{display:flex;gap:8px;padding:12px;background:var(--card);border-top:1px solid var(--bd)}
 #aiSupportInput{flex:1;min-width:0;border-radius:999px;padding:11px 14px}
 #aiSupportSend{flex:0 0 auto;border:0;border-radius:999px;background:var(--pr);color:#fff;font:inherit;font-weight:700;padding:0 17px;cursor:pointer}
+#aiSupportBtn{display:inline-flex;align-items:center;gap:9px;background:linear-gradient(120deg,#059669,#0891b2 48%,#7c3aed);border:2px solid rgba(255,255,255,.85);padding:7px 16px 7px 7px}
+#aiSupportBtn img,.ai-support-avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.25);flex:0 0 auto}
+.ai-support-avatar{width:54px;height:54px}
+#aiSupportPanel{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(145deg,#22c55e,#06b6d4,#8b5cf6,#f59e0b) border-box}
+.ai-support-head{background:linear-gradient(120deg,#047857,#0891b2 48%,#7c3aed)}
+#aiSupportMsgs{background:linear-gradient(160deg,var(--pr2),var(--bg) 46%,var(--card))}
+.ai-msg.bot{align-items:flex-end;gap:7px}
+.ai-msg-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.22);flex:0 0 auto}
+.ai-msg.bot .ai-bubble{border-top:3px solid #06b6d4}
+.ai-msg.user .ai-bubble{background:linear-gradient(120deg,#059669,#0891b2);border-color:transparent}
+.ai-chip:nth-child(4n+1){background:#dcfce7;color:#166534;border-color:#86efac}
+.ai-chip:nth-child(4n+2){background:#e0f2fe;color:#075985;border-color:#7dd3fc}
+.ai-chip:nth-child(4n+3){background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.ai-chip:nth-child(4n){background:#ffedd5;color:#9a3412;border-color:#fdba74}
+html[data-theme="dark"] .ai-chip{filter:brightness(.82) saturate(1.15)}
+#aiSupportSend{background:linear-gradient(120deg,#f59e0b,#ec4899);color:#fff}
+.ai-lesson{border:1px solid var(--bd);border-left:6px solid #8b5cf6;border-radius:14px;padding:11px 12px;background:linear-gradient(145deg,var(--pr2),var(--card))}
+.ai-lesson h4{margin:0 0 7px;font-size:16px}
+.ai-lesson .easy{background:rgba(245,158,11,.16);border-radius:10px;padding:8px 10px}
+.ai-lesson ol{margin:6px 0 6px 20px;padding:0}
+.feat-item{transition:transform .18s ease,box-shadow .18s ease}
+.feat-item:nth-child(4n+1){border-top:4px solid #22c55e!important}
+.feat-item:nth-child(4n+2){border-top:4px solid #06b6d4!important}
+.feat-item:nth-child(4n+3){border-top:4px solid #8b5cf6!important}
+.feat-item:nth-child(4n){border-top:4px solid #f59e0b!important}
+.feat-item:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,23,42,.14)}
+@media(prefers-reduced-motion:reduce){.feat-item{transition:none}.feat-item:hover{transform:none}}
 @media(max-width:560px){
   #aiSupportBtn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:12px 15px}
   #aiSupportPanel{right:12px;left:12px;width:auto;bottom:calc(68px + env(safe-area-inset-bottom));height:min(640px,calc(100dvh - 84px));border-radius:18px}
   .ai-bubble{max-width:90%}
 }
 </style>
-<button id="aiSupportBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiSupportPanel">🤖 AI সাপোর্ট</button>
+<button id="aiSupportBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="aiSupportPanel" aria-label="AI সাপোর্ট খুলুন"><img src="data:image/webp;base64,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" alt="" width="44" height="44" decoding="async">AI সাপোর্ট</button>
 <section id="aiSupportPanel" role="dialog" aria-modal="false" aria-labelledby="aiSupportTitle" hidden>
   <div class="ai-support-head">
-    <div aria-hidden="true" style="font-size:26px">🤖</div>
-    <div><strong id="aiSupportTitle">AI সাপোর্ট</strong><small>নিয়মভিত্তিক সহকারী — অফার, শিক্ষক, পড়ার পরিকল্পনা, বই, প্রশ্ন, রিপোর্ট ও হিসাব</small></div>
+    <img class="ai-support-avatar" src="data:image/webp;base64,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" alt="কার্টুন ছেলে AI সহকারী" width="54" height="54" decoding="async">
+    <div><strong id="aiSupportTitle">AI সাপোর্ট</strong><small>নিয়মভিত্তিক সহকারী — গণিত, ইংরেজি ও বিজ্ঞান সহজ করে বুঝিয়ে দিই</small></div>
     <button id="aiSupportClose" type="button" aria-label="AI সাপোর্ট বন্ধ করুন">×</button>
   </div>
   <div id="aiSupportMsgs" aria-live="polite"></div>
@@ -11733,6 +11767,9 @@ if(!reduce&&"IntersectionObserver" in window){
 
   var CHIPS = [
     "🎉 নতুন বছর অফার কী?",
+    "ক্লাস ৮ গণিতের শতকরা সহজ করে বুঝিয়ে দাও",
+    "ইংরেজি Tense সহজ করে বুঝিয়ে দাও",
+    "বিজ্ঞান সালোকসংশ্লেষণ সহজ করে বুঝিয়ে দাও",
     "ক্লাস ৮ গণিত শিক্ষক চাই",
     "আমার অর্ডারের অবস্থা কী?",
     "২০০০ টাকায় শিক্ষক কত পাবেন?",
@@ -11773,8 +11810,15 @@ if(!reduce&&"IntersectionObserver" in window){
     var bubble = document.createElement("div"); bubble.className = "ai-bubble"; bubble.textContent = text;
     row.appendChild(bubble); msgs.appendChild(row); scrollBottom();
   }
+  function botAvatar() {
+    var src = panel.querySelector(".ai-support-avatar");
+    if (!src) return null;
+    var img = src.cloneNode(false); img.className = "ai-msg-avatar"; img.alt = ""; img.width = 34; img.height = 34;
+    return img;
+  }
   function addBot(html, links) {
     var row = document.createElement("div"); row.className = "ai-msg bot";
+    var av = botAvatar(); if (av) row.appendChild(av);
     var bubble = document.createElement("div"); bubble.className = "ai-bubble"; bubble.innerHTML = html;
     (links || []).forEach(function (link) {
       var b = document.createElement("button"); b.type = "button"; b.className = "ai-answer-link"; b.textContent = link[0];
@@ -12249,9 +12293,68 @@ if(!reduce&&"IntersectionObserver" in window){
         "<p>সারাংশ শুধু জমা হওয়া আসল রিভিউ থেকেই — সংখ্যা কম হলে গড় বদলাতে পারে।</p>",
       links: [["🏆 র‍্যাংকিং", "ranking", "ranking"], ["🔍 শিক্ষক গিগ", "marketplace", "market"]] };
   }
+
+  var CHAPTER_LESSONS = [
+    {keys:["ভগ্নাংশ","fraction"],icon:"🍕",title:"গণিত — ভগ্নাংশ",easy:"একটা পুরো জিনিসকে সমান ভাগ করলে প্রতিটি ভাগই ভগ্নাংশ। নিচের সংখ্যা = মোট ভাগ, উপরের সংখ্যা = নেওয়া ভাগ।",steps:["পিৎজা ৪ ভাগ করে ১ ভাগ নিলে ১/৪।","যোগ-বিয়োগে আগে হর (নিচের সংখ্যা) সমান করো।","গুণে উপরে-উপরে ও নিচে-নিচে গুণ করো।","ভাগে দ্বিতীয় ভগ্নাংশ উল্টে গুণ করো।"],example:"১/২ + ১/৪ = ২/৪ + ১/৪ = ৩/৪",practice:"নিজে করো: ২/৩ + ১/৬ = ?",remember:"হর সমান না করে যোগ করা যাবে না।"},
+    {keys:["শতকরা","percentage","percent"],icon:"💯",title:"গণিত — শতকরা",easy:"শতকরা মানে প্রতি ১০০-তে কত। % চিহ্ন দেখলেই মনে করো ভাগ ১০০।",steps:["শতকরা বের করতে: (অংশ ÷ পুরোটা) × ১০০।","কোনো সংখ্যার x% মানে সংখ্যা × x ÷ ১০০।","ছাড় হলে মূল দাম থেকে ছাড়ের টাকা বাদ দাও।"],example:"২০০ টাকার ১০% = ২০০ × ১০ ÷ ১০০ = ২০ টাকা। তাই ১০% ছাড়ে দিতে হবে ১৮০ টাকা।",practice:"নিজে করো: ৫০০ টাকার ২০% কত?",remember:"আগে ঠিক করো — পুরোটা কোনটা?"},
+    {keys:["সমীকরণ","বীজগণিত","algebra","equation"],icon:"⚖️",title:"গণিত — বীজগণিত ও সমীকরণ",easy:"সমীকরণ হলো দাঁড়িপাল্লা: দুই পাশ সমান রাখতে এক পাশে যা করবে, অন্য পাশেও তাই করবে। x হলো অজানা সংখ্যা।",steps:["x-কে একা রাখতে উল্টো কাজ করো: যোগ থাকলে বিয়োগ, গুণ থাকলে ভাগ।","এক ধাপে একটা কাজ করো।","শেষে x-এর মান বসিয়ে মিলিয়ে দেখো।"],example:"x + ৫ = ১২ → x = ১২ − ৫ = ৭। আবার ২x = ১৪ → x = ১৪ ÷ ২ = ৭।",practice:"নিজে করো: ৩x + ২ = ১৭ হলে x কত?",remember:"চিহ্ন বদলে পাশ বদলায় — এটা আসলে দুই পাশে একই কাজ করার ছোট রূপ।"},
+    {keys:["ত্রিভুজ","জ্যামিতি","geometry","triangle"],icon:"📐",title:"গণিত — ত্রিভুজ ও জ্যামিতি",easy:"ত্রিভুজের ৩টি বাহু ও ৩টি কোণ; তিন কোণের যোগ সবসময় ১৮০°।",steps:["দুটি কোণ জানলে তৃতীয় কোণ = ১৮০° − দুটির যোগ।","সমবাহু ত্রিভুজে সব বাহু ও কোণ সমান (প্রতিটি ৬০°)।","সমকোণী ত্রিভুজে অতিভুজ² = লম্ব² + ভূমি² (পিথাগোরাস)।"],example:"কোণ দুটি ৫০° ও ৬০° হলে তৃতীয়টি ১৮০ − ১১০ = ৭০°।",practice:"নিজে করো: লম্ব ৩, ভূমি ৪ হলে অতিভুজ কত?",remember:"ছবি এঁকে জানা তথ্য বসালেই অর্ধেক সমাধান হয়ে যায়।"},
+    {keys:["অনুপাত","ratio","সমানুপাত"],icon:"🍹",title:"গণিত — অনুপাত",easy:"অনুপাত মানে দুটি জিনিসের তুলনা — কার কত ভাগ। ২:৩ মানে প্রথমটা ২ ভাগ, দ্বিতীয়টা ৩ ভাগ।",steps:["মোট ভাগ বের করো (২+৩=৫)।","প্রতি ভাগের মান = মোট পরিমাণ ÷ মোট ভাগ।","যার ভাগ যত, তাকে তত গুণ দাও।"],example:"১০০ টাকা ২:৩ অনুপাতে ভাগ: মোট ৫ ভাগ, প্রতি ভাগ ২০ টাকা → একজন ৪০, অন্যজন ৬০ টাকা।",practice:"নিজে করো: ৬০টি আম ১:২ অনুপাতে ভাগ করলে কে কত পাবে?",remember:"অনুপাতের দুই পাশ একই সংখ্যা দিয়ে গুণ/ভাগ করলে মান বদলায় না।"},
+    {keys:["লসাগু","গসাগু","lcm","gcd","hcf"],icon:"🧮",title:"গণিত — লসাগু ও গসাগু",easy:"গসাগু = সবচেয়ে বড় সংখ্যা যা দিয়ে দুটোকেই ভাগ যায়। লসাগু = সবচেয়ে ছোট সংখ্যা যা দুটোরই গুণিতক।",steps:["সংখ্যাগুলোকে মৌলিক উৎপাদকে ভাঙো।","গসাগু: দুটোতেই আছে এমন উৎপাদক নাও।","লসাগু: সব উৎপাদক সর্বোচ্চ ঘাতসহ নাও।"],example:"১২ = ২²×৩, ১৮ = ২×৩²। গসাগু = ২×৩ = ৬। লসাগু = ২²×৩² = ৩৬।",practice:"নিজে করো: ৮ ও ১২-এর গসাগু ও লসাগু কত?",remember:"ভগ্নাংশের যোগে লসাগু, সমান ভাগে গসাগু কাজে লাগে।"},
+    {keys:["মুনাফা","সুদ","profit","interest"],icon:"🏦",title:"গণিত — মুনাফা (সরল ও চক্রবৃদ্ধি)",easy:"ব্যাংকে টাকা রাখলে বাড়তি যা পাও, তাই মুনাফা। সরল মুনাফায় প্রতি বছর একই টাকার উপর হিসাব; চক্রবৃদ্ধিতে মুনাফার উপরও মুনাফা যোগ হয়।",steps:["সরল মুনাফা = (আসল × হার × সময়) ÷ ১০০।","চক্রবৃদ্ধিতে প্রতি বছর নতুন আসল = আগের আসল + মুনাফা।","মোট টাকা = আসল + মুনাফা।"],example:"১০০০ টাকায় বছরে ১০% সরল মুনাফা = ১০০০×১০×১÷১০০ = ১০০ টাকা।",practice:"নিজে করো: ২০০০ টাকায় ৫% হারে ২ বছরে সরল মুনাফা কত?",remember:"হার সবসময় বছরে কিনা খেয়াল করো।"},
+    {keys:["ক্ষেত্রফল","পরিমিতি","area","perimeter"],icon:"🟩",title:"গণিত — ক্ষেত্রফল ও পরিমিতি",easy:"পরিমিতি = চারপাশের বেড়ার দৈর্ঘ্য। ক্ষেত্রফল = ভেতরের জায়গা কত বড়।",steps:["আয়তক্ষেত্র: পরিমিতি = ২×(দৈর্ঘ্য+প্রস্থ), ক্ষেত্রফল = দৈর্ঘ্য×প্রস্থ।","বর্গক্ষেত্র: পরিমিতি = ৪×বাহু, ক্ষেত্রফল = বাহু²।","ত্রিভুজ: ক্ষেত্রফল = ½×ভূমি×উচ্চতা।","বৃত্ত: পরিধি = ২πr, ক্ষেত্রফল = πr²।"],example:"দৈর্ঘ্য ৫ মি., প্রস্থ ৩ মি. হলে ক্ষেত্রফল ১৫ বর্গমি., পরিমিতি ১৬ মি.।",practice:"নিজে করো: বাহু ৬ সেমি. বর্গের ক্ষেত্রফল ও পরিমিতি কত?",remember:"ক্ষেত্রফলের এককে ‘বর্গ’ থাকে।"},
+    {keys:["tense","টেন্স"],icon:"⏰",title:"English — Tense",easy:"Tense বলে কাজটা কখন হচ্ছে — এখন (present), আগে (past), নাকি পরে (future)।",steps:["Present simple: প্রতিদিনের কাজ — He plays. (he/she-এর পর verb-এ s/es)","Present continuous: এখন হচ্ছে — He is playing. (am/is/are + verb-ing)","Past simple: শেষ হয়ে গেছে — He played yesterday.","Future: পরে হবে — He will play tomorrow."],example:"I go to school every day. / I am going now. / I went yesterday. / I will go tomorrow.",practice:"নিজে বলো: ‘সে এখন বই পড়ছে’ — ইংরেজিতে কী হবে?",remember:"সময়ের শব্দ দেখো: every day → present, yesterday → past, tomorrow → future।"},
+    {keys:["parts of speech","পার্টস অব স্পিচ","noun","pronoun","adjective","adverb"],icon:"🧩",title:"English — Parts of Speech",easy:"প্রতিটি শব্দের একটা কাজ আছে। কাজ বুঝলেই parts of speech সহজ।",steps:["Noun: নাম — Rahim, book, Dhaka।","Pronoun: নামের বদলে — he, she, it, they।","Verb: কাজ — read, play, is।","Adjective: গুণ বলে — a good boy।","Adverb: কাজটা কীভাবে — runs fast।","Preposition: অবস্থান — in, on, under।"],example:"The good boy reads a book quickly. (boy=noun, good=adjective, reads=verb, quickly=adverb)",practice:"নিজে বলো: ‘She sings sweetly’ — sweetly কোনটা?",remember:"শব্দ মুখস্থ নয়, বাক্যে তার কাজ দেখো।"},
+    {keys:["article","আর্টিকেল"],icon:"📌",title:"English — Article (a, an, the)",easy:"a/an মানে ‘একটি’ (নির্দিষ্ট নয়), the মানে ‘ওই নির্দিষ্টটা’।",steps:["ব্যঞ্জনধ্বনির আগে a: a book, a cat।","স্বরধ্বনির (a,e,i,o,u-এর শব্দ) আগে an: an apple, an hour।","আগে বলা বা একটাই আছে এমন জিনিসে the: the sun, the book on the table।"],example:"I saw a dog. The dog was black. (প্রথমবার a, পরে নির্দিষ্ট বলে the)",practice:"নিজে বলো: ___ umbrella, ___ university — a নাকি an?",remember:"বানান নয়, শুরুর ধ্বনি শুনে a/an ঠিক করো।"},
+    {keys:["preposition","প্রিপজিশন"],icon:"📍",title:"English — Preposition",easy:"Preposition বলে জিনিসটা কোথায় বা কখন — in, on, at, under, between।",steps:["in: ভেতরে/বড় জায়গা/মাস-বছর — in the box, in Dhaka, in June।","on: উপরে লেগে/দিন-তারিখ — on the table, on Monday।","at: নির্দিষ্ট বিন্দু/সময় — at school, at 5 pm।","under: নিচে, between: দুটির মাঝে, behind: পেছনে।"],example:"The cat is under the table. The book is on the table.",practice:"নিজে বলো: ‘বলটা চেয়ারের নিচে’ — ইংরেজিতে কী হবে?",remember:"ছবি কল্পনা করো: ভেতরে in, গায়ে লেগে on, বিন্দুতে at।"},
+    {keys:["voice","ভয়েস","active","passive"],icon:"🔄",title:"English — Voice (Active/Passive)",easy:"Active-এ কর্তা কাজ করে। Passive-এ কাজটাই বড়, কর্তা পরে আসে বা থাকে না।",steps:["Object-কে সামনে আনো।","be verb (am/is/are/was/were) + verb-এর past participle বসাও।","দরকার হলে শেষে by + কর্তা দাও।"],example:"Active: Rahim wrote a letter. → Passive: A letter was written by Rahim.",practice:"নিজে করো: She cooks rice. — passive কী হবে?",remember:"Passive মানেই be + V3 (past participle)।"},
+    {keys:["narration","ন্যারেশন","direct","indirect","speech"],icon:"💬",title:"English — Narration",easy:"Direct মানে হুবহু কথা (“ ” চিহ্নে)। Indirect মানে নিজের ভাষায় সেই কথা বলা।",steps:["said to থাকলে told হয়, প্রশ্ন হলে asked।","that বসিয়ে উদ্ধৃতি তুলে দাও।","Tense এক ধাপ পেছনে যায়: present → past।","I → he/she, today → that day, tomorrow → the next day।"],example:"He said, “I am busy today.” → He said that he was busy that day.",practice:"নিজে করো: She said, “I will come tomorrow.”",remember:"কে বলছে আর কাকে বলছে — pronoun সেভাবেই বদলায়।"},
+    {keys:["sentence","বাক্য","subject verb"],icon:"✍️",title:"English — Sentence",easy:"পূর্ণ বাক্যে দুটি জিনিস লাগবেই: কে/কী (subject) আর কী করে/কেমন (verb)।",steps:["Subject খুঁজো: কার কথা বলা হচ্ছে?","Verb খুঁজো: সে কী করে বা কেমন?","বাকি অংশ object/complement।"],example:"The boy (subject) plays (verb) football (object).",practice:"নিজে বলো: ‘Birds fly in the sky’ — subject ও verb কোনটা?",remember:"Verb ছাড়া বাক্য পূর্ণ হয় না।"},
+    {keys:["সালোকসংশ্লেষণ","photosynthesis"],icon:"🌿",title:"বিজ্ঞান — সালোকসংশ্লেষণ",easy:"গাছ সূর্যের আলো দিয়ে নিজের খাবার নিজে বানায় — এটাই সালোকসংশ্লেষণ।",steps:["পাতার সবুজ ক্লোরোফিল সূর্যের আলো ধরে।","শিকড় মাটি থেকে পানি নেয়, বাতাস থেকে আসে কার্বন ডাই-অক্সাইড।","তৈরি হয় গ্লুকোজ (খাবার) আর বের হয় অক্সিজেন।"],example:"সমীকরণ: কার্বন ডাই-অক্সাইড + পানি + আলো → গ্লুকোজ + অক্সিজেন।",practice:"নিজে ভাবো: গাছ অন্ধকারে রাখলে খাবার বানাতে পারবে কি?",remember:"আলো + পানি + CO₂ → খাবার + অক্সিজেন।"},
+    {keys:["নিউটন","বল","গতি","force","motion","newton"],icon:"🚀",title:"বিজ্ঞান — বল ও গতি (নিউটনের সূত্র)",easy:"বল দিলে জিনিস নড়ে, গতি বদলায়। নিউটন এটা তিনটি সহজ সূত্রে বলেছেন।",steps:["১ম: বল না দিলে স্থির জিনিস স্থিরই থাকে, চলন্ত জিনিস চলতেই থাকে (জড়তা)।","২য়: বল = ভর × ত্বরণ (F = ma) — ভারী জিনিস নাড়াতে বেশি বল লাগে।","৩য়: প্রতিটি ক্রিয়ার সমান ও বিপরীত প্রতিক্রিয়া আছে — দেয়ালে ধাক্কা দিলে হাতেও ধাক্কা লাগে।"],example:"বাস হঠাৎ থামলে যাত্রী সামনে ঝুঁকে পড়ে — এটা জড়তা (১ম সূত্র)।",practice:"নিজে ভাবো: রকেট নিচে গ্যাস ছুড়ে উপরে ওঠে — কোন সূত্র?",remember:"ধাক্কা, ভর-ত্বরণ, ক্রিয়া-প্রতিক্রিয়া।"},
+    {keys:["কোষ","cell"],icon:"🔬",title:"বিজ্ঞান — কোষ",easy:"কোষ হলো জীবদেহের সবচেয়ে ছোট ইট — সব জীব কোষ দিয়ে তৈরি।",steps:["কোষঝিল্লি: বাইরের বেড়া, কী ঢুকবে-বেরোবে নিয়ন্ত্রণ করে।","সাইটোপ্লাজম: ভেতরের জেলির মতো অংশ, বেশিরভাগ কাজ এখানে।","নিউক্লিয়াস: কোষের ‘মস্তিষ্ক’, সব নির্দেশ এখানে থাকে।","উদ্ভিদকোষে বাড়তি: কোষপ্রাচীর ও ক্লোরোপ্লাস্ট (খাবার বানায়)।"],example:"পেঁয়াজের পাতলা চামড়া অণুবীক্ষণে দেখলেই সারি সারি কোষ দেখা যায়।",practice:"নিজে বলো: প্রাণীকোষে ক্লোরোপ্লাস্ট নেই কেন?",remember:"ঝিল্লি = বেড়া, নিউক্লিয়াস = মস্তিষ্ক।"},
+    {keys:["বিদ্যুৎ","বর্তনী","circuit","electricity","ওহম"],icon:"💡",title:"বিজ্ঞান — বিদ্যুৎ ও বর্তনী",easy:"বিদ্যুৎ চলতে হলে বন্ধ রাস্তা লাগে — ব্যাটারি থেকে তার হয়ে বাল্ব ঘুরে আবার ব্যাটারিতে ফেরা। এটাই বর্তনী।",steps:["সুইচ অন করলে রাস্তা বন্ধ হয়, বাল্ব জ্বলে।","শ্রেণি সংযোগে একটা বাল্ব নষ্ট হলে সব বন্ধ।","সমান্তরাল সংযোগে প্রতিটির আলাদা রাস্তা — একটা নষ্ট হলেও বাকি জ্বলে (বাড়ির লাইন এমনই)।","ওহমের সূত্র: V = I × R (ভোল্টেজ = তড়িৎপ্রবাহ × রোধ)।"],example:"টর্চের সুইচ অফ মানে রাস্তা খোলা — তাই বাল্ব জ্বলে না।",practice:"নিজে ভাবো: বাড়ির একটা বাতি নষ্ট হলে বাকিগুলো জ্বলে কেন?",remember:"বন্ধ রাস্তা ছাড়া বিদ্যুৎ চলে না।"},
+    {keys:["আলো","প্রতিফলন","প্রতিসরণ","light","reflection","refraction"],icon:"🔦",title:"বিজ্ঞান — আলোর প্রতিফলন ও প্রতিসরণ",easy:"আলো আয়নায় ধাক্কা খেয়ে ফিরে আসা = প্রতিফলন। পানি/কাচে ঢুকে বেঁকে যাওয়া = প্রতিসরণ।",steps:["প্রতিফলনে আপতন কোণ = প্রতিফলন কোণ।","সমতল আয়নায় ছবি সোজা, সমান মাপের, কিন্তু ডান-বাম উল্টো।","প্রতিসরণে পানিতে ডোবানো লাঠি বাঁকা দেখায়, পুকুরের তলা উপরে মনে হয়।"],example:"গ্লাসের পানিতে চামচ বাঁকা দেখা — প্রতিসরণের উদাহরণ।",practice:"নিজে ভাবো: আয়নায় নিজের ডান হাত কোন পাশে দেখায়?",remember:"ফিরে আসা প্রতিফলন, বেঁকে যাওয়া প্রতিসরণ।"},
+    {keys:["অম্ল","ক্ষার","acid","base","ph","লবণ"],icon:"🧪",title:"বিজ্ঞান — অম্ল, ক্ষার ও pH",easy:"টক জিনিসে অম্ল (লেবু, ভিনেগার), পিচ্ছিল/তিতা জিনিসে ক্ষার (সাবান, চুন)। pH মাপে কে কতটা অম্ল বা ক্ষার।",steps:["pH ৭-এর কম = অম্ল, ঠিক ৭ = নিরপেক্ষ (পানি), ৭-এর বেশি = ক্ষার।","লিটমাস: অম্লে নীল কাগজ লাল, ক্ষারে লাল কাগজ নীল।","অম্ল + ক্ষার মিশলে লবণ + পানি হয় (প্রশমন)।"],example:"অ্যাসিডিটিতে অ্যান্টাসিড (ক্ষার) খেলে পেটের বাড়তি অম্ল প্রশমিত হয়।",practice:"নিজে বলো: লেবুর রসের pH ৭-এর কম নাকি বেশি?",remember:"৭-এর নিচে অম্ল, উপরে ক্ষার।"},
+    {keys:["বাস্তুতন্ত্র","খাদ্যশৃঙ্খল","ecosystem","food chain","পরিবেশ"],icon:"🦁",title:"বিজ্ঞান — বাস্তুতন্ত্র ও খাদ্যশৃঙ্খল",easy:"কে কাকে খায়, তার শিকলই খাদ্যশৃঙ্খল। গাছ থেকে শুরু, কারণ গাছই খাবার বানায়।",steps:["উৎপাদক: গাছ (নিজের খাবার বানায়)।","তৃণভোজী: ঘাসফড়িং, হরিণ — গাছ খায়।","মাংসাশী: ব্যাঙ, সাপ, বাঘ — অন্য প্রাণী খায়।","বিয়োজক: ব্যাকটেরিয়া-ছত্রাক মৃতদেহ পচিয়ে মাটিতে ফেরায়।"],example:"ঘাস → ঘাসফড়িং → ব্যাঙ → সাপ → বাজপাখি।",practice:"নিজে বানাও: ধান, ইঁদুর, সাপ দিয়ে খাদ্যশৃঙ্খল।",remember:"শক্তির শুরু সূর্য থেকে, গাছ হয়ে সবার কাছে যায়।"},
+    {keys:["পদার্থ","কঠিন","তরল","গ্যাস","matter","অবস্থা"],icon:"🧊",title:"বিজ্ঞান — পদার্থের অবস্থা",easy:"একই জিনিস তাপে রূপ বদলায়: বরফ (কঠিন) গলে পানি (তরল), ফুটলে বাষ্প (গ্যাস)।",steps:["কঠিন: আকার ও আয়তন নির্দিষ্ট — কণাগুলো শক্তভাবে বাঁধা।","তরল: আয়তন নির্দিষ্ট, আকার পাত্রের মতো — কণা গড়িয়ে চলে।","গ্যাস: আকার-আয়তন কিছুই নির্দিষ্ট নয় — কণা ছড়িয়ে পড়ে।","তাপ দিলে কণা দ্রুত নড়ে, অবস্থা বদলায়।"],example:"কেটলির বাষ্প ঠান্ডা ঢাকনায় লেগে আবার পানির ফোঁটা হয় (ঘনীভবন)।",practice:"নিজে বলো: বরফ গলা আর পানি ফোটা — কোনটায় তাপ বেশি লাগে?",remember:"তাপ বাড়লে কণার নড়াচড়া বাড়ে।"}
+  ];
+  function lessonHtml(l, cls) {
+    return '<div class="ai-lesson"><h4>' + l.icon + ' ' + escAi(l.title) + (cls ? ' <small>(ক্লাস ' + bnAi(cls) + ')</small>' : '') + '</h4>' +
+      '<p class="easy">😊 <strong>এক কথায়:</strong> ' + escAi(l.easy) + '</p>' +
+      '<p><strong>ধাপে ধাপে:</strong></p><ol>' + l.steps.map(function (x) { return '<li>' + escAi(x) + '</li>'; }).join('') + '</ol>' +
+      '<p>📌 <strong>উদাহরণ:</strong> ' + escAi(l.example) + '</p>' +
+      '<p>✏️ <strong>' + escAi(l.practice) + '</strong></p>' +
+      '<p>🧠 <strong>মনে রাখো:</strong> ' + escAi(l.remember) + '</p></div>' +
+      '<p>আরেকটা অধ্যায়ের নাম লিখলেই এভাবেই সহজ করে বুঝিয়ে দেব। বইয়ের পৃষ্ঠা দেখতে চাইলে নিচের বাটন চাপুন।</p>';
+  }
+  function chapterAnswer(raw) {
+    var q = normalize(raw);
+    var clsM = q.match(/(?:ক্লাস|class|grade)\s*([০-৯0-9]{1,2})/);
+    var cls = clsM ? clsM[1].replace(/[০-৯]/g, function (d) { return '০১২৩৪৫৬৭৮৯'.indexOf(d); }) : '';
+    var lesson = null, best = 0;
+    CHAPTER_LESSONS.forEach(function (l) {
+      l.keys.forEach(function (k) { var nk = normalize(k); if (nk && q.indexOf(nk) > -1 && nk.length > best) { best = nk.length; lesson = l; } });
+    });
+    if (lesson) return { html: lessonHtml(lesson, cls), links: [["📚 বই খুলুন", "library", "library"], ["🔍 শিক্ষক খুঁজুন", "marketplace", "market"]] };
+    var subject = /(গণিত|math|অংক)/.test(q) ? 'গণিত' : /(ইংরেজি|english)/.test(q) ? 'ইংরেজি' : /(বিজ্ঞান|science)/.test(q) ? 'বিজ্ঞান' : '';
+    var menus = {
+      'গণিত': 'ভগ্নাংশ, শতকরা, সমীকরণ, ত্রিভুজ, অনুপাত, লসাগু-গসাগু, মুনাফা, ক্ষেত্রফল',
+      'ইংরেজি': 'Tense, Parts of Speech, Article, Preposition, Voice, Narration, Sentence',
+      'বিজ্ঞান': 'সালোকসংশ্লেষণ, বল ও গতি, কোষ, বিদ্যুৎ, আলো, অম্ল-ক্ষার, খাদ্যশৃঙ্খল, পদার্থের অবস্থা'
+    };
+    if (subject) {
+      return { html: '<p>😊 অবশ্যই! ' + (cls ? 'ক্লাস ' + bnAi(cls) + '-এর ' : '') + '<strong>' + subject + '</strong> আমি একদম সহজ ভাষায়, উদাহরণ আর অনুশীলনীসহ বুঝিয়ে দিই।</p><p>কোন অধ্যায়টা চাই? যেমন লিখুন: <strong>“' + subject + ' ' + menus[subject].split(', ')[0] + ' সহজ করে বুঝিয়ে দাও”</strong></p><p>আমি এখন যেগুলো বুঝিয়ে দিতে পারি: ' + menus[subject] + '।</p><p>তালিকার বাইরের অধ্যায় হলেও নামটা লিখুন — বই খুলে শিক্ষকের কাছে শেখার পথও দেখিয়ে দেব।</p>',
+        links: [["📚 বই খুলুন", "library", "library"], ["🔍 শিক্ষক খুঁজুন", "marketplace", "market"]] };
+    }
+    return { html: '<p>😊 আমি <strong>গণিত, ইংরেজি ও বিজ্ঞানের</strong> যেকোনো ক্লাসের অধ্যায় সহজ ভাষায় বুঝিয়ে দিই — এক কথায় মানে, ধাপে ধাপে নিয়ম, উদাহরণ আর নিজে করার অনুশীলনীসহ।</p><p>এভাবে লিখুন: <strong>“ক্লাস ৮ গণিতের শতকরা সহজ করে বুঝিয়ে দাও”</strong> বা <strong>“ইংরেজি Tense বুঝিয়ে দাও”</strong> বা <strong>“বিজ্ঞান কোষ বুঝিয়ে দাও”</strong>।</p>',
+      links: [["📚 ই-বুক লাইব্রেরি", "library", "library"]] };
+  }
   async function answer(text) {
     var q = normalize(text);
     try {
+      if (/(বুঝিয়ে|বুঝিয়ে|বুঝাও|সহজ করে|সহজ ভাষা|ব্যাখ্যা কর|explain|অধ্যায়|অধ্যায়|chapter)/.test(q) &&
+          !/(শিক্ষক|টিউটর|teacher|tutor|অর্ডার|পেমেন্ট|কমিশন|রেফারেল)/.test(q)) return chapterAnswer(text);
       if (/(ফি তুলনা|দাম তুলনা|fee compare|কোন শিক্ষক সস্তা|সস্তা শিক্ষক)/.test(q)) { var fc = await feeCompareAnswer(text); if (fc) return fc; }
       if (/(রিভিউ সারাংশ|রিভিউ.*(সারাংশ|কেমন|দেখাও)|review summary)/.test(q)) { var rs = await reviewSummaryAnswer(text); if (rs) return rs; }
       if (/(আমার আয়|আয় কত|আয়ের হিসাব|teacher income)/.test(q)) { var ti = await teacherIncomeAnswer(); if (ti) return ti; }
@@ -12307,7 +12410,7 @@ if(!reduce&&"IntersectionObserver" in window){
       };
     }
     return {
-      html: "<p>দুঃখিত, এই প্রশ্নের নিশ্চিত উত্তর আমার কাছে নেই। আমি নিয়মভিত্তিক সহকারী — নতুন অফার, আসল গিগ থেকে শিক্ষক খোঁজা, নিজের অর্ডার/রেফারেলের অবস্থা, পেমেন্ট হিসাব (যেমন “২০০০ টাকায় শিক্ষক কত পাবেন?”), ক্লাস রিমাইন্ডার, প্রোফাইল স্কোর, পড়ার পরিকল্পনা, পরীক্ষার প্রশ্ন, বই খোঁজা, হোমওয়ার্ক, অভিভাবক রিপোর্ট, শিক্ষকের আয়, ক্লাস নোট, দুর্বল বিষয়, ভর্তি গাইড, সময়সূচি, ফি তুলনা, সার্টিফিকেট, লাইভ ক্লাস সাহায্য, রিভিউ সারাংশ ও অভিযোগ নিয়ে সাহায্য করতে পারি।</p><p>জটিল সমস্যায় যোগাযোগের অংশ দেখুন — সাপোর্টে ফোন নম্বর নেই।</p>",
+      html: "<p>দুঃখিত, এই প্রশ্নের নিশ্চিত উত্তর আমার কাছে নেই। আমি নিয়মভিত্তিক সহকারী — নতুন অফার, আসল গিগ থেকে শিক্ষক খোঁজা, নিজের অর্ডার/রেফারেলের অবস্থা, পেমেন্ট হিসাব (যেমন “২০০০ টাকায় শিক্ষক কত পাবেন?”), ক্লাস রিমাইন্ডার, প্রোফাইল স্কোর, পড়ার পরিকল্পনা, পরীক্ষার প্রশ্ন, বই খোঁজা, হোমওয়ার্ক, অভিভাবক রিপোর্ট, শিক্ষকের আয়, ক্লাস নোট, দুর্বল বিষয়, ভর্তি গাইড, সময়সূচি, ফি তুলনা, সার্টিফিকেট, লাইভ ক্লাস সাহায্য, রিভিউ সারাংশ, অভিযোগ এবং গণিত-ইংরেজি-বিজ্ঞানের অধ্যায় সহজ করে বুঝিয়ে দিতে পারি (যেমন “ইংরেজি Tense বুঝিয়ে দাও”)।</p><p>জটিল সমস্যায় যোগাযোগের অংশ দেখুন — সাপোর্টে ফোন নম্বর নেই।</p>",
       links: [["☰ সব সুবিধা", "all-features", null], ["📖 ব্যবহারের গাইড", "how-to-use", null], ["☎️ যোগাযোগ", "contact", null]]
     };
   }
@@ -12318,7 +12421,10 @@ if(!reduce&&"IntersectionObserver" in window){
     addUser(clean);
     input.value = "";
     var row = document.createElement("div"); row.className = "ai-msg bot";
-    row.innerHTML = '<div class="ai-bubble"><span class="ai-typing" aria-label="উত্তর লিখছি"><span></span><span></span><span></span></span></div>';
+    var tav = botAvatar(); if (tav) row.appendChild(tav);
+    var tb = document.createElement("div"); tb.className = "ai-bubble";
+    tb.innerHTML = '<span class="ai-typing" aria-label="উত্তর লিখছি"><span></span><span></span><span></span></span>';
+    row.appendChild(tb);
     msgs.appendChild(row); scrollBottom();
     Promise.all([answer(clean), new Promise(function (res) { setTimeout(res, 450); })])
       .then(function (pair) {
@@ -12337,7 +12443,7 @@ if(!reduce&&"IntersectionObserver" in window){
     btn.setAttribute("aria-expanded", "true");
     if (!openedOnce) {
       openedOnce = true;
-      addBot("<p>আসসালামু আলাইকুম! <strong>আমি নিয়মভিত্তিক সহকারী</strong> — আসল AI API নয়, সাইটের নিয়ম ও আসল গিগ/আপনার অর্ডার দেখে উত্তর দিই।</p><p>🎁 রেফারেলে দুজনেই ফ্রি ক্লাস, ৫টি সফল রেফারেলে ৫০০ টাকা বোনাস। 🎉 নতুন বছর অগ্রিম বুকিংয়ে ১০% ছাড় + প্রথম মাসে কমিশন ০%।</p><p>লিখুন: <strong>“ক্লাস ৮ গণিত শিক্ষক চাই”</strong> বা <strong>“আমার অর্ডারের অবস্থা কী?”</strong></p>", [["🎉 নতুন বছর অফার", "new-year-booking", null], ["🔍 শিক্ষক খুঁজুন", "marketplace", "market"]]);
+      addBot("<p>আসসালামু আলাইকুম! <strong>আমি নিয়মভিত্তিক সহকারী</strong> — আসল AI API নয়, সাইটের নিয়ম ও আসল গিগ/আপনার অর্ডার দেখে উত্তর দিই।</p><p>🎁 রেফারেলে দুজনেই ফ্রি ক্লাস, ৫টি সফল রেফারেলে ৫০০ টাকা বোনাস। 🎉 নতুন বছর অগ্রিম বুকিংয়ে ১০% ছাড় + প্রথম মাসে কমিশন ০%।</p><p>লিখুন: <strong>“ক্লাস ৮ গণিতের শতকরা সহজ করে বুঝিয়ে দাও”</strong> বা <strong>“ক্লাস ৮ গণিত শিক্ষক চাই”</strong></p>", [["🎉 নতুন বছর অফার", "new-year-booking", null], ["🔍 শিক্ষক খুঁজুন", "marketplace", "market"]]);
     }
     setTimeout(function () { input.focus(); scrollBottom(); }, 50);
   }
