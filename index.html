@@ -6566,7 +6566,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   var GIG_CATS = ["সব","গণিত","ইংরেজি","বিজ্ঞান","বাংলা","আরবি/কুরআন","SSC/HSC","BCS","ফ্রিল্যান্সিং","AI","ড্রয়িং","স্পোকেন","কম্পিউটার"];
   var GIG_ICON = {"গণিত":"➗","ইংরেজি":"🔤","বিজ্ঞান":"🔬","বাংলা":"📖","আরবি/কুরআন":"🕌","SSC/HSC":"🎓","BCS":"🏛️","ফ্রিল্যান্সিং":"💼","AI":"🤖","ড্রয়িং":"🎨","স্পোকেন":"🗣️","কম্পিউটার":"💻"};
   var gigState = { q:"", cat:"সব", maxPrice:0, minRating:0, cls:"", district:"", mode:"", female:false, verifiedOnly:false, sort:"rel" };
-  var gigCache = [], gigReviews = [], gigTeachers = {}, gigLoaded = false, gigLoadAt = 0;
+  var gigCache = [], gigReviews = [], gigTeachers = {}, gigLoaded = false, gigLoadAt = 0, gigLoadPromise = null, gigLoadKey = "", gigDeepDone = false;
 
   function gigLocal() { return lsGet("ot-gigs", []); }
   function gigSaveLocal(list) { lsSet("ot-gigs", list); }
@@ -6676,43 +6676,83 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     var on = presenceInfo(g).online;
     return '<span class="pres-wrap" title="'+(on?"এখন অনলাইন":"অফলাইন")+'">'+inner+'<span class="pres-dot'+(on?" on":"")+'"></span></span>';
   }
+  var GIG_CAT_ALIAS = {"mathematics":"গণিত","math":"গণিত","maths":"গণিত","english":"ইংরেজি","science":"বিজ্ঞান","physics":"বিজ্ঞান","chemistry":"বিজ্ঞান","biology":"বিজ্ঞান","bangla":"বাংলা","bengali":"বাংলা","arabic":"আরবি/কুরআন","quran":"আরবি/কুরআন","arabic/quran":"আরবি/কুরআন","drawing":"ড্রয়িং","art":"ড্রয়িং","spoken":"স্পোকেন","spoken english":"স্পোকেন","computer":"কম্পিউটার","ict":"কম্পিউটার","freelancing":"ফ্রিল্যান্সিং","ssc/hsc":"SSC/HSC","bcs":"BCS","ai":"AI"};
+  function gigCatNorm(cat) {
+    var c = String(cat || "").trim();
+    return GIG_CAT_ALIAS[c.toLowerCase()] || c;
+  }
   function gigNorm(g) {
     g.packages = gigPkgs(g);
     g.tags = Array.isArray(g.tags) ? g.tags : String(g.tags||"").split(",").map(function(s){return s.trim();}).filter(Boolean);
     g.faq = Array.isArray(g.faq) ? g.faq : [];
-    g.status = g.status || "active";
+    g.status = String(g.status || "active").trim().toLowerCase();
+    if (g.status === "published") g.status = "active";
+    g.category_raw = g.category_raw || g.category || "";
+    g.category = gigCatNorm(g.category) || gigCatNorm(g.subcategory);
     return g;
   }
-  async function gigLoad(force) {
-    if (gigLoaded && (!force || Date.now()-gigLoadAt < 60000)) return gigCache;
-    var byId = {};
-    gigLocal().forEach(function(g){ byId[g.id] = gigNorm(g); });
-    gigReviews = lsGet("ot-reviews", []);
-    if (db) {
+  function gigLoad(force) {
+    var key = user ? user.id : "guest";
+    if (gigLoaded && gigLoadKey === key && !force && Date.now() - gigLoadAt < 60000)
+      return Promise.resolve(gigCache);
+    if (gigLoadPromise && gigLoadKey === key) return gigLoadPromise;
+    if (!db) {
+      /* db তৈরি হওয়ার আগে (heroSearchInit) ডাকা হলে loaded ধরা যাবে না —
+         নইলে খালি local cache ৬০ সেকেন্ড আটকে থেকে সার্ভারের active gig দেখায় না। */
+      var byLocal = {};
+      gigLocal().forEach(function(g){ byLocal[g.id] = gigNorm(g); });
+      gigCache = Object.keys(byLocal).map(function(k){ return byLocal[k]; });
+      return Promise.resolve(gigCache);
+    }
+    gigLoadKey = key;
+    gigLoadPromise = (async function () {
+      var byId = {};
+      gigLocal().forEach(function(g){ byId[g.id] = gigNorm(g); });
+      gigReviews = lsGet("ot-reviews", []);
+      var serverOk = false;
       try {
+        var gigQuery = user
+          ? db.from("gigs").select("*").or("status.eq.active,teacher_id.eq." + user.id)
+          : db.from("gigs").select("*").eq("status", "active");
         var res = await Promise.all([
-          (user ? db.from("gigs").select("*").or("status.eq.active,teacher_id.eq."+user.id) : db.from("gigs").select("*").eq("status","active")).order("created_at",{ascending:false}).limit(200),
-          db.from("profiles").select("id,full_name,role,district,verification_status,profile_photo").eq("role","teacher").limit(200),
+          gigQuery.order("created_at", { ascending:false }).limit(200),
+          db.from("public_teacher_profiles").select("id,full_name,role,district,verification_status,profile_photo,last_seen,response_time").limit(200),
           db.from("reviews").select("*").limit(500),
           db.from("teacher_tests").select("*").eq("passed", true).limit(500)
         ]);
+        if (res[0].error) {
+          console.warn("gigs load:", res[0].error.message || res[0].error);
+          var retry = await db.from("gigs").select("*").eq("status", "active")
+            .order("created_at", { ascending:false }).limit(200);
+          if (!retry.error) res[0] = retry;
+        }
+        serverOk = !res[0].error;
+        var teacherRows = (res[1] && !res[1].error && res[1].data) || [];
+        if (!teacherRows.length && user) {
+          /* public view না থাকলে লগইন অবস্থায় profiles থেকে পড়ার চেষ্টা;
+             guest-এর জন্য profiles RLS-এ বন্ধ, তাই view দরকার (new_features20.sql) */
+          try {
+            var pr = await db.from("profiles")
+              .select("id,full_name,role,district,verification_status,profile_photo,last_seen,response_time")
+              .eq("role", "teacher").limit(200);
+            if (!pr.error && pr.data) teacherRows = pr.data;
+          } catch (e) {}
+        }
         var skillBy = {};
         ((res[3] && res[3].data) || []).forEach(function (t) {
           if (!t.subject) return;
           var k = t.teacher_id + "|" + t.subject, pct = t.total ? Math.round(t.score / t.total * 100) : 70;
           if (!skillBy[k] || pct > skillBy[k].pct) skillBy[k] = { subject: t.subject, pct: pct };
         });
-        (res[1].data||[]).forEach(function(p){ gigTeachers[p.id] = p; });
-        try {
-          var pr2 = await db.from("profiles").select("id,last_seen,response_time").eq("role","teacher").limit(200);
-          (pr2.data||[]).forEach(function(p){ gigTeachers[p.id] = Object.assign({}, gigTeachers[p.id]||{}, p); });
-        } catch (e) {}
+        teacherRows.forEach(function(p){ gigTeachers[p.id] = p; });
         if (res[2].data && res[2].data.length) gigReviews = gigReviews.concat(res[2].data);
         var rows = res[0].data || [];
         if (rows.length) {
-          var pk = await db.from("gig_packages").select("*").in("gig_id", rows.map(function(r){return r.id;}));
           var pkBy = {};
-          (pk.data||[]).forEach(function(x){ (pkBy[x.gig_id] = pkBy[x.gig_id]||[]).push(x); });
+          try {
+            var pk = await db.from("gig_packages").select("*").in("gig_id", rows.map(function(r){ return r.id; }));
+            (pk.data || []).forEach(function(x){ (pkBy[x.gig_id] = pkBy[x.gig_id] || []).push(x); });
+          } catch (e) {}
           rows.forEach(function(r){
             var t = gigTeachers[r.teacher_id] || {};
             r.teacher_name = r.teacher_name || t.full_name || "শিক্ষক";
@@ -6720,23 +6760,59 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
             r.teacher_last_seen = r.teacher_last_seen || t.last_seen || "";
             r.response_time = r.response_time || t.response_time || "";
             r.district = r.district || t.district || "";
-            r.verified = t.verification_status === "verified";
-            r.skill_pass = skillBy[r.teacher_id + "|" + r.category] || null;
-            if (pkBy[r.id]) r.packages = pkBy[r.id].sort(function(a,b){return (a.price||0)-(b.price||0);});
+            r.verified = r.verified === true || t.verification_status === "verified";
+            r.skill_pass = skillBy[r.teacher_id + "|" + gigCatNorm(r.category)] ||
+              skillBy[r.teacher_id + "|" + r.category] || null;
+            if (pkBy[r.id]) r.packages = pkBy[r.id].sort(function(a,b){ return (a.price||0) - (b.price||0); });
             if (byId[r.id] && byId[r.id].status === "draft" && r.status === "paused") r.status = "draft";
             byId[r.id] = gigNorm(r);
           });
         }
+      } catch (e) { console.warn("gigLoad:", e); }
+      gigCache = Object.keys(byId).map(function(k){ return byId[k]; });
+      if (serverOk) { gigLoaded = true; gigLoadAt = Date.now(); }
+      return gigCache;
+    })();
+    var clear = function(){ if (gigLoadKey === key) gigLoadPromise = null; };
+    gigLoadPromise.then(clear, clear);
+    return gigLoadPromise;
+  }
+  async function openGigDeepLink() {
+    if (gigDeepDone) return;
+    var id = "";
+    try { id = new URLSearchParams(location.search).get("gig") || ""; } catch (e) {}
+    if (!id) return;
+    gigDeepDone = true;
+    await gigLoad(true);
+    var g = gigCache.find(function(x){ return String(x.id) === String(id) && x.status === "active"; });
+    if (!g && db) {
+      try {
+        var r = await db.from("gigs").select("*").eq("id", id).eq("status", "active").maybeSingle();
+        if (!r.error && r.data) {
+          g = r.data;
+          var pk = await db.from("gig_packages").select("*").eq("gig_id", id);
+          if (pk.data && pk.data.length) g.packages = pk.data;
+          var t = gigTeachers[g.teacher_id] || {};
+          g.teacher_name = g.teacher_name || t.full_name || "শিক্ষক";
+          g.district = g.district || t.district || "";
+          g.verified = g.verified === true || t.verification_status === "verified";
+          g = gigNorm(g);
+          gigCache.push(g);
+        }
       } catch (e) {}
     }
-    gigCache = Object.keys(byId).map(function(k){ return byId[k]; });
-    gigLoaded = true; gigLoadAt = Date.now();
-    return gigCache;
+    if (!g) { toast("গিগটি পাওয়া যায়নি — হয়তো বিরত রাখা হয়েছে।"); return; }
+    if (!user) {
+      show("home");
+      var mp = $("homeMarketplace");
+      if (mp) marketplacePanel(mp);
+    }
+    gigDetail(g);
   }
   function gigMatch(g) {
     var s = gigState;
     if (g.status !== "active") return false;
-    if (s.cat !== "সব" && g.category !== s.cat) return false;
+    if (s.cat !== "সব" && gigCatNorm(g.category) !== gigCatNorm(s.cat)) return false;
     if (s.maxPrice && gigPrice(g) > s.maxPrice) return false;
     if (s.minRating && gigRating(g).avg < s.minRating) return false;
     if (s.cls && String(g.class_level||"").indexOf(s.cls) < 0 && String(g.subcategory||"").indexOf(s.cls) < 0) return false;
@@ -6745,7 +6821,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     if (s.female && g.gender !== "female") return false;
     if (s.verifiedOnly && !g.verified) return false;
     if (s.q) {
-      var hay = [g.title,g.teacher_name,g.category,g.subcategory,g.class_level,g.description,(g.tags||[]).join(" ")].join(" ").toLowerCase();
+      var hay = [g.title,g.teacher_name,g.category,g.category_raw,g.subcategory,g.class_level,g.description,(g.tags||[]).join(" ")].join(" ").toLowerCase();
       var words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
       var hayWords = hay.split(/[^\w\u0980-\u09FF]+/).filter(Boolean);
       var ok = words.every(function(w){ return hay.indexOf(w) >= 0 || w==="ক্লাস" || w==="class" || fuzzyWord(w, hayWords); });
@@ -7301,7 +7377,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         if (++tries < 20) setTimeout(retry, 500);
       })();
     } else {
-      gigLoad(true).then(function(){ draw(); renderStrips(); renderMonthTeacher(); });
+      gigLoad(false).then(function(){ draw(); renderStrips(); renderMonthTeacher(); });
     }
   }
   function heroSearchInit() {
@@ -9939,7 +10015,8 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     });
     db.auth.getSession().then(function (r) {
       if (r.data && r.data.session) enterApp(r.data.session.user); else show("home");
-    }).catch(function () { show("home"); });
+      openGigDeepLink();
+    }).catch(function () { show("home"); openGigDeepLink(); });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
