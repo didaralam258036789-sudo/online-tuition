@@ -3008,7 +3008,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     function draw() {
       list.innerHTML = "";
       if (!items.length) list.appendChild(el("div", "empty", "এখনো কিছু নেই।"));
-      items.forEach(function (it, i) {
+      items.filter(function(it){ return role==="admin" || it.parent_id===(user&&user.id) || it.teacher_id===(user&&user.id) || (!it.teacher_id && role==="teacher" && it.teacher_name===displayName); }).forEach(function (it, i) {
         var d = el("div", "ayah");
         d.appendChild(el("p", "", fields.map(function (f) { return f[1] + ": " + (it[f[0]] || "—"); }).join(" • ") + (it.done ? " ✅ সম্পন্ন" : "")));
         var row = el("div", "chip-row");
@@ -3452,7 +3452,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         var d = el("div", "ayah");
         d.appendChild(el("p", "", "শিক্ষক: " + (it.teacher_name || "—") + " • বিষয়: " + (it.subject || "—") + " • শিক্ষার্থী: " + (it.student || "—")));
         d.appendChild(el("p", "note", "সময়: " + (it.scheduled_at ? new Date(it.scheduled_at).toLocaleString("bn-BD") : "—") + " • অবস্থা: " + ({ pending: "অপেক্ষমাণ", accepted: "✅ গৃহীত", declined: "❌ বাতিল", done: "সম্পন্ন" }[it.status] || it.status)));
-        if (role === "teacher" && it.status === "pending") {
+        if (role === "teacher" && it.status === "pending" && (it.teacher_id===(user&&user.id) || (!it.teacher_id && it.teacher_name===displayName))) {
           var row = el("div", "chip-row");
           [["accepted", "✅ গ্রহণ করুন"], ["declined", "❌ বাতিল করুন"]].forEach(function (x) {
             var b = el("button", "btn" + (x[0] === "accepted" ? "" : " ghost"), x[1]);
@@ -7011,6 +7011,8 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       ' অগ্রিম টাকা escrow-তে জমা থাকবে, মাস শেষে শিক্ষক ৮৫% পাবেন।</p>'+
       '<button class="btn full" id="gigStickyOrder">📦 অর্ডার করুন — শুরু '+(range.min?tk(range.min):"আলোচনা")+'</button>'+
       '<button class="btn full" id="gigNyOrder" style="margin-top:8px;background:#b45309;border-color:#b45309">🎉 নতুন বছর — ১০% ছাড়ে জানুয়ারির স্লট বুক করুন (প্রথম মাসে কমিশন ০%)</button>'+
+      '<button class="btn full" id="gigTrialBtn" style="margin-top:8px;background:#15803d;border-color:#15803d">🎁 ফ্রি ট্রায়াল ক্লাস বুক করুন — টাকা লাগবে না</button>'+
+      '<p class="note">টাকা দেওয়ার আগে ১টি ক্লাস ফ্রি করে দেখুন। শিক্ষক গ্রহণ করলেই ট্রায়াল নিশ্চিত হবে।</p>'+
       '<button class="btn ghost full" id="gigAskBtn" style="margin-top:8px">❓ অর্ডারের আগে প্রশ্ন করুন</button>'+
       '<button class="btn ghost full" id="gigContactBtn" style="margin-top:8px">💬 শিক্ষককে বার্তা পাঠান</button>'+
       '<div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="gigFavBtn" style="flex:1">'+(isFav(g)?"♥ প্রিয়":"♡ প্রিয় করুন")+'</button>'+
@@ -7061,6 +7063,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     m.querySelector("#gigProfBtn").onclick = function(){ gigProfile(g); };
     m.querySelector("#gigContactBtn").onclick = function(){ gigContact(g); };
     m.querySelector("#gigAskBtn").onclick = function(){ gigAsk(g); };
+    m.querySelector("#gigTrialBtn").onclick = function(){ gigTrial(g); };
     m.querySelector("#gigStickyOrder").onclick = function(){
       var cheapest = pkgs.slice().sort(function(a,b){ return (Number(a.price)||1e12)-(Number(b.price)||1e12); })[0];
       gigOrder(g, cheapest);
@@ -7104,6 +7107,53 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     toast(what+" করতে লগইন করুন। দেখা ও খোঁজা লগইন ছাড়াই চলবে।");
     openModal("login");
     return true;
+  }
+
+  function gigTrial(g) {
+    if (gigNeedLogin("ফ্রি ট্রায়াল ক্লাস বুক করতে")) return;
+    if (g.teacher_id && user.id === g.teacher_id) return toast("নিজের গিগে ট্রায়াল বুক করা যাবে না।");
+    var m = gigModal("<h2>🎁 ফ্রি ট্রায়াল ক্লাস: "+escHtml(g.title||"")+"</h2>"+
+      '<div class="kv"><span>শিক্ষক</span><strong>'+escHtml(g.teacher_name||"শিক্ষক")+'</strong></div>'+
+      '<div class="kv"><span>খরচ</span><strong>সম্পূর্ণ ফ্রি — ৳০ (কোনো পেমেন্ট/TrxID লাগবে না)</strong></div>'+
+      '<p class="note">১টি ট্রায়াল ক্লাসের অনুরোধ যাবে। শিক্ষক ড্যাশবোর্ডের “অর্ডার” থেকে গ্রহণ করলেই বুকিং নিশ্চিত হবে; গ্রহণ না করলে কোনো টাকা কাটবে না।</p>'+
+      '<label>শিক্ষার্থীর নাম</label><input id="gtStudent" placeholder="নাম">'+
+      '<label>বিষয় ও ক্লাস/স্তর</label><input id="gtSubject" value="'+escHtml([g.category,g.class_level].filter(Boolean).join(", "))+'" placeholder="যেমন: গণিত, ক্লাস ৮">'+
+      '<label>ট্রায়াল ক্লাসের তারিখ ও সময়</label><input id="gtWhen" type="datetime-local">'+
+      '<label>নোট (ঐচ্ছিক)</label><textarea id="gtNote" rows="2" placeholder="কোন অধ্যায়/সমস্যা নিয়ে ক্লাস চান (মোবাইল নম্বর দেবেন না)"></textarea>'+
+      '<button class="btn full" id="gtSubmit" style="margin-top:14px;background:#15803d;border-color:#15803d">🎁 ফ্রি ট্রায়ালের অনুরোধ পাঠান</button>');
+    m.querySelector("#gtSubmit").onclick = async function(){
+      var student = m.querySelector("#gtStudent").value.trim();
+      var subject = m.querySelector("#gtSubject").value.trim();
+      var whenV = m.querySelector("#gtWhen").value;
+      var note = m.querySelector("#gtNote").value.trim();
+      if (!student) return toast("শিক্ষার্থীর নাম দিন।");
+      if (!subject) return toast("বিষয় ও ক্লাস লিখুন।");
+      if (!whenV) return toast("ট্রায়াল ক্লাসের তারিখ ও সময় বেছে নিন।");
+      var when = new Date(whenV);
+      if (isNaN(when.getTime()) || when.getTime() <= Date.now()) return toast("ভবিষ্যতের তারিখ ও সময় বেছে নিন।");
+      if (/01[3-9]\d{8}/.test(note.replace(/[\s-]/g,""))) return toast("মোবাইল নম্বর দেওয়া যাবে না।");
+      var items = lsGet("ot-trials", []);
+      var dup = items.some(function(t){ return t.parent_id===user.id && t.status==="pending" &&
+        ((g.teacher_id && t.teacher_id===g.teacher_id) || String(t.gig_id||"")===String(g.id)); });
+      if (dup) return toast("এই শিক্ষকের কাছে আপনার একটি ট্রায়াল অনুরোধ অপেক্ষমাণ আছে। শিক্ষকের সিদ্ধান্তের জন্য অপেক্ষা করুন।");
+      var it = { id:uid(), gig_id:String(g.id), gig_title:g.title||"", teacher_id:g.teacher_id||"",
+        teacher_name:g.teacher_name||"", parent_id:user.id, parent_name:displayName,
+        subject:subject, student:student, note:note, amount:0,
+        scheduled_at:when.toISOString(), status:"pending", created_at:new Date().toISOString() };
+      items.unshift(it); lsSet("ot-trials", items);
+      var ok = false;
+      if (db) {
+        var row = { parent_id:user.id, teacher_id:g.teacher_id||null, parent_name:displayName,
+          teacher_name:it.teacher_name,
+          subject:"🎁 ফ্রি ট্রায়াল — "+(g.title||"গিগ")+" • "+subject+(note?" • নোট: "+note:""),
+          student:student, scheduled_at:it.scheduled_at, status:"pending" };
+        ok = await tryInsert("trial_classes", Object.assign({}, row, { gig_id:String(g.id), gig_title:g.title||"", note:note, amount:0 }));
+        if (!ok) ok = await tryInsert("trial_classes", row);
+        if (ok && g.teacher_id) { try { await notify(g.teacher_id, "🎁 ফ্রি ট্রায়ালের অনুরোধ", displayName+" আপনার গিগে ফ্রি ট্রায়াল ক্লাস চেয়েছেন — "+when.toLocaleString("bn-BD")+"। ড্যাশবোর্ডের অর্ডার থেকে গ্রহণ/বাতিল করুন।"); } catch(e){} }
+      }
+      m.remove();
+      toast(ok ? "🎁 ফ্রি ট্রায়ালের অনুরোধ পাঠানো হয়েছে — কোনো টাকা লাগেনি। শিক্ষক গ্রহণ করলেই নিশ্চিত হবে।" : "ট্রায়াল অনুরোধ এই ডিভাইসে সংরক্ষিত হয়েছে; সার্ভার টেবিল চালু হলে শিক্ষক দেখতে পাবেন।");
+    };
   }
   function gigContact(g) {
     if (gigNeedLogin("শিক্ষককে বার্তা পাঠাতে")) return;
@@ -7819,11 +7869,58 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
       .filter(function(o){ return role==="admin" || o.buyer_id===user.id || o.teacher_id===user.id; })
       .sort(function(a,b){ return String(b.created_at||"").localeCompare(String(a.created_at||"")); });
   }
+
+  async function trialRequestsBox(c) {
+    var box = el("div"); c.appendChild(box);
+    var byId = {};
+    lsGet("ot-trials", []).forEach(function(t){ byId[t.id]=t; });
+    if (db && user) {
+      try {
+        var q = role==="teacher" ? db.from("trial_classes").select("*").eq("teacher_id", user.id)
+          : role==="admin" ? db.from("trial_classes").select("*").limit(100)
+          : db.from("trial_classes").select("*").eq("parent_id", user.id);
+        var r = await q.order("created_at",{ascending:false});
+        (r.data||[]).forEach(function(t){ byId[t.id]=Object.assign({}, byId[t.id]||{}, t); });
+      } catch(e){}
+    }
+    var list = Object.keys(byId).map(function(k){return byId[k];})
+      .filter(function(t){ return role==="admin" || t.parent_id===(user&&user.id) || t.teacher_id===(user&&user.id) || (!t.teacher_id && role==="teacher" && t.teacher_name===displayName); })
+      .sort(function(a,b){ return String(b.created_at||"").localeCompare(String(a.created_at||"")); });
+    if (!list.length) return;
+    box.appendChild(el("h3","","🎁 ফ্রি ট্রায়াল ক্লাসের অনুরোধ (৳০ — কোনো পেমেন্ট নেই)"));
+    list.forEach(function(t){
+      var st = {pending:"⏳ অপেক্ষমাণ",accepted:"✅ গৃহীত — ট্রায়াল নিশ্চিত",declined:"❌ বাতিল",done:"সম্পন্ন"}[t.status]||t.status;
+      var d = item(box, "🎁 "+(t.gig_title||t.subject||"ফ্রি ট্রায়াল ক্লাস"), st,
+        ["শিক্ষক: "+(t.teacher_name||"")+" • অভিভাবক: "+(t.parent_name||"")+" • শিক্ষার্থী: "+(t.student||""),
+         "বিষয়: "+(t.subject||"")+(t.note?" • নোট: "+t.note:""),
+         "সময়: "+(t.scheduled_at?new Date(t.scheduled_at).toLocaleString("bn-BD"):"ঠিক হয়নি")+" • খরচ: ৳০"]);
+      if (role==="teacher" && t.status==="pending" && (t.teacher_id===(user&&user.id) || (!t.teacher_id && t.teacher_name===displayName))) {
+        var row = el("div","gig-btnrow");
+        [["✅ ট্রায়াল গ্রহণ করুন","accepted"],["❌ বাতিল করুন","declined"]].forEach(function(pair){
+          var b = el("button","btn"+(pair[1]==="accepted"?"":" ghost"),pair[0]);
+          b.onclick = async function(){
+            t.status = pair[1];
+            var local = lsGet("ot-trials", []);
+            var i = local.findIndex(function(x){return x.id===t.id;});
+            if (i>=0) local[i].status = pair[1]; else local.unshift(t);
+            lsSet("ot-trials", local);
+            if (db && t.id && String(t.id).length>20) { try { await db.from("trial_classes").update({status:pair[1]}).eq("id", t.id); } catch(e){} }
+            if (db && t.parent_id) { try { await notify(t.parent_id, pair[1]==="accepted"?"🎁 ফ্রি ট্রায়াল গৃহীত":"🎁 ফ্রি ট্রায়াল বাতিল", (t.teacher_name||"শিক্ষক")+(pair[1]==="accepted"?" আপনার ফ্রি ট্রায়াল ক্লাস গ্রহণ করেছেন — ":" আপনার ফ্রি ট্রায়াল অনুরোধ বাতিল করেছেন — ")+(t.scheduled_at?new Date(t.scheduled_at).toLocaleString("bn-BD"):"")); } catch(e){} }
+            toast(pair[1]==="accepted"?"✅ ফ্রি ট্রায়াল গ্রহণ করা হয়েছে।":"ট্রায়াল অনুরোধ বাতিল করা হয়েছে।");
+            ordersPanel(c);
+          };
+          row.appendChild(b);
+        });
+        d.appendChild(row);
+      }
+    });
+  }
   function ordersPanel(c) {
     c.innerHTML = '<div class="empty">লোড হচ্ছে...</div>';
     ordersLoad().then(function(list){
       c.innerHTML = "";
-      if (!list.length) return emptyIn(c, role==="teacher" ? "এখনো কোনো অর্ডার আসেনি। গিগ প্রকাশ করলে অভিভাবক অর্ডার করতে পারবেন।" : "এখনো কোনো অর্ডার করেননি। শিক্ষকের গিগ থেকে প্যাকেজ বেছে অর্ডার করুন।");
+      trialRequestsBox(c);
+      if (!list.length) { c.appendChild(el("div","empty", role==="teacher" ? "এখনো কোনো অর্ডার আসেনি। গিগ প্রকাশ করলে অভিভাবক অর্ডার করতে পারবেন।" : "এখনো কোনো অর্ডার করেননি। শিক্ষকের গিগ থেকে প্যাকেজ বেছে অর্ডার করুন, অথবা ফ্রি ট্রায়াল ক্লাস বুক করুন।")); return; }
       list.forEach(function(o){
         var d = item(c, o.gig_title || "গিগ অর্ডার", ORDER_ST[o.status] || o.status,
           ["শিক্ষক: "+(o.teacher_name||"")+" • প্যাকেজ: "+(o.package_name||"")+" • "+tk(o.amount)+"/মাস",
