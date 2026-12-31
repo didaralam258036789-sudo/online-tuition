@@ -158,6 +158,14 @@ canvas.wb.ruled{background-image:linear-gradient(#dbe7f5 1px,transparent 1px);ba
 .ny-step{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
 .ny-step strong{display:block;font-size:17px;margin-bottom:6px}
 @media(max-width:560px){.ny-banner-in{flex-direction:column;text-align:center}.ny-banner .btn{width:100%}}
+.admin-banner{background:linear-gradient(120deg,#312e81,#6d28d9 55%,#0b7a4b);color:#fff;padding:16px 0;box-shadow:0 8px 24px rgba(49,46,129,.30)}
+.admin-banner-in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.admin-banner h2{font-size:clamp(19px,3.4vw,27px);line-height:1.35}
+.admin-banner p{color:#ede9fe;font-size:15px}
+.admin-banner .row{display:flex;gap:10px;flex-wrap:wrap}
+.admin-banner .btn{background:#fff;color:#4c1d95;border-color:#fff;font-size:16px;padding:11px 22px;white-space:nowrap}
+.admin-banner .btn.alt{background:#facc15;color:#422006;border-color:#facc15}
+@media(max-width:560px){.admin-banner-in{flex-direction:column;text-align:center}.admin-banner .row{width:100%}.admin-banner .btn{flex:1}}
 @media(max-width:760px){.book-frame{height:62vh}.ar-text{font-size:26px}}
 .allfeat{background:linear-gradient(180deg,var(--pr2),var(--bg));padding:64px 0 40px}
 .allfeat+.wrap .stats{margin-top:6px}
@@ -340,6 +348,17 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
 </div></div>
 
 
+<div class="admin-banner" id="admin-direct"><div class="wrap admin-banner-in">
+  <div>
+    <h2>⭐ শিক্ষক হিসেবে যোগ দিতে বা স্পেশাল ব্যাচ খুলতে সরাসরি Admin-এর সঙ্গে চ্যাট করুন!</h2>
+    <p>শিক্ষক যোগদান, বিশেষ টিউশন ও স্পেশাল ব্যাচের ব্যবস্থা সরাসরি Admin-এর সঙ্গে • যোগাযোগ শুধু সাইটের চ্যাট ও Gmail-এ</p>
+  </div>
+  <div class="row">
+    <button class="btn" type="button" data-admin-open="teacher_join">👨‍🏫 শিক্ষক হিসেবে যোগ দিন</button>
+    <button class="btn alt" type="button" data-admin-open="special_batch">⭐ স্পেশাল ব্যাচ চাই</button>
+  </div>
+</div></div>
+
 <div class="hero"><div class="wrap">
   <h1>সারা বাংলাদেশে সেরা টিউটর খুঁজে নিন</h1>
   <p>অভিভাবকরা টিউশনের প্রয়োজন প্রকাশ করুন, শিক্ষকরা বিনামূল্যে নিবন্ধন করে আবেদন করুন। মোবাইল থেকেই লাইভ ক্লাস ও হোয়াইটবোর্ডে পড়ান।</p>
@@ -382,6 +401,17 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     <div class="ny-step"><strong>৩. ১০% ছাড়ে অগ্রিম escrow পেমেন্ট</strong><p class="note">যেমন ফি ৳২,০০০ হলে অভিভাবক দেবেন ৳১,৮০০ (৯০%), শিক্ষক পাবেন ৳১,৮০০ (মূল ফির ৯০%), প্ল্যাটফর্ম রাখবে ৳০ — প্রথম মাসে কমিশন ০%। পরের মাস থেকে সাধারণ নিয়মে কমিশন ১৫%, শিক্ষক ৮৫%। বিকাশ/নগদে আগাম পাঠিয়ে TrxID দিন; টাকা escrow-তে জমা থাকবে।</p></div>
   </div>
   <p style="text-align:center;margin-top:18px"><button class="btn" id="nyHowBtn" type="button">📅 ১০% ছাড়ে শিক্ষক বেছে স্লট বুক করুন</button></p>
+</div></section>
+
+<section class="blk" id="special-batch"><div class="wrap">
+  <p class="kicker" style="text-align:center;color:var(--pr);font-weight:700">⭐ সরাসরি Admin</p>
+  <h2>স্পেশাল ব্যাচ ও বিশেষ টিউশন — সরাসরি Admin-এর সঙ্গে</h2>
+  <p class="sub" style="text-align:center;color:var(--mu)">গিগের বাইরে বিশেষ ব্যবস্থা চাইলে Admin নিজে সাজিয়ে দেবেন। সব যোগাযোগ সাইটের চ্যাট ও Gmail-এ — সাপোর্টে কোনো ফোন নম্বর নেই।</p>
+  <div class="ny-steps">
+    <div class="ny-step"><strong>👨‍🏫 শিক্ষক হিসেবে যোগদান</strong><p class="note">শিক্ষক হিসেবে যোগ দিতে সরাসরি Admin-এর সঙ্গে চ্যাট করুন — যোগ্যতা ও অভিজ্ঞতা জানালে Admin যাচাই ও ব্যাচের ব্যবস্থা করে দেবেন।</p><p style="margin-top:12px"><button class="btn" type="button" data-admin-open="teacher_join">💬 Admin-এর সঙ্গে চ্যাট</button></p></div>
+    <div class="ny-step"><strong>⭐ অভিভাবকের স্পেশাল ব্যাচ</strong><p class="note">কয়েকজন শিক্ষার্থীর জন্য আলাদা স্পেশাল ব্যাচ বা বিশেষ টিউশন চাইলে বিষয়, ক্লাস, সময় ও বাজেট জানিয়ে অনুরোধ পাঠান — Admin শিক্ষক মিলিয়ে দেবেন।</p><p style="margin-top:12px"><button class="btn" type="button" data-admin-open="special_batch">⭐ স্পেশাল ব্যাচের অনুরোধ</button></p></div>
+    <div class="ny-step"><strong>💬 সরাসরি Admin চ্যাট</strong><p class="note">অন্য যেকোনো বিশেষ প্রয়োজনে সরাসরি Admin-কে বার্তা পাঠান। উত্তর ড্যাশবোর্ডের চ্যাটেই পাবেন, বিজ্ঞপ্তিও যাবে।</p><p style="margin-top:12px"><button class="btn" type="button" data-admin-open="admin_chat">💬 Admin-কে বার্তা পাঠান</button></p></div>
+  </div>
 </div></section>
 
 <div class="wrap"><div class="ad-slot" data-ad-slot="home" aria-label="বিজ্ঞাপন"><strong>📣 বিজ্ঞাপনের জায়গা</strong><small>AdSense চালু হলে এখানে বিজ্ঞাপন দেখাবে।</small></div></div>
@@ -813,9 +843,9 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
   var CLASSES = ["ক্লাস ১–৫","ক্লাস ৬–৮","ক্লাস ৯–১০","একাদশ–দ্বাদশ","ভর্তি প্রস্তুতি","ইংরেজি মাধ্যম"];
 
   var MENUS = {
-    parent: [["overview","ড্যাশবোর্ড"],["demand","🔥 বেশি চাহিদার টিউশন"],["market","🛍️ শিক্ষক গিগ খুঁজুন"],["orders","📦 আমার অর্ডার"],["favorites","❤️ প্রিয় শিক্ষক"],["wallet","👛 আমার ওয়ালেট"],["questions","❓ শিক্ষককে প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
-    admin: [["control","🛠️ কন্ট্রোল সেন্টার"],["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["adsettings","📣 বিজ্ঞাপন সেটিংস (AdSense)"],["analytics","📊 অ্যানালিটিক্স"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["asecurity","🛡️ নিরাপত্তা / সন্দেহজনক অ্যাকাউন্ট"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
-    teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["skilltest","🎓 বিষয় স্কিল টেস্ট"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["withdrawals","💸 টাকা উত্তোলন"],["gigviews","👁️ গিগ ভিউ"],["questions","❓ অভিভাবকের প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["messages","বার্তা"],["logout","লগআউট"]]
+    parent: [["overview","ড্যাশবোর্ড"],["demand","🔥 বেশি চাহিদার টিউশন"],["market","🛍️ শিক্ষক গিগ খুঁজুন"],["orders","📦 আমার অর্ডার"],["favorites","❤️ প্রিয় শিক্ষক"],["wallet","👛 আমার ওয়ালেট"],["questions","❓ শিক্ষককে প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["newpost","নতুন টিউশন পোস্ট"],["myposts","আমার টিউশন পোস্ট"],["apps","শিক্ষকের আবেদন"],["selected","নির্বাচিত শিক্ষক"],["messages","বার্তা"],["adminchat","💬 Admin-এর সঙ্গে চ্যাট"],["specialbatch","⭐ স্পেশাল ব্যাচ"],["payments","পেমেন্টের ইতিহাস"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["profile","আমার প্রোফাইল"],["logout","লগআউট"]],
+    admin: [["control","🛠️ কন্ট্রোল সেন্টার"],["admininbox","📥 Admin Inbox"],["overview","ড্যাশবোর্ড"],["orders","📦 সব অর্ডার"],["coupons","🎟️ কুপন/ছাড় কোড"],["withdrawals","💸 উত্তোলনের অনুরোধ"],["disputes","⚖️ বিরোধ মীমাংসা"],["wallet","👛 ওয়ালেট লেজার"],["paysettings","⚙️ পেমেন্ট সেটিংস (USDT)"],["adsettings","📣 বিজ্ঞাপন সেটিংস (AdSense)"],["analytics","📊 অ্যানালিটিক্স"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["market","🛍️ সব গিগ"],["apost","পোস্ট অনুমোদন"],["aapps","আবেদন ও শিক্ষক নির্বাচন"],["acontracts","চুক্তি ও মাসিক বিল"],["ausers","ব্যবহারকারী"],["asecurity","🛡️ নিরাপত্তা / সন্দেহজনক অ্যাকাউন্ট"],["aviol","সন্দেহজনক বার্তা"],["logout","লগআউট"]],
+    teacher: [["overview","ড্যাশবোর্ড"],["gigs","🛍️ আমার গিগ"],["skilltest","🎓 বিষয় স্কিল টেস্ট"],["orders","📦 অর্ডার"],["market","🛍️ সব গিগ"],["find","টিউশন খুঁজুন"],["myapps","আমার আবেদন"],["profile","আমার শিক্ষক প্রোফাইল"],["edu","শিক্ষাগত যোগ্যতা"],["exp","অভিজ্ঞতা ও বিষয়"],["earn","মাসিক আয়"],["incomegraph","📈 আয়ের গ্রাফ"],["withdrawals","💸 টাকা উত্তোলন"],["gigviews","👁️ গিগ ভিউ"],["questions","❓ অভিভাবকের প্রশ্ন"],["disputes","⚖️ বিরোধ/অভিযোগ"],["classroom","অনলাইন ক্লাস / হোয়াইটবোর্ড"],["library","ই-বুক লাইব্রেরি"],["quran","কুরআন"],["hadith","হাদিস"],["tools","শিক্ষা টুলস"],["feed","📣 ফিড / পোস্ট"],["ranking","🏆 সেরা শিক্ষক র‍্যাংকিং"],["unique","✨ বিশেষ সুবিধা"],["more","🚀 আরও সুবিধা"],["extra","🌟 আরও নতুন সুবিধা"],["new3","🎯 নতুন সুবিধা"],["new5","🌈 আরও ১০টি সুবিধা"],["new6","🎨 নতুন ৬টি সুবিধা"],["new7","💼 ফ্রিল্যান্সিং সুবিধা"],["digital","📲 ডিজিটাল সুবিধা"],["smart","🚀 স্মার্ট সুবিধা"],["plus","➕ আরও সুবিধা"],["messages","বার্তা"],["adminchat","💬 Admin-এর সঙ্গে চ্যাট"],["specialbatch","⭐ স্পেশাল ব্যাচ"],["logout","লগআউট"]]
   };
   var EMPTY = {
     newpost: "টিউশন পোস্ট করার ফর্ম ডাটাবেস সংযোগের পর চালু হবে।",
@@ -2406,7 +2436,11 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     }
     displayName = (prof && prof.full_name) || meta.full_name || u.email;
     syncModeUI();
-    current = role === "admin" ? "control" : "overview"; render(current); show("dashboard"); bellRefresh(); presenceInit();
+    current = role === "admin" ? "control" : "overview";
+    try { var _ai = localStorage.getItem("ot-admin-intent");
+      if (_ai && role !== "admin") { localStorage.removeItem("ot-admin-intent");
+        current = _ai === "special_batch" ? "specialbatch" : "adminchat"; } } catch (e) {}
+    render(current); show("dashboard"); bellRefresh(); presenceInit();
   }
 
 
@@ -10192,6 +10226,243 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     }
   }
 
+  /* ===== 💬 Admin chat / ⭐ স্পেশাল ব্যাচ ===== */
+  var ADMIN_GMAIL = "didaralam258036789@gmail.com";
+  function adminKindBn(k) {
+    return { teacher_join: "👨‍🏫 শিক্ষক হিসেবে যোগদান", special_batch: "⭐ স্পেশাল ব্যাচের অনুরোধ",
+      admin_chat: "💬 Admin-এর সঙ্গে সরাসরি চ্যাট" }[k] || "💬 Admin বার্তা";
+  }
+  function adminStatusBn(s) {
+    return { open: "🟢 খোলা", replied: "💬 Admin উত্তর দিয়েছেন", approved: "✅ অনুমোদিত",
+      declined: "❌ বাতিল", closed: "বন্ধ" }[s] || s || "🟢 খোলা";
+  }
+  function adminHasPhone(t) {
+    var x = String(t || "").replace(/[০-৯]/g, function (d) { return "০১২৩৪৫৬৭৮৯".indexOf(d); });
+    return /\d{9,}/.test(x.replace(/(\d)[\s.,_()+/|।:;*#~-]+(?=\d)/g, "$1"));
+  }
+  async function adminFetch(table) {
+    if (!db) return null;
+    try {
+      var r = await db.from(table).select("*").order("created_at", { ascending: false }).limit(300);
+      return r.error ? null : (r.data || []);
+    } catch (e) { return null; }
+  }
+  function adminMerge(localRows, dbRows) {
+    var seen = {}, out = [];
+    (dbRows || []).concat(localRows || []).forEach(function (r) {
+      if (!r || seen[r.id]) return; seen[r.id] = 1; out.push(r);
+    });
+    return out.sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); });
+  }
+  async function adminAllRequests() {
+    var dbRows = await adminFetch("admin_requests");
+    var rows = adminMerge(lsGet("ot-admin-requests", []), dbRows);
+    if (dbRows === null) { /* SQL না চললে support ticket fallback থেকেও দেখাও */
+      var tickets = await adminFetch("support_tickets");
+      (tickets || []).forEach(function (t) {
+        var m = /^\[Admin:(teacher_join|special_batch|admin_chat)\]\s*/.exec(t.message || "");
+        if (!m || rows.some(function (r) { return r.id === t.id; })) return;
+        rows.push({ id: t.id, source: "ticket", kind: m[1], user_name: t.name || "ব্যবহারকারী",
+          user_role: "", subject: "", class_level: "", schedule: "", budget: "",
+          message: String(t.message).replace(m[0], ""), status: t.status === "closed" ? "closed" : "open",
+          created_at: t.created_at });
+      });
+      rows.sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")); });
+    }
+    return { rows: rows, serverReady: dbRows !== null };
+  }
+  async function adminRepliesFor(requestId) {
+    var dbRows = await adminFetch("admin_replies");
+    return adminMerge(lsGet("ot-admin-replies", []), dbRows)
+      .filter(function (r) { return r.request_id === requestId; })
+      .sort(function (a, b) { return String(a.created_at || "").localeCompare(String(b.created_at || "")); });
+  }
+  async function adminSendReply(req, body, senderRole) {
+    var rec = { id: uid(), request_id: req.id, sender_id: user ? user.id : null,
+      sender_role: senderRole, sender_name: senderRole === "admin" ? "Admin" : (displayName || "ব্যবহারকারী"),
+      body: body, created_at: new Date().toISOString() };
+    var local = lsGet("ot-admin-replies", []); local.unshift(rec); lsSet("ot-admin-replies", local.slice(0, 300));
+    if (req.source !== "ticket") await sbInsert("admin_replies", rec);
+    return rec;
+  }
+  function adminThreadBox(parent, req, asAdmin, refresh) {
+    var box = el("div"); box.style.cssText = "margin-top:10px;border-top:1px dashed var(--bd);padding-top:10px";
+    parent.appendChild(box);
+    var list = el("div"); box.appendChild(list);
+    function drawReplies(replies) {
+      list.innerHTML = "";
+      if (!replies.length) list.appendChild(el("p", "note", "এখনো কোনো উত্তর নেই।"));
+      replies.forEach(function (r) {
+        var mine = asAdmin ? r.sender_role === "admin" : r.sender_role !== "admin";
+        var w = el("div", "bw" + (mine ? " me" : ""));
+        w.appendChild(el("div", "bub" + (mine ? " me" : ""), (r.sender_role === "admin" ? "🛠️ Admin: " : "") + r.body));
+        w.appendChild(el("div", "bt", dt(r.created_at)));
+        list.appendChild(w);
+      });
+    }
+    adminRepliesFor(req.id).then(drawReplies);
+    var ta = el("textarea"); ta.rows = 2; ta.maxLength = 1000;
+    ta.placeholder = asAdmin ? "Admin হিসেবে উত্তর লিখুন…" : "আরও কিছু লিখুন…";
+    box.appendChild(ta);
+    var btn = el("button", "btn", asAdmin ? "💬 উত্তর পাঠান" : "💬 বার্তা পাঠান");
+    btn.style.marginTop = "8px"; box.appendChild(btn);
+    btn.onclick = async function () {
+      var t = ta.value.trim();
+      if (!t) return toast("বার্তা লিখুন।");
+      if (adminHasPhone(t)) return toast("⚠️ ফোন নম্বর দেবেন না — সাইটের চ্যাট বা Gmail-এই যোগাযোগ হবে।");
+      btn.disabled = true;
+      await adminSendReply(req, t, asAdmin ? "admin" : "user");
+      if (asAdmin) {
+        req.status = "replied";
+        var local = lsGet("ot-admin-requests", []);
+        local.forEach(function (r) { if (r.id === req.id) r.status = "replied"; });
+        lsSet("ot-admin-requests", local);
+        if (db && req.source !== "ticket") { try { await db.from("admin_requests").update({ status: "replied" }).eq("id", req.id); } catch (e) {} }
+        if (req.user_id) notify(req.user_id, "💬 Admin উত্তর দিয়েছেন",
+          adminKindBn(req.kind) + " — ড্যাশবোর্ডের ‘Admin-এর সঙ্গে চ্যাট’-এ উত্তর দেখুন।");
+      }
+      ta.value = ""; btn.disabled = false;
+      toast("বার্তা পাঠানো হয়েছে ✅");
+      adminRepliesFor(req.id).then(drawReplies);
+      if (refresh) refresh();
+    };
+  }
+  function adminChatPanel(c, presetKind) {
+    c.innerHTML = "";
+    noteBox(c, "💬 সরাসরি Admin-এর সঙ্গে কথা বলুন — শিক্ষক হিসেবে যোগ দিতে, স্পেশাল ব্যাচ খুলতে, বা বিশেষ টিউশনের ব্যবস্থা করতে। যোগাযোগ শুধু সাইটের চ্যাট ও Gmail (" + ADMIN_GMAIL + ")-এ; সাপোর্টে কোনো ফোন নম্বর দেখানো হয় না।");
+    if (!user) {
+      c.appendChild(el("div", "empty", "Admin-কে বার্তা পাঠাতে আগে লগইন / নিবন্ধন করুন।"));
+      var lb = el("button", "btn", "লগইন করুন"); lb.onclick = function () { openModal("login"); }; c.appendChild(lb);
+      return;
+    }
+    var form = el("div", "card"); c.appendChild(form);
+    form.appendChild(el("h3", "", presetKind === "special_batch" ? "⭐ স্পেশাল ব্যাচের অনুরোধ" : "💬 Admin-কে নতুন বার্তা"));
+    var kindLab = el("label", "", "কী বিষয়ে?"); form.appendChild(kindLab);
+    var kind = el("select");
+    [["teacher_join", "👨‍🏫 শিক্ষক হিসেবে যোগ দিতে চাই (Admin-এর সঙ্গে সরাসরি)"],
+     ["special_batch", "⭐ স্পেশাল ব্যাচ / বিশেষ টিউশন চাই"],
+     ["admin_chat", "💬 অন্য বিষয়ে Admin-এর সঙ্গে চ্যাট"]].forEach(function (o) {
+      var op = el("option", "", o[1]); op.value = o[0]; kind.appendChild(op);
+    });
+    kind.value = presetKind || (role === "teacher" ? "teacher_join" : "special_batch");
+    form.appendChild(kind);
+    var grid = el("div", "grid"); form.appendChild(grid);
+    var subj = field(grid, "বিষয়", "text", "যেমন: গণিত / ইংরেজি / কুরআন");
+    var cls = field(grid, "ক্লাস / লেভেল", "text", "যেমন: ক্লাস ৮ / SSC / HSC");
+    var sched = field(grid, "পছন্দের দিন ও সময়", "text", "যেমন: শনি-সোম-বুধ সন্ধ্যা ৭টা");
+    var budget = field(grid, "বাজেট / প্রত্যাশিত ফি (ঐচ্ছিক)", "text", "যেমন: মাসে ৳৩,০০০");
+    var msgLab = el("label", "", "আপনার বার্তা"); form.appendChild(msgLab);
+    var msgTa = el("textarea"); msgTa.rows = 4; msgTa.maxLength = 1500;
+    msgTa.placeholder = kind.value === "teacher_join"
+      ? "আপনার যোগ্যতা, অভিজ্ঞতা ও কোন বিষয়ে পড়াতে চান লিখুন…"
+      : "কয়জন শিক্ষার্থী, কোন বিষয়ে, কেমন ব্যাচ চান — বিস্তারিত লিখুন…";
+    form.appendChild(msgTa);
+    form.appendChild(el("p", "note", "⚠️ বার্তায় ফোন নম্বর লিখবেন না। Admin সাইটের চ্যাটেই উত্তর দেবেন; দরকার হলে Gmail: " + ADMIN_GMAIL));
+    var send = el("button", "btn", "📩 Admin-কে পাঠান"); send.style.marginTop = "10px"; form.appendChild(send);
+    var mine = el("div"); mine.style.marginTop = "18px"; c.appendChild(mine);
+    async function drawMine() {
+      mine.innerHTML = "<div class='empty'>লোড হচ্ছে...</div>";
+      var all = await adminAllRequests();
+      var rows = all.rows.filter(function (r) { return r.user_id === user.id; });
+      mine.innerHTML = "";
+      mine.appendChild(el("h3", "", "📥 আমার Admin বার্তা (" + bn(rows.length) + "টি)"));
+      if (!all.serverReady) mine.appendChild(el("p", "note", "নোট: সার্ভার টেবিল (new_features23.sql) না চলা পর্যন্ত বার্তা সাপোর্ট টিকিট হিসেবে Admin-এর কাছে যাচ্ছে; Admin-এর উত্তর এই ডিভাইসের চ্যাটে ও বিজ্ঞপ্তিতে আসবে।"));
+      if (!rows.length) mine.appendChild(el("div", "empty", "এখনো Admin-কে কোনো বার্তা পাঠাননি।"));
+      rows.forEach(function (r) {
+        var d = item(mine, adminKindBn(r.kind), adminStatusBn(r.status),
+          [[r.subject, r.class_level, r.schedule, r.budget].filter(Boolean).join(" • "), r.message, dt(r.created_at)]);
+        adminThreadBox(d, r, false, null);
+      });
+    }
+    send.onclick = async function () {
+      var t = msgTa.value.trim();
+      if (!t) return toast("বার্তা লিখুন।");
+      if (adminHasPhone(t)) return toast("⚠️ ফোন নম্বর দেবেন না — সাইটের চ্যাট বা Gmail-এই যোগাযোগ হবে।");
+      send.disabled = true;
+      var rec = { id: uid(), user_id: user.id, user_name: displayName || "", user_role: role,
+        kind: kind.value, subject: subj.value.trim(), class_level: cls.value.trim(),
+        schedule: sched.value.trim(), budget: budget.value.trim(), message: t,
+        status: "open", created_at: new Date().toISOString() };
+      var local = lsGet("ot-admin-requests", []); local.unshift(rec); lsSet("ot-admin-requests", local.slice(0, 200));
+      var ok = await sbInsert("admin_requests", rec);
+      if (!ok) { /* SQL না চললে support ticket হিসেবে Admin-এর কাছে পৌঁছাক */
+        await sbInsert("support_tickets", { name: displayName || "", contact: user.email || "",
+          message: "[Admin:" + rec.kind + "] " + [rec.subject, rec.class_level, rec.schedule, rec.budget].filter(Boolean).join(" • ") + " — " + t,
+          status: "open" });
+      }
+      msgTa.value = ""; send.disabled = false;
+      toast("✅ Admin-কে পাঠানো হয়েছে। উত্তর এখানেই পাবেন।");
+      drawMine();
+    };
+    drawMine();
+  }
+  function adminInboxPanel(c) {
+    c.innerHTML = "";
+    if (role !== "admin") { c.appendChild(el("div", "empty", "🔒 Admin Inbox শুধু Admin-এর জন্য।")); return; }
+    noteBox(c, "📥 শিক্ষক যোগদান, স্পেশাল ব্যাচ ও সরাসরি চ্যাটের সব অনুরোধ এখানে। উত্তর দিলে ব্যবহারকারী বিজ্ঞপ্তি পাবেন। যোগাযোগ শুধু সাইটের চ্যাট ও Gmail (" + ADMIN_GMAIL + ")-এ — সাপোর্টে ফোন নম্বর নেই।");
+    var filter = "all";
+    var chips = el("div", "chip-row"); c.appendChild(chips);
+    var list = el("div"); c.appendChild(list);
+    [["all", "সব"], ["teacher_join", "👨‍🏫 শিক্ষক যোগদান"], ["special_batch", "⭐ স্পেশাল ব্যাচ"],
+     ["admin_chat", "💬 সরাসরি চ্যাট"], ["open", "🟢 খোলা"]].forEach(function (f) {
+      var b = el("button", "btn" + (f[0] === "all" ? "" : " ghost"), f[1]);
+      b.onclick = function () {
+        filter = f[0];
+        chips.querySelectorAll("button").forEach(function (x) { x.className = "btn ghost"; });
+        b.className = "btn"; draw();
+      };
+      chips.appendChild(b);
+    });
+    async function setStatus(req, status) {
+      req.status = status;
+      var local = lsGet("ot-admin-requests", []);
+      local.forEach(function (r) { if (r.id === req.id) r.status = status; });
+      lsSet("ot-admin-requests", local);
+      if (db) {
+        try {
+          if (req.source === "ticket") await db.from("support_tickets").update({ status: status === "closed" ? "closed" : "open" }).eq("id", req.id);
+          else await db.from("admin_requests").update({ status: status }).eq("id", req.id);
+        } catch (e) {}
+      }
+      if (req.user_id) notify(req.user_id, "⭐ Admin সিদ্ধান্ত জানিয়েছেন",
+        adminKindBn(req.kind) + " — অবস্থা: " + adminStatusBn(status));
+      toast("অবস্থা বদলেছে: " + adminStatusBn(status));
+      draw();
+    }
+    async function draw() {
+      list.innerHTML = "<div class='empty'>লোড হচ্ছে...</div>";
+      var all = await adminAllRequests();
+      var rows = all.rows.filter(function (r) {
+        if (filter === "all") return true;
+        if (filter === "open") return r.status === "open" || !r.status;
+        return r.kind === filter;
+      });
+      list.innerHTML = "";
+      if (!all.serverReady) list.appendChild(el("p", "note", "⚠️ সার্ভার টেবিল চালু নেই — অনুরোধ সাপোর্ট টিকিট হিসেবে আসছে। পূর্ণ চ্যাটের জন্য Supabase-এ new_features23.sql চালান।"));
+      list.appendChild(el("p", "note", "মোট " + bn(rows.length) + "টি অনুরোধ • খোলা " +
+        bn(all.rows.filter(function (r) { return r.status === "open" || !r.status; }).length) + "টি"));
+      if (!rows.length) list.appendChild(el("div", "empty", "কোনো অনুরোধ নেই ✅"));
+      rows.slice(0, 100).forEach(function (r) {
+        var d = item(list, (r.user_name || "ব্যবহারকারী") + " — " + adminKindBn(r.kind), adminStatusBn(r.status),
+          [(r.user_role ? (r.user_role === "teacher" ? "👨‍🏫 শিক্ষক" : "👨‍👩‍👧 অভিভাবক") + " • " : "") +
+           [r.subject, r.class_level, r.schedule, r.budget].filter(Boolean).join(" • "),
+           r.message || "", dt(r.created_at)]);
+        var rowB = el("div", "chip-row"); d.appendChild(rowB);
+        [["approved", "✅ অনুমোদন"], ["declined", "❌ বাতিল"], ["closed", "বন্ধ করুন"], ["open", "আবার খুলুন"]].forEach(function (s) {
+          var b = el("button", "btn" + (s[0] === "approved" ? "" : " ghost"), s[1]);
+          b.style.cssText = "padding:6px 12px;font-size:14px";
+          b.onclick = function () { setStatus(r, s[0]); };
+          rowB.appendChild(b);
+        });
+        adminThreadBox(d, r, true, null);
+      });
+    }
+    draw();
+  }
+  LOAD.adminchat = function (c) { adminChatPanel(c, null); };
+  LOAD.specialbatch = function (c) { adminChatPanel(c, "special_batch"); };
+  LOAD.admininbox = function (c) { adminInboxPanel(c); };
+
   /* ===== 🛠️ অ্যাডমিন কন্ট্রোল সেন্টার — সব এক জায়গায় ===== */
   function adminControlPanel(c) {
     c.innerHTML = "";
@@ -10224,8 +10495,8 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         q("monthly_invoices", "id,status,total_amount,teacher_amount,platform_amount,created_at"),
         q("referrals", "id,status,created_at"), q("support_tickets", "id,status,created_at"),
         q("withdrawals", "id,status,amount,created_at"), q("disputes", "id,status,created_at"),
-        q("tuition_posts", "id,status,created_at")]).then(function (r) {
-        var profiles = r[0], gigs = r[1], orders = r[2], pays = r[3], invs = r[4], refs = r[5], sup = r[6], wd = r[7], dis = r[8], posts = r[9];
+        q("tuition_posts", "id,status,created_at"), q("admin_requests", "id,kind,status,created_at")]).then(function (r) {
+        var profiles = r[0], gigs = r[1], orders = r[2], pays = r[3], invs = r[4], refs = r[5], sup = r[6], wd = r[7], dis = r[8], posts = r[9], admReq = r[10] || [];
         b.innerHTML = "";
         var escrow = invs.filter(function (x) { return x.status === "paid"; })
           .reduce(function (a, x) { return a + (Number(x.total_amount) || 0); }, 0);
@@ -10245,12 +10516,13 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
         kpi(grid, "🆘 সাপোর্ট টিকিট খোলা", bn(sup.filter(function (x) { return x.status === "open" || !x.status; }).length),
           "বিরোধ খোলা " + bn(dis.filter(function (x) { return x.status === "open"; }).length));
         kpi(grid, "💸 উত্তোলন অপেক্ষমাণ", bn(wd.filter(function (x) { return x.status === "pending"; }).length), "মাসের ১ তারিখে পেমেন্ট");
+        kpi(grid, "📥 Admin Inbox খোলা", bn(admReq.filter(function (x) { return x.status === "open" || !x.status; }).length), "শিক্ষক যোগদান " + bn(admReq.filter(function (x) { return x.kind === "teacher_join"; }).length) + " • স্পেশাল ব্যাচ " + bn(admReq.filter(function (x) { return x.kind === "special_batch"; }).length));
         kpi(grid, "📝 পোস্ট অনুমোদন অপেক্ষমাণ", bn(posts.filter(function (x) { return x.status === "pending_review"; }).length), "টিউশন পোস্ট");
         b.appendChild(el("h3", "", "⚡ দ্রুত কাজ"));
         var rowB = el("div"); b.appendChild(rowB);
         jump(rowB, "💳 পেমেন্ট যাচাই", "pay"); jump(rowB, "🪪 ID যাচাই", "idv");
         jump(rowB, "📦 অর্ডার", "orders"); jump(rowB, "🛍️ গিগ", "gigs");
-        jump(rowB, "🎁 রেফারেল", "refs"); jump(rowB, "🆘 সাপোর্ট", "support");
+        jump(rowB, "🎁 রেফারেল", "refs"); jump(rowB, "🆘 সাপোর্ট", "support"); jump(rowB, "📥 Admin Inbox", "inbox");
         menuJump(rowB, "📝 পোস্ট অনুমোদন", "apost"); menuJump(rowB, "⚖️ বিরোধ", "disputes");
         menuJump(rowB, "💸 উত্তোলন", "withdrawals"); menuJump(rowB, "🎟️ কুপন", "coupons");
         menuJump(rowB, "🛡️ নিরাপত্তা", "asecurity");
@@ -10428,6 +10700,7 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     }
     var defs = [
       ["summary", "📊 সারসংক্ষেপ", summary],
+      ["inbox", "📥 Admin Inbox", function (b) { adminInboxPanel(b); }],
       ["users", "👥 ব্যবহারকারী", function (b) { usersTab(b, null); }],
       ["teachers", "👨‍🏫 শিক্ষক", function (b) { usersTab(b, "teacher"); }],
       ["parents", "👨‍👩‍👧 অভিভাবক", function (b) { usersTab(b, "parent"); }],
@@ -10501,6 +10774,16 @@ html.bigtext{font-size:19px}html.bigtext2{font-size:22px}html.bigtext body,html.
     document.addEventListener("click", function (ev) {
       var o = ev.target.closest("[data-open]");
       if (o) { ev.preventDefault(); openModal(o.getAttribute("data-open"), o.getAttribute("data-role")); return; }
+      var ao = ev.target.closest("[data-admin-open]");
+      if (ao) {
+        ev.preventDefault();
+        var kind = ao.getAttribute("data-admin-open");
+        try { localStorage.setItem("ot-admin-intent", kind); } catch (e) {}
+        if (user) { show("dashboard"); render(role === "admin" ? "admininbox" : (kind === "special_batch" ? "specialbatch" : "adminchat")); }
+        else { openModal("register", kind === "teacher_join" ? "teacher" : "parent");
+          toast("নিবন্ধন/লগইন হলেই সরাসরি Admin-এর চ্যাট খুলবে 💬"); }
+        return;
+      }
       var k = ev.target.closest("[data-k]");
       if (k) render(k.getAttribute("data-k"));
     });
